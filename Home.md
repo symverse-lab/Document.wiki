@@ -1,4 +1,4 @@
-Welcome to the Symverse Document wiki!
+Welcome to the Symverse wiki page!
 
 This is the Wiki for the official Symverse golang implementation. 
 
