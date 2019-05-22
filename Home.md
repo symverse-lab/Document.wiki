@@ -12,5 +12,5 @@ Main entry points:
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
 - [JavaScript APIs](https://github.com/symverse-lab/Document/wiki/Java-Script-APIs) (not yet)
 - [JavaScript Console](https://github.com/symverse-lab/Document/wiki/Java-Script-Console)
-- [Private Network](https://github.com/symverse-lab/Document/wiki/Private-Network) (not yet)
+- [Private Network](https://github.com/symverse-lab/Document/wiki/Private-Network)
 - [Developers' Guide](https://github.com/symverse-lab/Document/wiki/Developers-Guide) (not yet)
