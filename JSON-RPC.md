@@ -245,9 +245,9 @@
 
 ## JavaScript API
 
-To talk to an symverse node from inside a JavaScript application use the [web3.js](https://github.com/ethereum/web3.js)library and additional API library, which we offered. 
+To talk to an symverse node from inside a JavaScript application offering API library with the [web3.js](https://github.com/ethereum/web3.js) library (from Ethereum)
 
-the library gives an convenient interface for the RPC methods. See the [JavaScript API](우리 API페이지로 링크) for more. 
+the library gives an convenient interface for the RPC methods. See the [JavaScript API](https://github.com/symverse-lab/Document/blob/master/Doc-APIs/JSON_RPC_API_github.md) for more. 
 
 
 
@@ -964,8 +964,6 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_sign","params":["0x000000000
 
 ```
 
-An example how to use solidity ecrecover to verify the signature calculated with `sym_sign` can be found [here](https://gist.github.com/bas-vk/d46d83da2b2b4721efb0907aecdb7ebd). The contract is deployed on the testnet Ropsten and Rinkeby.
-
 ------
 
 #### sym_sendTransaction
@@ -1073,7 +1071,7 @@ Executes a new message call immediately without creating a transaction on the bl
 - `gas`: `QUANTITY`  - (optional) Integer of the gas provided for the transaction execution. sym_call consumes zero gas, but this parameter may be needed by some executions.
 - `gasPrice`: `QUANTITY`  - (optional) Integer of the gasPrice used for each paid gas
 - `value`: `QUANTITY`  - (optional) Integer of the value sent with this transaction
-- `data`: `DATA`  - (optional) Hash of the method signature and encoded parameters. For details see [s\Symverse Contract ABI](https://github.com/ethereum/wiki/wiki/Ethereum-Contract-ABI)
+- `data`: `DATA`  - (optional) Hash of the method signature and encoded parameters. 
 
 2. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
 
@@ -2828,4 +2826,3 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 }
 
 ```
-
