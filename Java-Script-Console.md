@@ -21,7 +21,7 @@ $ gsym attach http://191.168.1.1:8545
 $ gsym attach ws://191.168.1.1:8546
 ```
 
-Note that by default the gsym node doesn't start the http and weboscket service and not all functionality is provided over these interfaces due to security reasons. These defaults can be overridden when the `--rpcapi` and `--wsapi` arguments when the gsym node is started, or with [admin.startRPC]() and [admin.startWS]().
+Note that by default the gsym node doesn't start the http and weboscket service and not all functionality is provided over these interfaces due to security reasons. These defaults can be overridden when the `--rpcapi` and `--wsapi` arguments when the gsym node is started, or with [admin.startRPC](https://github.com/symverse-lab/Document/blob/master/Doc-APIs/Management-APIs.md#admin_startrpc) and [admin.startWS](https://github.com/symverse-lab/Document/blob/master/Doc-APIs/Management-APIs.md#admin_startws).
 
 If you need log information, start with:
 
