@@ -1,4 +1,4 @@
-Beside the official [RPC APIs](https://github.com/ethereum/wiki/wiki/JSON-RPC) interface go-symverse has support for additional management APIs. Similar to the official APIs, these are also provided using [JSON-RPC](http://www.jsonrpc.org/specification) and follow exactly the same conventions. Gsym comes with a console client which has support for all additional APIs described here.
+Beside the official [RPC APIs](https://github.com/symverse-lab/Document/blob/master/Doc-APIs/JSON_RPC_API_github.md) interface go-symverse has support for additional management APIs. Similar to the official APIs, these are also provided using [JSON-RPC](http://www.jsonrpc.org/specification) and follow exactly the same conventions. Gsym comes with a console client which has support for all additional APIs described here.
 
 
 
@@ -52,7 +52,7 @@ These additional APIs follow the same conventions as the official RPC APIs. Web3
 [extended](https://github.com/ethereum/web3.js/pull/229) and used to consume these additional APIs. 
 
 The different functions are split into multiple smaller logically grouped APIs. Examples are given
-for the [JavaScript console](https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console) but can easily be converted to an RPC request.
+for the [JavaScript console](https://github.com/symverse-lab/Document/blob/master/Doc-APIs/JavaScriptConsole.md) but can easily be converted to an RPC request.
 
 **example:** 
 
