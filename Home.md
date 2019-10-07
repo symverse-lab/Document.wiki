@@ -25,7 +25,7 @@ This is the Wiki for the official Symverse golang implementation.
 - [SCT20 Sample Project - Source](https://github.com/symverse-lab/Document/wiki/sdk/sct20SampleProject.zip) (download)
 
 ## SymWallet SDK
-- [SymWallet Android SDK Guide](https://github.com/symverse-lab/Document/wiki/sdk/SymWallet_Android_SDK)
+- [SymWallet Android SDK Guide](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK)
 - [SymWallet Android SDK - Source](https://github.com/symverse-lab/Document/wiki/sdk/SymWallet_Android_SDK-source.zip) (download)
 
 ## Gsym
