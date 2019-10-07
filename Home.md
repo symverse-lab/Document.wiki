@@ -6,7 +6,7 @@ This is the Wiki for the official Symverse golang implementation.
 
 Main entry points:
 
-- [Gsym User Guide](https://github.com/symverse-lab/Document/wiki/Gsym-User-Guide.pdf)
+- [Gsym User Guide](https://github.com/symverse-lab/Document/wiki/Gsym-User-Guide.pdf) (download)
 - [Bootnode API](https://github.com/symverse-lab/Document/wiki/Bootnode-API)
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
 - [JavaScript Console](https://github.com/symverse-lab/Document/wiki/JavaScriptConsole)
