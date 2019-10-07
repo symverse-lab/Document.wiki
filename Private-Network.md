@@ -1,1 +1,0 @@
-Pleas see [Gsym User Guide](https://github.com/symverse-lab/Document/blob/master/Doc/Gsym-User-Guide.pdf).

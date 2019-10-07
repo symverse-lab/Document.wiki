@@ -1,4 +1,4 @@
-Beside the official [RPC APIs](https://github.com/symverse-lab/Document/blob/master/Doc-APIs/JSON_RPC_API_github.md) interface go-symverse has support for additional management APIs. Similar to the official APIs, these are also provided using [JSON-RPC](http://www.jsonrpc.org/specification) and follow exactly the same conventions. Gsym comes with a console client which has support for all additional APIs described here.
+Beside the official [RPC APIs](https://github.com/ethereum/wiki/wiki/JSON-RPC) interface go-symverse has support for additional management APIs. Similar to the official APIs, these are also provided using [JSON-RPC](http://www.jsonrpc.org/specification) and follow exactly the same conventions. Gsym comes with a console client which has support for all additional APIs described here.
 
 
 
@@ -10,8 +10,8 @@ endpoint and `ipc` for the unix socket (Unix) or named pipe (Windows) endpoint).
 
 For example: `gsym --ipcapi admin,sym --rpcapi sym,web3 --rpc`
 
-- Enables the admin and official sym API over the IPC interface
-- Enables the official sym and web3 API over the HTTP interface
+* Enables the admin and official sym API over the IPC interface
+* Enables the official sym and web3 API over the HTTP interface
 
 The HTTP RPC interface must be explicitly enabled using the `--rpc` flag.
 
@@ -38,7 +38,9 @@ will give all enabled modules including the version number:
       "citizen":"1.0",
       "sym":"1.0",
       "net":"1.0",
+      "oracle":"1.0",
       "personal":"1.0",
+      "pon":"1.0",
       "txpool":"1.0",
       "warrant":"1.0",
       "web3":"1.0"
@@ -52,7 +54,7 @@ These additional APIs follow the same conventions as the official RPC APIs. Web3
 [extended](https://github.com/ethereum/web3.js/pull/229) and used to consume these additional APIs. 
 
 The different functions are split into multiple smaller logically grouped APIs. Examples are given
-for the [JavaScript console](https://github.com/symverse-lab/Document/blob/master/Doc-APIs/JavaScriptConsole.md) but can easily be converted to an RPC request.
+for the [JavaScript console](https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console) but can easily be converted to an RPC request.
 
 **example:** 
 
@@ -64,22 +66,22 @@ for the [JavaScript console](https://github.com/symverse-lab/Document/blob/maste
 
 ## List of management APIs
 
-Beside the officially exposed official RPC API namespaces (`citizen`, `sym`, `warrant`,`web3`), Gsym provides the following extra management API namespaces:
+Beside the officially exposed official RPC API namespaces (`citizen`, `sym`, `warrant`,`oracle`,`web3`), Gsym provides the following extra management API namespaces:
 
-- `admin`: Gsym node management
-- `personal`: Account management
-- `txpool`: Transaction pool inspection
+* `admin`: Gsym node management
+* `personal`: Account management
+* `txpool`: Transaction pool inspection
 
-| [admin](#admin)             | [personal](#personal)                        | [txpool](#txpool)          |
-| :-------------------------- | :------------------------------------------- | -------------------------- |
-| [addPeer](#admin_addpeer)   | [importRawKey](#personal_importrawkey)       | [content](#txpool_content) |
-| [datadir](#datadir)         | [listAccounts](#personal_listaccounts)       | [inspect](#txpool_inspect) |
-| [nodeInfo](#admin_nodeinfo) | [lockAccount](#personal_lockaccount)         | [status](#txpool_status)   |
-| [peers](#admin_peers)       | [newAccount](#personal_newaccount)           |                            |
-| [startRPC](#admin_startrpc) | [newSymAccount](#personal_newsymaccount)     |                            |
-| [startWS](#admin_startws)   | [unlockAccount](#personal_unlockaccount)     |                            |
-| [stopRPC](#admin_stoprpc)   | [sendTransaction](#personal_sendtransaction) |                            |
-| [stopWS](#admin_stopws)     |                                              |                            |
+| [admin](#admin)              | [personal](#personal)  | [pon](#pon) | [txpool](#txpool) | [debug](#debug) |
+| :--------------------------- | :---------------------------------- | ----------------------------------- | ----------------------------------- | ----------------------------------- |
+| [addPeer](#admin_addpeer)    | [importRawKey](#personal_importrawkey) | [currentPrimary](#pon_currentPrimary) | [content](#txpool_content) | [logSwitch](#debug_logSwitch) |
+| [datadir](#datadir)          | [listAccounts](#personal_listaccounts) | [start](#pon_start) | [inspect](#txpool_inspect) | [flogLife](#debug_flogLife) |
+| [nodeInfo](#admin_nodeinfo)  | [lockAccount](#personal_lockaccount) | [stop](#pon_stop) | [status](#txpool_status) | [flogPath](#debug_flogPath) |
+| [peers](#admin_peers)        | [newAccount](#personal_newaccount) | [submitBMT](#pon_submitBMT) |  | [vflag](#debug_vflag) |
+| [startRPC](#admin_startrpc) | [newSymAccount](#personal_newsymaccount) | [working](#pon_working) |  | [verbosity](#debug_verbosity) |
+| [startWS](#admin_startws)   | [unlockAccount](#personal_unlockaccount) | [setAutoBMT](#pon_setAutoBMT) |  | [vmodule](#debug_vmodule) |
+| [stopRPC](#admin_stoprpc) | [sendTransaction](#personal_sendtransaction) |  |  | [vstatus](#debug_vstatus) |
+| [stopWS](#admin_stopws)     |  |  |  |  |
 
 
 
@@ -99,10 +101,10 @@ The method accepts a single argument, the [`enode`](https://github.com/ethereum/
 for tracking or some error occurred.
 
 | Client  | Method invocation                              |
-| :-----: | ---------------------------------------------- |
-|   Go    | `admin.AddPeer(url string) (bool, error)`      |
+|:-------:|------------------------------------------------|
+| Go      | `admin.AddPeer(url string) (bool, error)`      |
 | Console | `admin.addPeer(url)`                           |
-|   RPC   | `{"method": "admin_addPeer", "params": [url]}` |
+| RPC     | `{"method": "admin_addPeer", "params": [url]}` |
 
 #### Example
 
@@ -119,10 +121,10 @@ The `datadir` administrative property can be queried for the absolute path the r
 currently uses to store all its databases.
 
 | Client  | Method invocation                 |
-| :-----: | --------------------------------- |
-|   Go    | `admin.Datadir() (string, error`) |
+|:-------:|-----------------------------------|
+| Go      | `admin.Datadir() (string, error`) |
 | Console | `admin.datadir`                   |
-|   RPC   | `{"method": "admin_datadir"}`     |
+| RPC     | `{"method": "admin_datadir"}`     |
 
 #### Example
 
@@ -138,10 +140,10 @@ Gsym node at the networking granularity. These include general information about
 participant of the P2P overlay protocol, as well as specialized information added by each of the running application protocols (e.g. `sym`).
 
 | Client  | Method invocation                         |
-| :-----: | ----------------------------------------- |
-|   Go    | `admin.NodeInfo() (*p2p.NodeInfo, error`) |
+|:-------:|-------------------------------------------|
+| Go      | `admin.NodeInfo() (*p2p.NodeInfo, error`) |
 | Console | `admin.nodeInfo`                          |
-|   RPC   | `{"method": "admin_nodeInfo"}`            |
+| RPC     | `{"method": "admin_nodeInfo"}`            |
 
 #### Example
 
@@ -178,10 +180,10 @@ The `peers` administrative property can be queried for all the information known
 remote nodes at the networking granularity. These include general information about the nodes themselves as participants of the P2P overlay protocol, as well as specialized information added by each of the running application protocols (e.g. `sym`).
 
 | Client  | Method invocation                        |
-| :-----: | ---------------------------------------- |
-|   Go    | `admin.Peers() ([]*p2p.PeerInfo, error`) |
+|:-------:|------------------------------------------|
+| Go      | `admin.Peers() ([]*p2p.PeerInfo, error`) |
 | Console | `admin.peers`                            |
-|   RPC   | `{"method": "admin_peers"}`              |
+| RPC     | `{"method": "admin_peers"}`              |
 
 #### Example
 
@@ -231,18 +233,18 @@ remote nodes at the networking granularity. These include general information ab
 The `startRPC` administrative method starts an HTTP based [JSON RPC](http://www.jsonrpc.org/specification)
 API webserver to handle client requests. All the parameters are optional:
 
-- `host`: network interface to open the listener socket on (defaults to `"localhost"`)
-- `port`: network port to open the listener socket on (defaults to `8545`)
-- `cors`: [cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) header to use (defaults to `""`)
-- `apis`: API modules to offer over this interface (defaults to `"sym,net,web3"`)
+* `host`: network interface to open the listener socket on (defaults to `"localhost"`)
+* `port`: network port to open the listener socket on (defaults to `8545`)
+* `cors`: [cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) header to use (defaults to `""`)
+* `apis`: API modules to offer over this interface (defaults to `"sym,net,web3"`)
 
 The method returns a boolean flag specifying whether the HTTP RPC listener was opened or not. Please note, only one HTTP endpoint is allowed to be active at any time.
 
-| Client  | Method invocation                                            |
-| :-----: | ------------------------------------------------------------ |
-|   Go    | `admin.StartRPC(host *string, port *rpc.HexNumber, cors *string, apis *string) (bool, error)` |
-| Console | `admin.startRPC(host, port, cors, apis)`                     |
-|   RPC   | `{"method": "admin_startRPC", "params": [host, port, cors, apis]}` |
+| Client  | Method invocation                                                                             |
+|:-------:|-----------------------------------------------------------------------------------------------|
+| Go      | `admin.StartRPC(host *string, port *rpc.HexNumber, cors *string, apis *string) (bool, error)` |
+| Console | `admin.startRPC(host, port, cors, apis)`                                                      |
+| RPC     | `{"method": "admin_startRPC", "params": [host, port, cors, apis]}`                            |
 
 #### Example
 
@@ -256,18 +258,18 @@ true
 The `startWS` administrative method starts an WebSocket based [JSON RPC](http://www.jsonrpc.org/specification)
 API webserver to handle client requests. All the parameters are optional:
 
-- `host`: network interface to open the listener socket on (defaults to `"localhost"`)
-- `port`: network port to open the listener socket on (defaults to `8546`)
-- `cors`: [cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) header to use (defaults to `""`)
-- `apis`: API modules to offer over this interface (defaults to `"sym,net,web3"`)
+* `host`: network interface to open the listener socket on (defaults to `"localhost"`)
+* `port`: network port to open the listener socket on (defaults to `8546`)
+* `cors`: [cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) header to use (defaults to `""`)
+* `apis`: API modules to offer over this interface (defaults to `"sym,net,web3"`)
 
 The method returns a boolean flag specifying whether the WebSocket RPC listener was opened or not. Please note, only one WebSocket endpoint is allowed to be active at any time.
 
-| Client  | Method invocation                                            |
-| :-----: | ------------------------------------------------------------ |
-|   Go    | `admin.StartWS(host *string, port *rpc.HexNumber, cors *string, apis *string) (bool, error)` |
-| Console | `admin.startWS(host, port, cors, apis)`                      |
-|   RPC   | `{"method": "admin_startWS", "params": [host, port, cors, apis]}` |
+| Client  | Method invocation                                                                             |
+|:-------:|-----------------------------------------------------------------------------------------------|
+| Go      | `admin.StartWS(host *string, port *rpc.HexNumber, cors *string, apis *string) (bool, error)` |
+| Console | `admin.startWS(host, port, cors, apis)`                                                      |
+| RPC     | `{"method": "admin_startWS", "params": [host, port, cors, apis]}`                            |
 
 #### Example
 
@@ -291,7 +293,6 @@ The `stopRPC` administrative method closes the currently open HTTP RPC endpoint.
 ```javascript
 > admin.stopRPC()
 true
-
 ```
 
 ### admin_stopWS
@@ -309,8 +310,8 @@ The `stopWS` administrative method closes the currently open WebSocket RPC endpo
 ```javascript
 > admin.stopWS()
 true
-
 ```
+
 
 ## Personal
 
@@ -323,27 +324,26 @@ encrypting it with the passphrase.
 
 Returns the address of the new account.
 
-| Client  | Method invocation                                            |
-| :-----: | ------------------------------------------------------------ |
-| Console | `personal.importRawKey(keydata, passphrase)`                 |
-|   RPC   | `{"method": "personal_importRawKey", "params": [string, string]}` |
+| Client    | Method invocation                                                 |
+| :-------: | ----------------------------------------------------------------- |
+| Console   | `personal.importRawKey(keydata, passphrase)`                      |
+| RPC       | `{"method": "personal_importRawKey", "params": [string, string]}` |
 
 ### personal_listAccounts
 
 Returns all the Symverse account addresses of all keys
 in the key store.
 
-| Client  | Method invocation                                   |
-| :-----: | --------------------------------------------------- |
-| Console | `personal.listAccounts`                             |
-|   RPC   | `{"method": "personal_listAccounts", "params": []}` |
+| Client    | Method invocation                                   |
+| :-------: | --------------------------------------------------- |
+| Console   | `personal.listAccounts`                             |
+| RPC       | `{"method": "personal_listAccounts", "params": []}` |
 
 #### Example
 
-```javascript
+``` javascript
 > personal.listAccounts
 ["0x00000000000000000901","0x00010000000000010009"]
-
 ```
 
 ### personal_lockAccount
@@ -351,10 +351,10 @@ in the key store.
 Removes the private key with given address from memory.
 The account can no longer be used to send transactions.
 
-| Client  | Method invocation                                        |
-| :-----: | -------------------------------------------------------- |
-| Console | `personal.lockAccount(address)`                          |
-|   RPC   | `{"method": "personal_lockAccount", "params": [string]}` |
+| Client    | Method invocation                                        |
+| :-------: | -------------------------------------------------------- |
+| Console   | `personal.lockAccount(address)`                          |
+| RPC       | `{"method": "personal_lockAccount", "params": [string]}` |
 
 ### personal_newAccount
 
@@ -378,7 +378,6 @@ Sym ID: 0x00010000000000010003
 Passphrase:
 Repeat passphrase:
 "0x00010000000000010003"
-
 ```
 
 The passphrase can also be supplied as a string.
@@ -386,7 +385,6 @@ The passphrase can also be supplied as a string.
 ```javascript
 > personal.newAccount("0x00010000000000010003","yunee")
 "0x00010000000000010003"
-
 ```
 
 ### personal_unlockAccount
@@ -403,27 +401,25 @@ of zero seconds unlocks the key until gsym exits.
 
 The account can be used with `sym_sign` and `sym_sendTransaction` while it is unlocked.
 
-| Client  | Method invocation                                            |
-| :-----: | ------------------------------------------------------------ |
-| Console | `personal.unlockAccount(address, passphrase, duration)`      |
-|   RPC   | `{"method": "personal_unlockAccount", "params": [string, string, number]}` |
+| Client    | Method invocation                                                          |
+| :-------: | -------------------------------------------------------------------------- |
+| Console   | `personal.unlockAccount(address, passphrase, duration)`                    |
+| RPC       | `{"method": "personal_unlockAccount", "params": [string, string, number]}` |
 
 #### Examples
 
-```javascript
+``` javascript
 > personal.unlockAccount("0x00000000000000000901")
 Unlock account 0x00000000000000000901
 Passphrase:
 true
-
 ```
 
 Supplying the passphrase and unlock duration as arguments:
 
-```javascript
+``` javascript
 > personal.unlockAccount("0x00000000000000000901","yunee",30)
 true
-
 ```
 
 If you want to type in the passphrase and stil override the default unlock duration,
@@ -434,7 +430,6 @@ pass `null` as the passphrase.
 Unlock account 0x00000000000000000901
 Passphrase:
 true
-
 ```
 
 ### personal_sendTransaction
@@ -443,20 +438,108 @@ Validate the given passphrase and submit transaction.
 
 The transaction is the same argument as for `sym_sendTransaction` and contains the `from` address. If the passphrase can be used to decrypt the private key belogging to `tx.from` the transaction is verified, signed and send onto the network. The account is not unlocked globally in the node and cannot be used in other RPC calls.
 
-| Client  | Method invocation                                            |
-| :-----: | ------------------------------------------------------------ |
-| Console | `personal.sendTransaction(tx, passphrase)`                   |
-|   RPC   | `{"method": "personal_sendTransaction", "params": [tx, string]}` |
+| Client    | Method invocation                                                |
+| :-------: | -----------------------------------------------------------------|
+| Console   | `personal.sendTransaction(tx, passphrase)`                       |
+| RPC       | `{"method": "personal_sendTransaction", "params": [tx, string]}` |
 
 #### Examples
 
-```javascript
+``` javascript
 > var tx = {from: "0x00000000000000000901", to: "0x00010000000000010003", value: web3.toHug(920920, "sym")}
 undefined
 > personal.sendTransaction(tx, "passphrase")
 0x8474441674cdd47b35b875fd1a530b800b51a5264b9975fb21129eeb8c18582f
+```
+
+## Pon
+
+The `pon` loop management API.
+
+### pon_currentPrimary
+
+If a pon loop is running, returns the current primary.
+
+| Client  | Method invocation                |
+| ------- | -------------------------------- |
+| Console | pon.currentPrimary()             |
+| RPC     | {"method": "pon_currentPrimary"} |
+
+### pon_start
+
+Run pon loop.
+
+The followed all parameters are needed:
+
+- `passphrase`:  pon password
+- `addr`: network ip
+- `n2nPort`: port for using n2n protocol
+- `n2nboot`: boot ID for n2n protocol
+
+```js
+params: [{
+    "passphrase": "yunee",
+    "addr" 		: "172.30.1.11",
+    "n2nPort"	: "7009",
+    "n2nboot" 	: "0x00000000000000000701@172.30.1.11:7007" 
+}]
+```
+
+| Client  | Method invocation                              |
+| ------- | ---------------------------------------------- |
+| Console | pon.start(params)                              |
+| RPC     | {"method": "pon_start", "params": [see above]} |
+
+### pon_stop
+
+Stop pon loop. If it is a warrant or candidate for next warrant, it will not end.
+
+| Client  | Method invocation      |
+| ------- | ---------------------- |
+| Console | pon.stop()             |
+| RPC     | {"method": "pon_stop"} |
+
+### pon_submitBMT
+
+Apply for the next Warrant.
+
+The parameters are followed:
+
+- `aKeyPassphrase`:  Account keystore passphrase
+- `cKeyPassphrase`:  Consensus keystore passphrase
+- `extraData`: more information wanted to share (optional)
+- `mode`: if it is true, the application is made automatically. (optional, default : false)
+```js
+params: [{
+    "aKeyPassphrase": "citizenAccountKey",
+    "cKeyPassphrase": "consensusKey",
+    "extraData" : "reserved space",
+    "mode" : true
+}]
 
 ```
+| Client  | Method invocation                                  |
+| ------- | -------------------------------------------------- |
+| Console | pon.submitBMT(params)                              |
+| RPC     | {"method": "pon_submitBMT", "params": [see above]} |
+
+### pon_working
+
+Returns whether the pon loop is running or not.
+
+| Client  | Method invocation         |
+| ------- | ------------------------- |
+| Console | pon.working()             |
+| RPC     | {"method": "pon_working"} |
+
+### pon_setAutoBMT
+
+Set the BMT Mode whether auto submitting or not.
+
+| Client  | Method invocation                              |
+| ------- | ---------------------------------------------- |
+| Console | pon.setAutoBMT(bool)                           |
+| RPC     | {"method": "pon_setAutoBMT", "params": [bool]} |
 
 ## Txpool
 
@@ -570,7 +653,6 @@ transactions).
     }
   }
 }
-
 ```
 
 ### txpool_inspect
@@ -639,7 +721,6 @@ transactions).
     }
   }
 }
-
 ```
 
 ### txpool_status
@@ -664,14 +745,118 @@ the number of transactions in that particular state.
   pending: 10,
   queued: 7
 }
-
 ```
 
 ## Debug
 
-The `debug` API gives you access to several non-standard RPC methods, which will allow you to inspect,
-debug and set certain debugging flags during runtime.
+The `debug` API gives you access to several non-standard RPC methods, which will allow you to inspect, debug and set certain debugging flags during runtime.
 
+### debug_logSwitch
 
+Sets the logging option.
 
-**The `debug` API is in preparation and will be updated in the near future.**
+- `0`: turns off logging
+- `1`: turns on logging, only streaming
+- `2`: turns on logging, only file saving
+- `3`: turns on logging, both streaming and file saving
+
+| Client  | Method invocation                                 |
+| ------- | ------------------------------------------------- |
+| Console | debug.logSwitch(number)                           |
+| RPC     | {"method": "debug_logSwitch", "params": [number]} |
+
+### debug_flogLife
+
+Sets the period to hold the saved log files. [default: 3day]
+
+| Client  | Method invocation                                |
+| ------- | ------------------------------------------------ |
+| Console | debug.flogLife(number)                           |
+| RPC     | {"method": "debug_flogLife", "params": [number]} |
+
+### debug_flogPath
+
+Sets the file path to save the log.
+
+| Client  | Method invocation                                |
+| ------- | ------------------------------------------------ |
+| Console | debug.flogPath(string)                           |
+| RPC     | {"method": "debug_flogPath", "params": [stirng]} |
+
+### debug_verbosity
+
+Sets the logging verbosity ceiling. Log messages with level up to and including the given level will be printed.
+
+The verbosity of individual packages and source files can be raised using `debug_vmodule`.
+
+| Client  | Method invocation                                 |
+| ------- | ------------------------------------------------- |
+| Console | debug.verbosity(level)                            |
+| RPC     | {"method": "debug_verbosity", "params": [number]} |
+
+### debug_vflag
+
+Extracting specific logs with the given flags.
+
+| Client  | Method invocation                             |
+| ------- | --------------------------------------------- |
+| Console | debug.vflag(string)                           |
+| RPC     | {"method": "debug_vflag", "params": [stirng]} |
+
+#### Examples
+
+If you want to restrict messages to a particular flag(e.g. "n2ndata") but exclude the other flags, use:
+
+```
+> debug.vmodule("n2ndata=6")
+```
+
+You can compose these basic patterns. If you want to see all output from "rewardlog" flag as well as output from "n2ndata" at level <= 5, use:
+
+```
+debug.vmodule("rewardlog=6,n2ndata=5")
+```
+
+### debug_vmodule
+
+Sets the logging verbosity pattern.
+
+| Client  | Method invocation                               |
+| ------- | ----------------------------------------------- |
+| Console | debug.vmodule(string)                           |
+| RPC     | {"method": "debug_vmodule", "params": [stirng]} |
+
+#### Examples
+
+If you want to see messages from a particular Go package (directory) and all subdirectories, use:
+
+```
+> debug.vmodule("eth/*=6")
+```
+
+If you want to restrict messages to a particular package (e.g. p2p) but exclude subdirectories, use:
+
+```
+> debug.vmodule("p2p=6")
+```
+
+If you want to see log messages from a particular source file, use
+
+```
+> debug.vmodule("server.go=6")
+```
+
+You can compose these basic patterns. If you want to see all output from peer.go in a package below gsym(gsym/peer.go, gsym/downloader/peer.go) as well as output from package p2p at level <= 5, use:
+
+```
+debug.vmodule("gsym/*/peer.go=6,p2p=5")
+```
+
+### debug_vstatus
+
+The `vstatus` inspection property can be queried about the current set restriction for the log messages such as `verbosity`, `vmodule` and `vflag` option.
+
+| Client  | Method invocation           |
+| ------- | --------------------------- |
+| Console | debug.vstatus()             |
+| RPC     | {"method": "debug_vstatus"} |
