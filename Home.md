@@ -11,7 +11,7 @@ This is the Wiki for the official SymVerse.
 - [SCT (SymVerse Contract Template)](https://github.com/symverse-lab/Document/wiki/SCT.pdf) (download)
 - [SymReward](https://github.com/symverse-lab/Document/wiki/SymReward.pdf) (download)
 
-## Service  API
+## Service Platform API
 - [CA(Citizen Alliance) API](https://github.com/symverse-lab/Document/wiki/CA-API)
 - [SymScan API](https://github.com/symverse-lab/Document/wiki/SymScan-API)
 
