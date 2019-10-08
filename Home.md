@@ -5,11 +5,11 @@ This is the Wiki for the official SymVerse.
 
 
 ## Technical Document
-- [SymID](https://github.com/symverse-lab/Document/wiki/SymID.pdf) (download)
-- [SymSensus](https://github.com/symverse-lab/Document/wiki/SymSensus.pdf) (download)
-- [Transaction](https://github.com/symverse-lab/Document/wiki/Transaction.pdf) (download)
-- [SCT (SymVerse Contract Template)](https://github.com/symverse-lab/Document/wiki/SCT.pdf) (download)
-- [SymReward](https://github.com/symverse-lab/Document/wiki/SymReward.pdf) (download)
+- [SymID](https://github.com/symverse-lab/Document/wiki/document/SymID.pdf) (download)
+- [SymSensus](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf) (download)
+- [Transaction](https://github.com/symverse-lab/Document/wiki/document/Transaction.pdf) (download)
+- [SCT (SymVerse Contract Template)](https://github.com/symverse-lab/Document/wiki/document/SCT.pdf) (download)
+- [SymReward](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf) (download)
 
 ## Service Platform API
 - [CA(Citizen Alliance) API](https://github.com/symverse-lab/Document/wiki/CA-API)
