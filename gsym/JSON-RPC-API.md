@@ -969,8 +969,6 @@ Creates new message call transaction or a contract creation, if the data field c
 params: [{
     "from": "0x00000000000000000101",
     "to": "0x00000000000000000901",
-    "gas": "0x76c0", 
-	"gasPrice": "0x9184e72a000", 
     "value": "0x9184e72a"
 }]
 
@@ -1138,7 +1136,10 @@ params: [
 - `receiptsRoot`: `DATA`, 32 Bytes - the root of the receipts trie of the block.
 - `rewards`: `Array` - array of reward information which created this time.
 - `sctRoot`: `DATA`, 32 Bytes - the root of the final SCT's state trie of the block.
-- `signInfo` : Object – MBNum is a main block's number targeted to sign. Sign is a aggregate signature of a block by primary and warrants which in the `validatorInfos` . 
+- `signInfo` : Object – 
+  - `mbNum` : a main block's number targeted to sign.
+  - `sign` : a aggregate signature of a block by primary and warrants which in the `validatorInfos`. 
+  - `extraData`: `DATA` - the "extra data" related with signature.
 - `size`: `QUANTITY` - integer the size of this block in bytes.
 - `stateRoot`: `DATA`, 32 Bytes - the root of the final state trie of the block.
 - `tickStamp`: `QUANTITY` - a number which is related with block generate epoch.
@@ -1160,41 +1161,46 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getBlockByHash","params":["0
     "jsonrpc": "2.0",
     "id": 100,
     "result": {
-        "activeWbNum": "0x0",
+        "activeCbNum": "0x0",
+        "activeObNum": "0x0",
+        "activeWbNum": "0x193",
         "cbHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "cbNum": "0x0",
-        "extraData": "0xd507846773796d88676f312e31302e34856c696e7578",
-        "gasLimit": "0x2ffbd2",
+        "extraData": "0xd508846773796d88676f312e31302e34856c696e7578",
+        "gasLimit": "0xb3c36a0",
         "gasUsed": "0x0",
-        "hash": "0xb592cb08492f8cd797af67c720b0da34939917abe6f0cf71894e3d6c3d6c792d",
+        "hash": "0x9d6c699063bb896cd646220db0bd1d30bf609d8d1cf1fd28a100cd59d0d8cea8",
         "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-        "number": "0x1",
-        "parentHash": "0x11b2b53fea4a7d5aa75eaa9fcb286bfe5d97156739dea19113036cd601e06a52",
-        "primary": "0x00000000000000000301",
+        "number": "0x1f89",
+        "obHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "obNum": "0x0",
+        "parentHash": "0xa893358d4d335e6dda1c22ce7b70b7faa4860e15cf7599410906055c5c15da53",
+        "primary": "0x00000000000000000401",
         "receiptsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
         "rewardRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
         "rewards": [],
         "sctRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
         "signInfo": {
-            "mbNum": 1,
-            "sign": "H+v5GgHMedhDOVrR5EMHK7DHFqi87qRTLXnz3PqQfYxvcKOAtFOuq5ZqhpwagMZmDGd6M+sI4PAAQ89DklXpLw==",
-            "extraData": ""
+            "mbNum": "0x1f89",
+            "sign": "0x3c6ddf6922780f1cd941b557422c7564822426df4db4fa6143e6bbc4ed85d359331dc207dbdb470c82a80a26816a3e741ddfb4880666371305f2429d2285f55b",
+            "extraData": "0x"
         },
-        "size": "0x2ef",
-        "stateRoot": "0x4ea2f8cf036fc779e2931972e50a73e89eb496408daf042bd6852a4c42bfcf3a",
-        "tickStamp": "0x1",
-        "timeStamp": "0x5d8d9810",
+        "size": "0x309",
+        "stateRoot": "0xb8fd81babf4f075dd08bffd56d3f07530b7b52e2f780c80c843695f1f5e7a6c9",
+        "tickStamp": "0x1f89",
+        "timeStamp": "0x5d9afa71",
         "transactions": [],
         "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
         "validatorInfos": [
-            "0x00000000000000000401",
+            "0x00000000000000000601",
             "0x00000000000000000101",
             "0x00000000000000000501",
-            "0x00000000000000000601",
-            "0x00000000000000000201"
+            "0x00000000000000000201",
+            "0x00000000000000000701",
+            "0x00000000000000000301"
         ],
         "wbHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "wbNum": "0x0"
+        "wbNum": "0x193"
     }
 }
 ```
@@ -1244,7 +1250,7 @@ Returns information regarding transaction requested by transaction hash.
 
 ```js
 params: [
-   "0x3a646cbc8f7a2e05c6e0dafaa5ea600a93e72925a188706089a1b32d84090235"
+   "0x623ecfee09d2614630966768df9403806ac566f5d2c1bfb809123cd688e0f580"
 ]
 
 ```
@@ -1266,6 +1272,7 @@ params: [
 - `type`:`QUANTITY` - type of the transaction (0: original, 1: sct, 2: deposit)
 - `workNodes`: `Array` - Array of selected work nodes via SymID when sending transactions . (min: 1, max: 3)
 - `value`: `QUANTITY` - value transferred in Hug.
+- `extraData`: `DATA` - the "extra data" field of this transaction.
 - `v`: `QUANTITY` - ECDSA recovery id
 - `r`: `DATA`, 32 Bytes - ECDSA signature r
 - `s`: `DATA`, 32 Bytes - ECDSA signature s
@@ -1274,31 +1281,32 @@ params: [
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getTransactionByHash","params":["0x3a646cbc8f7a2e05c6e0dafaa5ea600a93e72925a188706089a1b32d84090235"],"id":100}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getTransactionByHash","params":["0x623ecfee09d2614630966768df9403806ac566f5d2c1bfb809123cd688e0f580"],"id":100}'
 
 // Result
 {
     "jsonrpc": "2.0",
     "id": 100,
     "result": {
-        "blockHash": "0x29e38a4b331418e5d4da7a464efc514376f66ad5a88f57d1060d342b94a341d5",
-        "blockNumber": "0xa0f",
-        "from": "0x00000000000000001001",
+        "blockHash": "0xfca1fb9d1f0d88ca95e2e2a6d183de81927db868284a9547cafc54f727c7e177",
+        "blockNumber": "0x1a",
+        "from": "0x00000000000000000301",
         "gas": "0x15f90",
-        "gasPrice": "0x430e23400",
-        "hash": "0x3a646cbc8f7a2e05c6e0dafaa5ea600a93e72925a188706089a1b32d84090235",
+        "gasPrice": "0x3b9aca00",
+        "hash": "0x623ecfee09d2614630966768df9403806ac566f5d2c1bfb809123cd688e0f580",
         "input": "0x",
         "nonce": "0x0",
-        "to": "0x00000000000000000901",
+        "to": "0x00000000000000001301",
         "transactionIndex": "0x0",
         "type": "0x0",
         "workNodes": [
-            "0x00000000000000001001"
+            "0x00000000000000000301"
         ],
-        "value": "0x1",
+        "value": "0xe8d4a51000000000000000000",
+        "extraData": "0x",
         "v": "0x1",
-        "r": "0x426abe722a04d2924c40e3008331a1384c6e272155460af16e874fd69c543d0c",
-        "s": "0x1857b8e63cc22acdebd5ea9ad8ecdcca3349f81353d8faec80f861f2b6f1f16d"
+        "r": "0x9e5d14ac9abe55a032427bae4b146bd9e141454d156429a56b255070592c3344",
+        "s": "0x22ce1ffd30d080ade57c613c85fb68c3a147917588fa8527818945cc27258b6b"
     }
 }
 
@@ -1486,6 +1494,8 @@ Returns the transaction hash of set deposit result.
 
 `DATA`, 32 Bytes - the transaction hash, or the zero hash if the transaction is not yet available.
 
+**Note** the address to set deposit must be unlocked. 
+
 ##### Example
 
 ```js
@@ -1513,6 +1523,8 @@ Returns the transaction hash of restored deposit result.
 ##### Returns 
 
 `DATA`, 32 Bytes - the transaction hash, or the zero hash if the transaction is not yet available.
+
+**Note** the address to set restore must be unlocked. 
 
 ##### Example
 
@@ -1571,7 +1583,7 @@ Returns information about warrant nodes by the block hash.
 `Array of Object` , N Bytes -  Array of the existing warrant nodes in the designated block or null when failed.
 
 - `symId`:`DATA`, 10 Bytes - the warrant node's identity. 
-- `bKeyPub`: `DATA`, 64 Bytes - public key of the warrant node. 
+- `bKeyPub`: `DATA`, 128 Bytes - public key of the warrant node. 
 - `bKeyPubSigned`: `DATA`, 65 Bytes - sign of block public key made with account key. 
 - `group`: `QUANTITY` - integer denoting for the group type of warrant node. (0: group A, 1: group B)
 - `elected`: `QUANTITY` - main block number when the warrant elected as a warrant.
@@ -1594,71 +1606,41 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{ "jsonr
             "symId": "0x00000000000000000101",
             "bKeyPub": "0x0eba8ced17621964dcd19457711749a62242de60cc8dacc300c627875c11aa88874e1cd0a483e605166fb22cf66e63c9c2433a03608afdf2343413d951a37f550a1600904f745e8133deae615b40b4c37f4b8f3fa0d7de052078fa96025dfeab84b5de720273ecbbee3db6758071bb160b40b8c2465110d0bf99c858bbfe640a",
             "bKeyPubSigned": "0x9e2abc6bfb2751af5368022717d31978c8feb0dc8263ee03fc4ce469529c57c20577dab31527a918f0410c03e7e7876091ce9e92052696706c5be95ac023ad2901",
-            "group": 1,
-            "elected": 1,
-            "finished": 80,
-            "extraData": "0xa446d7f20a04fdafe6c0c17126fc54fefdbdbe6b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-            "hash": "0xd2ec07b0a11aef02fdafab4e17081d56295877ebcabbf588b732e7c2f4edc210"
+            "group": "0x1",
+            "elected": "0x1",
+            "finished": "0x50",
+            "extraData": "0x",
+            "hash": "0xfeea462f903c109ef7cc15ca646b553371f256cb1b01a05a48bf4499286e217f"
         },
         {
             "symId": "0x00000000000000000201",
             "bKeyPub": "0x1e52c8421d8b0edd52ea4a3eb7e0c028958cb1463e05bce78b662e46f5aff1f98ea1d76334283f6ddc3e0f81b7abcfc7ad46e5769fa8891d6e26a30577cce6f1365275a96418d0e065c435ee30101d5a09e6a04ffc86246302f2217f5325b99c0f1dd95035621cc8ace596b82fcbf592183f3472acb71569b121edde13ef59fb",
             "bKeyPubSigned": "0xfdbe28e70516f8dca8b2f82e2c4eccbee075a1dd4b696a91cfc6e258131f9b7818543791d7300f758820099e01d5030b3c568fc8dd08765c4577c5ba8d5e7bf301",
-            "group": 1,
-            "elected": 1,
-            "finished": 80,
-            "extraData": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-            "hash": "0x3b94efeb765fc6b514ed828168f31b5952a49408138bb54c745a2a9005472941"
+            "group": "0x1",
+            "elected": "0x1",
+            "finished": "0x50",
+            "extraData": "0x",
+            "hash": "0x4ae192986aec09e75eb308fcfd3e928a556d1d50ef2b7985e42831dab3021c51"
         },
         {
             "symId": "0x00000000000000000301",
             "bKeyPub": "0x246c1ab9913ebe51726ca3c1ce0a99305a03cb090e446a685197c29793f5e95724016209259830027d046c04127c09bb0289d2c802ea99f794293b270ec77b02258a559f243a7fdf5d0e6d8befcfd5b4d3b77f5936da3a9a88cabf256e0601fc1cca3dc4aba8a09192c6c66846413cd09fbdd97044521850afde40c46d62e89c",
             "bKeyPubSigned": "0xbf3d83975d9e1d4274e7d754beb620ff61c9dfa69ec3ccf07a60bf68017e59ec1ac84b07075d55bba5e8d2f85fc8cf98b5a87b873493a591cd0c948d8fd72ff401",
-            "group": 1,
-            "elected": 1,
-            "finished": 80,
-            "extraData": "0x11bbe8db4e347b4e8c937c1c8370e4b5ed33adb3db69cbdb7a38e1e50b1b82fa0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-            "hash": "0xf60df46edaf8c84b4e7162d7f7bff61ce9c4f363b45189978bee19addde2bfde"
+            "group": "0x1",
+            "elected": "0x1",
+            "finished": "0x50",
+            "extraData": "0x",
+            "hash": "0xe9e5c9c10ef4ff567ea022668f0206330d99d912e404b682e4a6bf226e58b91f"
         },
         {
             "symId": "0x00000000000000000401",
             "bKeyPub": "0x84da52e3189de4a1a268b955d6331c36aef5e436d5bd13c441ff2a5da4b598b91f6ea50d290a79545a0ebcdcfd6daf6ad11bee200eceb6b310c9205b9be4dc6e86c7c70ba617edfa90fd4904478375254f0aaf23dd85bddb0ec43409cda3228715c430b317676a29394dc2c503b5dd23f75f7fbbdcc33f724b820a9043492c9f",
             "bKeyPubSigned": "0x89124bf7c4fd6cc013bd58202c0d6ac189c3eaae72fce5b99d4faaf04895089c3e5febaf6fdb99539fe4a6f3ad04f76344893caccf953346b6369fbc48f3fb3e01",
-            "group": 1,
-            "elected": 1,
-            "finished": 80,
-            "extraData": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-            "hash": "0xd34f4c1f8fe6e2f6c689f6a591c3d35ebb56c1825fe687b48d86a3eba2c62e1a"
-        },
-        {
-            "symId": "0x00000000000000000501",
-            "bKeyPub": "0x65c5974e99963430aacc691f58b727b127ac09cc81fd58f10282ef03e2cd17063d603982b37f710cc237a84a30233b463b5de5e3350c67b060c5ae31195b2a475ddf96dd29012561a7bd084e462c7421d0e92b6e5dd8bb37ee3b47573bce3f7e533ebb5834b22100c02add1e564db5a1ad63d214cb59a3273e7e07739841b329",
-            "bKeyPubSigned": "0x6cedcea13a3300016afce8aff579c2e2770e023f9d2a2d335cc871006c31ac7e09d808222b433617f212c05c3d8dd318f50795348042dc37fede4acab7694f5b00",
-            "group": 0,
-            "elected": 1,
-            "finished": 80,
-            "extraData": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-            "hash": "0xa280395a046518ed1432b53ada7505e501e2b47c46b7074b9f1402b8e14ed6d0"
-        },
-        {
-            "symId": "0x00000000000000000601",
-            "bKeyPub": "0x64b4cf64743cc1832005cfc1448d62ba2713fa8d6a8b9c3b9000a991e7c1741f5797c0bb9c7b4cee82b688b90b3df22ec7a79ec6c79d73699c26f002f07acf0d41a658e69b47a5e66274894d1e35e7d3fd2917945c09fb526b3e66e53363d5fd7efdb7b6e6871dcf3c123a9cce3f30e087ebe0b637fd25f80157dda5e0aa48a6",
-            "bKeyPubSigned": "0xe5584270528367aaaea32c951c988cca63d0a813411646dcabb06a238922087d77df209aa163c801f3c5f7efe4cee756e6449a68a92d79a4cc5279acf850bdd401",
-            "group": 0,
-            "elected": 1,
-            "finished": 80,
-            "extraData": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-            "hash": "0xe7d0dae72b2586d1dbd4ea9cc6065c90d05beb48a21359791b55ec6ea876d37d"
-        },
-        {
-            "symId": "0x00000000000000000701",
-            "bKeyPub": "0x48380eb8ec5081978fe9544dee104b068f43acd38e6cd480a6c78c6b5cbd5eca1ae630d5ddb2be4091d711874c7512ca9070c1b18594299d1a92c3e7ae93f91a46a8fd81082d911c25a9640405f22346c956b7c12768940c00b5ce90aa6def5e3bd5173bf9dd40bbf2a743e41fc9bf152750eec6c70773ca8da7fbe82f615c2f",
-            "bKeyPubSigned": "0xe9006a1034cb06446066b76fbd9dd1e9203f064bfd512e2e2748623786a6bc6f4d4d70048a9ee2e535f50ec0c52bbdcc8e13b89859e77692fd127029a03781bc01",
-            "group": 0,
-            "elected": 1,
-            "finished": 80,
-            "extraData": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-            "hash": "0x3ffae355c630b7e4beaa59486cbb3aee695d1e0700f492e2798dfe9adb33ef75"
+            "group": "0x1",
+            "elected": "0x1",
+            "finished": "0x50",
+            "extraData": "0x",
+            "hash": "0xd511e514a73a4b009a5ef4cb2439bb6a78b783c42968099cb94e887b7330f207"
         }
     ]
 }
@@ -1888,32 +1870,32 @@ Returns information about a citizen publication requested by the citizen hash.
 
 ```json
 //Request
-curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"citizen_getCitizenByHash","params":["0x82d6fc20acdc12dc6578fef6b558522e2229414506b66a27cc258397a5bfc3d8"],"id":100}' http://127.0.0.1:8545
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"citizen_getCitizenByHash","params":["0x289a9abcf00a5959ee7fe11bc157cd3a5882b7ae2f86f4ce338bbe00d07c98a1"],"id":100}' http://127.0.0.1:8545
 
 //Result
 {
     "jsonrpc": "2.0",
     "id": 100,
     "result": {
-        "blockHash": "0xd7c230534bc4342afc882338e05c2dcfcb4463813e458e1616839b9667e5eebb",
+        "blockHash": "0x486dda2c8470ca2a885cd4cef5a96a4a561cb0f78fa1faad23a60be7d9797acd",
         "blockNumber": "0x1",
         "citizenIndex": "0x0",
         "from": "0x00000000000000000901",
-        "to": "0x00000000000000001101",
+        "to": "0x00000000000000000901",
         "nonce": "0x0",
-        "symId": "0x00000000000000000111",
-        "aKeyPubH": "0x484e0b5d12913cec0b4e942828f6168e9f464a09",
+        "symId": "0x00000000000000002001",
+        "aKeyPubH": "0x0000000000000000000000000000000000000000",
         "vFlag": "0x0",
         "country": "0x0",
         "status": "0x1",
-        "credit": "0xf",
+        "credit": "0x0",
         "role": "0x1",
         "refCode": "0x0",
-        "writeTime": 0,
-        "hash": "0x7496b0869fce231bbdc2f68f48dfe3929bdfd1e52c9c87d41716cd83f18cc2d1",
+        "writeTime": "0x5d9bf803",
+        "hash": "0x289a9abcf00a5959ee7fe11bc157cd3a5882b7ae2f86f4ce338bbe00d07c98a1",
         "v": "0x0",
-        "r": "0x3fae1c96dc82545c966e3601141d30edf5ef8abfebf368d7c434de9c9f993253",
-        "s": "0x5bddfcba41de55066e62b96d0248b3620aa791e2c8b9597549d62ec08a8bc90b"
+        "r": "0xe2ad882dfce94e0b04b8239d8ccdd61c43fe309daa980d6226380fc7f2787fd1",
+        "s": "0x762c3710daff628557aa91e12e36618c9071a99a7c7cd7e9b90e9eb7cd548276"
     }
 }
 ```
@@ -1971,6 +1953,7 @@ Returns the information of a citizen by the SymID.
 - `credit` :  `DATA`, 1 Byte - account credit rating(0~15)
 - `role` : `DATA` , 2 Bytes - account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA, 0xf0f2: Oracle) 
 - `refCode`:  `DATA`, 4 Bytes - issuer's reference code.
+- `writeTime` : `QUANTITY` - the unix timestamp for the citizen requested time.
 
 ##### Example
 
@@ -1984,14 +1967,15 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
     "id": 100,
     "result": {
         "ca": "0x00000000000000000801",
-        "nonce": 0,
-        "aKeyPubH": "0xcb670a6d98a5dfa7963ebba66ece1001a5e87c2a",
-        "vFlag": 0,
-        "country": 0,
-        "status": 1,
-        "credit": 15,
-        "role": 61682,
-        "refCode": 0
+        "aKeyPubH": "0xf6231e6649cdf3aa13002b659026dba31156036f",
+        "nonce": "0x0",
+        "vFlag": "0x0",
+        "country": "0x0",
+        "status": "0x1",
+        "credit": "0x0",
+        "role": "0xf0f1",
+        "refCode": "0x0",
+        "writeTime": "0x0"
     }
 }
 ```
@@ -2038,17 +2022,27 @@ Returns all citizens at the designated citizen block number.
 
 ##### Returns
 
-`Object` , N Bytes - For existing citizen information or `null` when it was failed
+`Array of Object` , N Bytes - For existing citizen information or `null` when it was failed  or none.
 
-- `ca`: `DATA`, 10 Bytes - the  issuer's SymID of the citizen.
-- `nonce`: `QUANTITY`  - integer of a nonce. 
-- `aKeyPubH ` : `DATA`, 20 Bytes  - lower bytes of hashed public key.
-- `vFlag` : `DATA` , 1 Byte - veriﬁcation strength of an account represented by bits. 
+- `blockHash`: `DATA`, 32 Bytes - hash of block.
+- `blockNumber`: `QUANTITY`  - number of block.
+- `citizenIndex`: `QUANTITY` - integer of the citizen's index position in the block. `null` when its pending.
+- `from`: `DATA`, 10 Bytes - the address the CA who creates this SymID.
+- `to`: `DATA`, 10 Bytes - the address is directed to. 
+- `nonce`: `QUANTITY` - integer of a nonce. 
+- `symId` : `DATA`, 10 Bytes - created SymID.
+- `aKeyPubH` : `DATA`, 20 Bytes  - lower bytes of hashed public key.
+- `vFlag`: `DATA`, 1 Byte - each bit means verification strength of this SymID.
 - `country`: `DATA`, 1 Byte - country code.
-- `status` : `DATA` , 1 Byte - account status of an account. (0x1: Active, 0x2: Locked, 0x3: Marked, 0x4: Revoked)
+- `status` :  `DATA`, 1 Byte - account status (0x1: Active, 0x2: Locked, 0x3: Marked, 0x4: Revoked).
 - `credit` :  `DATA`, 1 Byte - account credit rating(0~15)
-- `role` : `DATA` , 2 Bytes - account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA, 0xf0f2: Oracle)
+- `role`:  `DATA`, 2 Bytes - account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA)
 - `refCode`:  `DATA`, 4 Bytes - issuer's reference code.
+- `writeTime` : `QUANTITY` - the unix timestamp for the citizen requested time.
+- `hash` : `DATA` , 32 Bytes - citizen hash.
+- `v`: `QUANTITY` - ECDSA recovery id
+- `r`: `DATA`, 32 Bytes - ECDSA signature r
+- `s`: `DATA`, 32 Bytes - ECDSA signature s
 
 ##### Example
 
@@ -2060,41 +2054,50 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 {
     "jsonrpc": "2.0",
     "id": 100,
-    "result": {
-        "00000000000000000101": {
-            "ca": "0x00000000000000000901",
-            "nonce": 0,
+    "result": [
+         {
+            "blockHash": "0xd3bb1c3e121f790502a22fb64f0d806efae11f7d1de3a5e227380787637f2baa",
+            "blockNumber": "0x0",
+            "citizenIndex": "0x0",
+            "from": "0x00000000000000000901",
+            "to": "0x00000000000000000000",
+            "nonce": "0x0",
+            "symId": "0x00000000000000000101",
             "aKeyPubH": "0x18c4fdb750cf3cf60e58fdac3a67419cd5e05836",
-            "vFlag": 0,
-            "country": 0,
-            "status": 1,
-            "credit": 0,
-            "role": 1,
-            "refCode": 0
+            "vFlag": "0x0",
+            "country": "0x0",
+            "status": "0x1",
+            "credit": "0x0",
+            "role": "0x1",
+            "refCode": "0x0",
+            "writeTime": "0x0",
+            "hash": "0x32c636492df42933bf55082c38efdab4a9b68de23843043ca617b6772ff4443e",
+            "v": "0x0",
+            "r": "0x0",
+            "s": "0x0"
         },
-        "00000000000000000201": {
-            "ca": "0x00000000000000000901",
-            "nonce": 0,
+        {
+            "blockHash": "0xd3bb1c3e121f790502a22fb64f0d806efae11f7d1de3a5e227380787637f2baa",
+            "blockNumber": "0x0",
+            "citizenIndex": "0x1",
+            "from": "0x00000000000000000901",
+            "to": "0x00000000000000000000",
+            "nonce": "0x0",
+            "symId": "0x00000000000000000201",
             "aKeyPubH": "0x03c223f461d55d0f098261a1a51b01f396807d2d",
-            "vFlag": 0,
-            "country": 0,
-            "status": 1,
-            "credit": 0,
-            "role": 1,
-            "refCode": 0
-        },
-        "00000000000000000301": {
-            "ca": "0x00000000000000000901",
-            "nonce": 0,
-            "aKeyPubH": "0x8c240260f6388fecb1d6538f6a724f3eb0de21f7",
-            "vFlag": 0,
-            "country": 0,
-            "status": 1,
-            "credit": 0,
-            "role": 1,
-            "refCode": 0
+            "vFlag": "0x0",
+            "country": "0x0",
+            "status": "0x1",
+            "credit": "0x0",
+            "role": "0x1",
+            "refCode": "0x0",
+            "writeTime": "0x0",
+            "hash": "0xfa24f8a6fb071f26c860eeb8330df97dabf33dbc7d19db0b4a9a8596f4d7bbff",
+            "v": "0x0",
+            "r": "0x0",
+            "s": "0x0"
         }
-    }
+    ]
 }
 ```
 
@@ -2171,48 +2174,69 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
     "jsonrpc": "2.0",
     "id": 100,
     "result": [
-      	 {
-                "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-                "blockNumber": "null",
-                "citizenIndex": "0x0",
-                "from": "0x00000000000000000901",
-                "to": "0x00000000000000000000",
-                "nonce": "0x0",
-                "symId": "0x00000000000000000101",
-                "aKeyPubH": "0x8C240260F6388fECb1D6538F6a724F3Eb0DE21F7",
-                "vFlag": "0x0",
-                "country": "0x0",
-                "status": "0x1",
-                "credit": "0x0",
-                "role": "0x1",
-                "refCode": "0x0",
-                "writetime": 0,
-                "hash": "0x32c636492df42933bf55082c38efdab4a9b68de23843043ca617b6772ff4443e",
-                "v": "0x0",
-                "r": "0x0",
-                "s": "0x0"
-            },
-            {
-                "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-                "blockNumber": "null",
-                "citizenIndex": "0x0",
-                "from": "0x00000000000000000901",
-                "to": "0x00000000000000000000",
-                "nonce": "0x0",
-                "symId": "0x00000000000000000201",
-                "aKeyPubH": "0x18c4fdb750cf3cf60e58fdac3a67419cd5e05836",
-                "vFlag": "0x0",
-                "country": "0x0",
-                "status": "0x1",
-                "credit": "0x0",
-                "role": "0x1",
-                "refCode": "0x0",
-                "writetime": 0,
-                "hash": "0xa6cc9556702557bb076cd50da471bf3e8dc34b5f1d979106e12ce99b44e99f5a",
-                "v": "0x0",
-                "r": "0x0",
-                "s": "0x0"
-            }
+        {
+            "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "blockNumber": null,
+            "citizenIndex": "0x0",
+            "from": "0x00000000000000000901",
+            "to": "0x00000000000000000901",
+            "nonce": "0x9",
+            "symId": "0x00000000000000002301",
+            "aKeyPubH": "0x0000000000000000000000000000000000000000",
+            "vFlag": "0x0",
+            "country": "0x0",
+            "status": "0x1",
+            "credit": "0x0",
+            "role": "0x1",
+            "refCode": "0x0",
+            "writeTime": "0x5d9bfc8c",
+            "hash": "0x5e2db90376a99f99f0bb370236ddb93992d1987bbecc2f977e4ef5d628ef41ca",
+            "v": "0x0",
+            "r": "0xbfb0e1520c08601c849d49ab9b2b2ee0551b497832eb3e17392f61eb33664806",
+            "s": "0x1c688b8b36dd90d4a86c29e8278d01b51a88d069f484b651659aad2dbb3b675"
+        },
+        {
+            "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "blockNumber": null,
+            "citizenIndex": "0x0",
+            "from": "0x00000000000000000901",
+            "to": "0x00000000000000000901",
+            "nonce": "0xa",
+            "symId": "0x00000000000000002201",
+            "aKeyPubH": "0x0000000000000000000000000000000000000000",
+            "vFlag": "0x0",
+            "country": "0x0",
+            "status": "0x1",
+            "credit": "0x0",
+            "role": "0x1",
+            "refCode": "0x0",
+            "writeTime": "0x5d9bfc90",
+            "hash": "0x2c60daf1a88c5c286234f54be7b39e4ffff3d54cd1622d8b4f6eea8883c8eba5",
+            "v": "0x0",
+            "r": "0x43faa787967a5b09e9297a6fb351af35b4ba20918a3b5ddba1df299835bd982e",
+            "s": "0x4af3b2829a2e7a9fae6c52b2a833817d329c7e3178fb932b522c9e01e183afe2"
+        },
+        {
+            "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "blockNumber": null,
+            "citizenIndex": "0x0",
+            "from": "0x00000000000000000901",
+            "to": "0x00000000000000000901",
+            "nonce": "0xb",
+            "symId": "0x00000000000000007701",
+            "aKeyPubH": "0x0000000000000000000000000000000000000000",
+            "vFlag": "0x0",
+            "country": "0x0",
+            "status": "0x1",
+            "credit": "0x0",
+            "role": "0x1",
+            "refCode": "0x0",
+            "writeTime": "0x5d9bfc95",
+            "hash": "0x82816e1fab43a2d20004c0f471f095ef74fa45df42641f9f13b177f27b20d114",
+            "v": "0x0",
+            "r": "0x946ac3bbe6baf890aa95a7b307c3444839d755d6447999865ea5dab557b34a96",
+            "s": "0x48445d73d04eaddd791b73d17c462bd79ccd86502d994a434b9ed59046ca8d91"
+        }
     ]
 }
 ```
@@ -2270,7 +2294,7 @@ Returns information about a citizen block, specified by the hash.
 
 ```json
 //Request
-curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"citizen_getBlockByHash","params":["0x3cceeb00193f14520c720d9d6056e7b9aafb749507db9d65f98b5ec31f40f405", true],"id":100}’ http://127.0.0.1:8545
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"citizen_getBlockByHash","params":["0x486dda2c8470ca2a885cd4cef5a96a4a561cb0f78fa1faad23a60be7d9797acd", true],"id":100}’ http://127.0.0.1:8545
 
 //Result
 {
@@ -2279,34 +2303,34 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
     "result": {
         "citizens": [
             {
-                "blockHash": "0x3cceeb00193f14520c720d9d6056e7b9aafb749507db9d65f98b5ec31f40f405",
-                "blockNumber": "0x0",
+                "blockHash": "0x486dda2c8470ca2a885cd4cef5a96a4a561cb0f78fa1faad23a60be7d9797acd",
+                "blockNumber": "0x1",
                 "citizenIndex": "0x0",
                 "from": "0x00000000000000000901",
-                "to": "0x00000000000000000000",
+                "to": "0x00000000000000000901",
                 "nonce": "0x0",
-                "symId": "0x00000000000000000101",
-                "aKeyPubH": "0x18c4fdb750cf3cf60e58fdac3a67419cd5e05836",
+                "symId": "0x00000000000000002001",
+                "aKeyPubH": "0x0000000000000000000000000000000000000000",
                 "vFlag": "0x0",
                 "country": "0x0",
                 "status": "0x1",
                 "credit": "0x0",
                 "role": "0x1",
                 "refCode": "0x0",
-                "writetime": 0,
-                "hash": "0x32c636492df42933bf55082c38efdab4a9b68de23843043ca617b6772ff4443e",
+                "writeTime": "0x5d9bf803",
+                "hash": "0x289a9abcf00a5959ee7fe11bc157cd3a5882b7ae2f86f4ce338bbe00d07c98a1",
                 "v": "0x0",
-                "r": "0x0",
-                "s": "0x0"
+                "r": "0xe2ad882dfce94e0b04b8239d8ccdd61c43fe309daa980d6226380fc7f2787fd1",
+                "s": "0x762c3710daff628557aa91e12e36618c9071a99a7c7cd7e9b90e9eb7cd548276"
             }
         ],
-        "citizensRoot": "0x2cd6b08381dcff3a8cf7a731dbec929c08d808668013d1724a485ae3571504f3",
-        "hash": "0x3cceeb00193f14520c720d9d6056e7b9aafb749507db9d65f98b5ec31f40f405",
-        "number": "0x0",
-        "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "relatedMbNum": "0x0",
-        "size": "0x31c",
-        "stateRoot": "0xe4bc83b3942b6ad52ee7dfa115489260ec1d8f0ef42bd4187803cf9bfaaf185b"
+        "citizensRoot": "0xf42472230967d1d14e41da263334663514e504b0df967672c8cd4026d1e09486",
+        "hash": "0x486dda2c8470ca2a885cd4cef5a96a4a561cb0f78fa1faad23a60be7d9797acd",
+        "number": "0x1",
+        "parentHash": "0xd3bb1c3e121f790502a22fb64f0d806efae11f7d1de3a5e227380787637f2baa",
+        "relatedMbNum": "0x61c",
+        "size": "0xf6",
+        "stateRoot": "0xf87e330922c1379fc88872b0dc3c8471203adf1362e1f71eec32b5bacec43010"
     }
 }
 ```
@@ -2330,7 +2354,7 @@ See [citizen_getBlockByHash](#citizen_getBlockByHash)
 
 ```json
 //Request
-curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"citizen_getBlockByNumber","params":["0x0", true],"id":100}’ http://127.0.0.1:8545
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"citizen_getBlockByNumber","params":["0x1", true],"id":100}’ http://127.0.0.1:8545
 
 //Result
 see citizen_getCitizenBlockByHash
