@@ -26,11 +26,11 @@ This is the Wiki for the official SymVerse.
 - [SymWallet Android SDK - Source](https://github.com/symverse-lab/Document/wiki/sdk/SymWallet_Android_SDK-source.zip) (download)
 
 ## Gsym (Blockchain-Node)
-- [Gsym User Guide](https://github.com/symverse-lab/Document/wiki/Gsym-User-Guide.pdf) (download)
-- [Bootnode API](https://github.com/symverse-lab/Document/wiki/Bootnode-API)
-- [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
-- [JavaScript Console](https://github.com/symverse-lab/Document/wiki/JavaScriptConsole)
-- [Management API](https://github.com/symverse-lab/Document/wiki/Management-API)
+- [Gsym User Guide](https://github.com/symverse-lab/Document/wiki/gsym/Gsym-User-Guide.pdf) (download)
+- [Bootnode API](https://github.com/symverse-lab/Document/wiki/gsym/Bootnode-API)
+- [Command Line Options](https://github.com/symverse-lab/Document/wiki/gsym/Command-Line-Options)
+- [JavaScript Console](https://github.com/symverse-lab/Document/wiki/gsym/JavaScriptConsole)
+- [Management API](https://github.com/symverse-lab/Document/wiki/gsym/Management-API)
 - Application API
-    - [JSON RPC API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API)
-    - [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API)
+    - [JSON RPC API](https://github.com/symverse-lab/Document/wiki/gsym/JSON-RPC-API)
+    - [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/gsym/JSON-RPC-SCT-API)
