@@ -3,6 +3,7 @@ Welcome to the Symverse wiki page!
 This is the Wiki for the official Symverse golang implementation. 
 
 
+
 ## Technical Document
 - [SymID](https://github.com/symverse-lab/Document/wiki/SymID.pdf) (download)
 - [SymSensus](https://github.com/symverse-lab/Document/wiki/SymSensus.pdf) (download)
@@ -28,7 +29,7 @@ This is the Wiki for the official Symverse golang implementation.
 - [SymWallet Android SDK Guide](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK)
 - [SymWallet Android SDK - Source](https://github.com/symverse-lab/Document/wiki/sdk/SymWallet_Android_SDK-source.zip) (download)
 
-## Gsym
+## Gsym (Blockchain-Node)
 - [Gsym User Guide](https://github.com/symverse-lab/Document/wiki/Gsym-User-Guide.pdf) (download)
 - [Bootnode API](https://github.com/symverse-lab/Document/wiki/Bootnode-API)
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
