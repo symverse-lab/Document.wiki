@@ -8,20 +8,20 @@ This is the Wiki for the official SymVerse.
 - [SymID](https://github.com/symverse-lab/Document/wiki/SymID.pdf) (download)
 - [SymSensus](https://github.com/symverse-lab/Document/wiki/SymSensus.pdf) (download)
 - [Transaction](https://github.com/symverse-lab/Document/wiki/Transaction.pdf) (download)
-- [SCT](https://github.com/symverse-lab/Document/wiki/SCT.pdf) (download)
+- [SCT (SymVerse Contract Template)](https://github.com/symverse-lab/Document/wiki/SCT.pdf) (download)
 - [SymReward](https://github.com/symverse-lab/Document/wiki/SymReward.pdf) (download)
 
 ## Application API
 - [JSON RPC API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API)
 - [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API)
 
-## CA API
+## CA(Citizen Alliance) API
 - [CA API](https://github.com/symverse-lab/Document/wiki/CA-API)
 
 ## SymScan API
 - [SymScan API](https://github.com/symverse-lab/Document/wiki/SymScan-API)
 
-## SCT20 SDK
+## SCT20 SDK (SymVerse Contract Template)
 - [SCT20 Guide](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide.pdf) (download)
 - [SCT20 Sample Project - Source](https://github.com/symverse-lab/Document/wiki/sdk/sct20SampleProject.zip) (download)
 
