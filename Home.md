@@ -1,6 +1,6 @@
 Welcome to the Symverse wiki page!
 
-This is the Wiki for the official Symverse golang implementation. 
+This is the Wiki for the official SymVerse. 
 
 
 
