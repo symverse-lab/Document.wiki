@@ -11,10 +11,6 @@ This is the Wiki for the official SymVerse.
 - [SCT (SymVerse Contract Template)](https://github.com/symverse-lab/Document/wiki/SCT.pdf) (download)
 - [SymReward](https://github.com/symverse-lab/Document/wiki/SymReward.pdf) (download)
 
-## Application API
-- [JSON RPC API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API)
-- [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API)
-
 ## CA(Citizen Alliance) API
 - [CA API](https://github.com/symverse-lab/Document/wiki/CA-API)
 
@@ -35,3 +31,6 @@ This is the Wiki for the official SymVerse.
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
 - [JavaScript Console](https://github.com/symverse-lab/Document/wiki/JavaScriptConsole)
 - [Management APIs](https://github.com/symverse-lab/Document/wiki/Management-API)
+- Application API
+    - [JSON RPC API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API)
+    - [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API)
