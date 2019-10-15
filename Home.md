@@ -3,7 +3,7 @@ Welcome to the Symverse Official Wiki page!
 
 ## Infrastructure Design Document
 - EFDN & PoN (Network & Mechanism) : [kor](https://github.com/symverse-lab/Document/wiki/document/EFDN.pdf) (download)
-- SymID (SSI, DID): [kor](https://github.com/symverse-lab/Document/wiki/document/SymID.pdf) (download)
+- SymID (DID): [kor](https://github.com/symverse-lab/Document/wiki/document/SymID.pdf) (download)
 - SymSensus & BMT (Consensus & Organization of nodes) : [kor](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf) (download)
 - Transaction : [eng](https://github.com/symverse-lab/Document/wiki/document/Transaction.pdf) (download)
 - SCT (SymVerse Contract Template) :
