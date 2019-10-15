@@ -5,7 +5,7 @@ This is the Wiki for the official SymVerse.
 
 
 ## Technical Document
-- [EFDN & PoN (Network)](https://github.com/symverse-lab/Document/wiki/document/EFDN.pdf) (download)
+- [EFDN & PoN (Network & Mechanism)](https://github.com/symverse-lab/Document/wiki/document/EFDN.pdf) (download)
 - [SymID](https://github.com/symverse-lab/Document/wiki/document/SymID.pdf) (download)
 - [SymSensus & BMT](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf) (download)
 - [Transaction](https://github.com/symverse-lab/Document/wiki/document/Transaction.pdf) (download)
