@@ -9,7 +9,7 @@ Welcome to the Symverse Official Wiki page!
 - SCT (SymVerse Contract Template) :
   [eng](https://github.com/symverse-lab/Document/wiki/document/SCT.pdf),
   [kor](https://github.com/symverse-lab/Document/wiki/document/SCT-KOR.pdf) (download)
-- SymReward : [kor](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf) (download)
+- SymReward (Refund of gas fee & New Coin Distribution): [kor](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf) (download)
 
 ## Service Platform API
 - CA(Citizen Alliance) API : 
