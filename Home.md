@@ -9,7 +9,9 @@ This is the Wiki for the official SymVerse.
 - SymID : [kor](https://github.com/symverse-lab/Document/wiki/document/SymID.pdf) (download)
 - SymSensus & BMT : [kor](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf) (download)
 - Transaction : [eng](https://github.com/symverse-lab/Document/wiki/document/Transaction.pdf) (download)
-- SCT (SymVerse Contract Template) : [kor](https://github.com/symverse-lab/Document/wiki/document/SCT.pdf) (download)
+- SCT (SymVerse Contract Template) :
+  [eng](https://github.com/symverse-lab/Document/wiki/document/SCT.pdf),
+  [kor](https://github.com/symverse-lab/Document/wiki/document/SCT-KOR.pdf) (download)
 - SymReward : [kor](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf) (download)
 
 ## Service Platform API
@@ -23,8 +25,7 @@ This is the Wiki for the official SymVerse.
 ## SCT20 SDK (SymVerse Contract Template)
 - SCT20 Guide :
    [eng](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide.pdf),
-   [kor](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide-KOR.pdf) 
-  (download)
+   [kor](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide-KOR.pdf) (download)
 - [SCT20 Sample Project - Source](https://github.com/symverse-lab/Document/wiki/sdk/sct20SampleProject.zip) (download)
 
 ## SymWallet SDK
