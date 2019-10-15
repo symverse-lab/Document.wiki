@@ -17,8 +17,9 @@ This is the Wiki for the official SymVerse.
 - [SymScan API](https://github.com/symverse-lab/Document/wiki/SymScan-API)
 
 ## SCT20 SDK (SymVerse Contract Template)
-- [SCT20 Guide](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide.pdf)
-  ,[(kor)](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide-KOR.pdf) 
+- SCT20 Guide :
+   [eng](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide.pdf)
+  ,[kor](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide-KOR.pdf) 
   (download)
 - [SCT20 Sample Project - Source](https://github.com/symverse-lab/Document/wiki/sdk/sct20SampleProject.zip) (download)
 
