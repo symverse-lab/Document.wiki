@@ -4,7 +4,7 @@ This is the Wiki for the official SymVerse.
 
 
 
-## Technical Document
+## Infrastructure Design Document
 - [EFDN & PoN (Network & Mechanism)](https://github.com/symverse-lab/Document/wiki/document/EFDN.pdf) (download)
 - [SymID](https://github.com/symverse-lab/Document/wiki/document/SymID.pdf) (download)
 - [SymSensus & BMT](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf) (download)
