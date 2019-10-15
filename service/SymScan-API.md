@@ -1,27 +1,27 @@
 # API Service - API
 
-# 유의 사항
-- API는 User-Agent에 단말에서 생성한 고유한 값을 요구합니다.
+# Notice
+- API requests a unique value generated in the device from User-Agent 
     {PlatformDefault} {OS} {AppName}/{AppVersion} ({UUID}+{Random 8Byte Characters})
-    - OS는 현재 단말의 Platform 이름 입니다.
-    - AppName 및 AppVersion은 현재 API를 사용하는 App의 이름과 Version 이름입니다.
-    - UUID는 임의로 생성한 UUID를 사용합니다.
-    - Random 8Byte 문자열은 임의로 생성한 문자열을 사용합니다.
-    - UUID+Random 문자열은 단말에서 저장하여 반복하여 사용합니다.
-    - API Service에서는 사용자를 식별하는 값을 개인키에서 생성하는 값을 사용하지 않으므로(사용자 및 단말기 추적 로그를 생성하지 않음) API 서비스의 연속성을 위해 별도로 생성한 값(앱 인스턴스 추적)을 이용할 수 있습니다.(현재는 사용되지 않음)
+    - OS is the platform name of the current device.
+    - AppName and AppVersion are the name and version of the app currently using the API.
+    - UUID uses a randomly generated UUID.
+    - Random 8-byte string uses a randomly generated string.
+    - UUID + Random string is saved in the device and used repeatedly.
+    - Since API Service does not use the value of the private key to identify the user, you can use the separate generated value (app instance tracking) for the continuity of the API service. (Not currently available)
 - API URL
     https://api.symverse.com
 # Scan
-## Tx 내역 스캔
+## Scan Tx transaction
     POST https://{API_URL}/scan/gettransaction
 
 **Path**
 
-- 없음
+- null
 
 **Parameters**
 
-- 없음
+- null
 
 **Request**
 **Header**
@@ -35,18 +35,18 @@
 
 | Key            | Type   | Value                                                                              |
 | -------------- | ------ | ---------------------------------------------------------------------------------- |
-| check_token    | String | API Sequence 통신시 사용<br>초기화 : 0000                                                  |
-| pcmd           | String | 0 : 가장 최근 것부터 pcnt의 개수 만큼 검색<br>D : pnumidx 부터 이전 것을 검색<br>U : pnumidx 부터 이후 것을 검색 |
-| pcnt           | String | 요청할 개수                                                                             |
-| pnum           | String | 검색을 시작할 아이템의 번호                                                                    |
-| pnumidx        | String | 검색을 시작할 아이템의 Index                                                                 |
-| ptype          | String | SymID의 보냄, 받음 기록을 가져옵니다.<br>A : All<br>T : To<br>F : From                          |
-| SymID          | String | 0x를 포함한 SymID                                                                      |
+| check_token    | String | Use API Sequence call <br>Initialization : 0000                                                  |
+| pcmd           | String | 0 : Search by the number of pcnts from the most recent<br>D : Search for the previous one from pnumidx<br>U : Search for the next one from pnumidx |
+| pcnt           | String | Request amount                                                                             |
+| pnum           | String | The number of the item to start searching                                                                    |
+| pnumidx        | String | Index of the item to start searching                                                               |
+| ptype          | String | Get sent and received records of SymID.<br>A : All<br>T : To<br>F : From                          |
+| SymID          | String | SymID with 0x                                                                      |
 | v_app_code     | String | Application Version Code                                                           |
 | v_app_os       | String | AOS, IOS                                                                           |
 | v_app_version  | String | Application Version Name                                                           |
-| v_country_code | String | ISO 2글자 국가 코드                                                                      |
-| v_device_code  | String | User-Agent에 추가한 {UUID}+{Random 8Byte Characters}                                   |
+| v_country_code | String | ISO two-letter country code                                                                      |
+| v_device_code  | String | {UUID}+{Random 8Byte Characters} added to User-agent                                   |
 
     {
         "check_token": "",
@@ -69,8 +69,8 @@
 | Key                | Type         | Value                |
 | ------------------ | ------------ | -------------------- |
 | transactions       | Object Array |                      |
-| : blockHash        | Hex String   | 블록해시                 |
-| : temp             | long         | 임시 BlockNumber       |
+| : blockHash        | Hex String   | Block hash                 |
+| : temp             | long         | Temporary blockNumber       |
 | : transactionIndex | Hex String   | Tx Index             |
 | : type             | Hex String   | Tx Type              |
 | : nonce            | Hex String   | Tx nonce             |
