@@ -18,7 +18,8 @@ This is the Wiki for the official SymVerse.
 
 ## SCT20 SDK (SymVerse Contract Template)
 - [SCT20 Guide](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide.pdf)
-  [KOR](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide-KOR.pdf) (download)
+  ,[(kor)](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide-KOR.pdf) 
+  (download)
 - [SCT20 Sample Project - Source](https://github.com/symverse-lab/Document/wiki/sdk/sct20SampleProject.zip) (download)
 
 ## SymWallet SDK
