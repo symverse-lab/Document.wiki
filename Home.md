@@ -1,7 +1,4 @@
-Welcome to the Symverse wiki page!
-
-This is the Wiki for the official SymVerse. 
-
+Welcome to the Symverse Official Wiki page!
 
 
 ## Infrastructure Design Document
