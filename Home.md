@@ -7,7 +7,7 @@ Welcome to the Symverse Official Wiki page!
 - SymSensus & BMT (Consensus & Organization of nodes) : [kor](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf) (download)
 - Transaction : [eng](https://github.com/symverse-lab/Document/wiki/Transaction)
 - SCT (SymVerse Contract Template) :
-  [eng](https://github.com/symverse-lab/Document/wiki/document/SCT.pdf),
+  [eng](https://github.com/symverse-lab/Document/wiki/SCT),
   [kor](https://github.com/symverse-lab/Document/wiki/document/SCT-KOR.pdf) (download)
 - SymReward (Refund of gas fee & New Coin Distribution): [kor](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf) (download)
 
