@@ -15,7 +15,7 @@ Types of transaction
 Transaction data
 ================
 
-    params:
+-   parameters
 
 | Field         | Type      | Description                                                               |
 | ------------- | --------- | ------------------------------------------------------------------------- |
@@ -29,21 +29,21 @@ Transaction data
 | workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
 | input         | data      | []byte, rlp encoded data (contract or sct)                                |
 
-    ※ Note
+※ Note
 
-    -   ‘type’ decides the usage of transaction. If this is not specified, the transaction will be general transaction by default.
+-   ‘type’ decides the usage of transaction. If this is not specified, the transaction will be general transaction by default.
 
-        type ‘0’: General transaction (default)
+    type ‘0’: General transaction (default)
 
-        type ‘1’: SCT transaction
+    type ‘1’: SCT transaction
 
-        type ‘2’: Deposit transaction
+    type ‘2’: Deposit transaction
 
-    -   ‘workNodes’ should be included in the transaction by wallet before it is signed. If this is not specified, it will be set from symbase of node by default.
+-   ‘workNodes’ should be included in the transaction by wallet before it is signed. If this is not specified, it will be set from symbase of node by default.
 
-    -   ‘nonce’ will be automatically increased ‘1’ from last state of account, when it is not specified.
+-   ‘nonce’ will be automatically increased ‘1’ from last state of account, when it is not specified.
 
-    -   ‘type’, ‘gas’, ‘gasPrice’, ‘value’, and ‘workNodes’ will be default value, when it is not specified.
+-   ‘type’, ‘gas’, ‘gasPrice’, ‘value’, and ‘workNodes’ will be default value, when it is not specified.
 
 Type ‘0’ - General transaction
 ===============================
