@@ -31,12 +31,9 @@ Transaction data
 
 ※ Note
 -   The address is basically SymID
--   ‘type’ decides the usage of transaction. If this is not specified, the transaction will be general transaction by default.
-
-    type ‘0’: General transaction (default)
-
-    type ‘1’: SCT transaction
-
+-   ‘type’ decides the usage of transaction. If this is not specified, the transaction will be general transaction by default.<br>
+    type ‘0’: General transaction (default)<br>
+    type ‘1’: SCT transaction<br>
     type ‘2’: Deposit transaction
 
 -   ‘workNodes’ should be included in the transaction by wallet before it is signed. If this is not specified, it will be set from symbase of node by default.
@@ -47,9 +44,13 @@ Type ‘0’ - General transaction
 ===============================
 
 -   When ‘type’ is zero(0), it indicates remit transaction compatible with Ethereum. If ‘type’ is not specified, the transaction will be general transaction by default.
+
 -   If ‘to’ is nil, it is a smart contract creation. Otherwise it is general transaction or contract call.
+
 -   ‘input’ is mandatory for contract creation or contract call.
+
 -   In case of contract call, ‘to’ should be contract address.
+
 -   Remit transaction parameters
 
 | Fiend         | Type      | Description                                                               |
