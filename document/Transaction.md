@@ -1,0 +1,246 @@
+Transaction
+
+Types of transaction
+====================
+
+-   General transaction
+
+    -   Remit transaction: Ethereum convention
+
+    -   Smart contract transaction: Ethereum convention
+
+-   SCT transaction: Symverse Contract Template
+
+-   Deposit transaction: Managing deposit
+
+Transaction data
+================
+
+    params:
+
+| Field         | Type      | Description                                                               |
+| ------------- | --------- | ------------------------------------------------------------------------- |
+| from          | address   | [10]bytes, sender address                                                 |
+| to            | address   | [10]bytes, receiver address or contract address or nil                    |
+| gas           | int       | gas amount for executing transaction                                      |
+| gasPrice      | int       | gas price per gas unit                                                    |
+| value         | int       | the value sent with this transaction or amount of deposit                 |
+| nonce         | int       | the count of transaction publication in the account                       |
+| type          | int       | transaction type (0: general(default), 1: sct, 2: deposit)                |
+| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
+| input         | data      | []byte, rlp encoded data (contract or sct)                                |
+
+    ※ Note
+
+    -   ‘type’ decides the usage of transaction. If this is not specified, the transaction will be general transaction by default.
+
+        type ‘0’: General transaction (default)
+
+        type ‘1’: SCT transaction
+
+        type ‘2’: Deposit transaction
+
+    -   ‘workNodes’ should be included in the transaction by wallet before it is signed. If this is not specified, it will be set from symbase of node by default.
+
+    -   ‘nonce’ will be automatically increased ‘1’ from last state of account, when it is not specified.
+
+    -   ‘type’, ‘gas’, ‘gasPrice’, ‘value’, and ‘workNodes’ will be default value, when it is not specified.
+
+Type ‘0’ - General transaction
+===============================
+
+-   When ‘type’ is zero(0), it indicates remit transaction compatible with Ethereum. If ‘type’ is not specified, the transaction will be general transaction by default.
+
+-   If ‘to’ is nil, it is a smart contract creation. Otherwise it is general transaction or contract call.
+
+-   ‘input’ is mandatory for contract creation or contract call.
+
+-   In case of contract call, ‘to’ should be contract address.
+
+-   Remit transaction parameters
+
+| Fiend         | Type      | Description                                                               |
+| ------------- | --------- | ------------------------------------------------------------------------- |
+| from          | address   | [10]bytes, sender address                                                 |
+| to            | address   | [10]bytes, **receiver address**                   |
+| gas           | int       | gas amount for executing transaction                                      |
+| gasPrice      | int       | gas price per gas unit                                                    |
+| value         | int       | the value sent with this transaction                |
+| nonce         | int       | the count of transaction publication in the account                       |
+| type          | int       | transaction type (**0: general(default)**, 1: sct, 2: deposit)                |
+| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
+| input         | data      | []byte, rlp encoded data                                |
+
+-   Contract transaction parameters
+
+| Fiend         | Type      | Description                                                               |
+| ------------- | --------- | ------------------------------------------------------------------------- |
+| from          | address   | [10]bytes, sender address                                                 |
+| to            | address   | [10]bytes, **contract address or nil**                    |
+| gas           | int       | gas amount for executing transaction                                      |
+| gasPrice      | int       | gas price per gas unit                                                    |
+| value         | int       | the value sent with this transaction               |
+| nonce         | int       | the count of transaction publication in the account                       |
+| type          | int       | transaction type (**0: general(default)**, 1: sct, 2: deposit)                |
+| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
+| input         | data      | []byte, rlp encoded data (contract)                                |
+
+
+-   Example
+
+    // Remit transaction
+
+        sym.sendTransaction({from: "0x00021000000000010002", to: "0x00021000000000070002",
+        workNodes: ["0x00021000000000010002", "0x00021000000000080002", "0x00021000000000090002"], 
+        value: web3.toHug(100, "sym")})
+
+    // Contract creation
+
+        sym.sendTransaction({from: " 0x00021000000000010002 ", 
+        workNodes: ["0x00021000000000010002", "0x00021000000000080002", "0x00021000000000090002"], input:"0xf8418080f83d9a30783533373936643736363537323733363534333666363936658830783533353934648b39313834653732613030308c307830303030303030303031",
+        gas: 150000})
+
+    // Contract call
+
+        sym.sendTransaction({from: "0x00021000000000010002", to:"0x0CED1024EEd02B234df2", 
+        workNodes: ["0x00021000000000010002", "0x00021000000000080002", "0x00021000000000090002"], input:"0xf8418080f83d9a30783533373936643736363537323733363534333666363936658830783533353934648b39313834653732613030308c307830303030303030303031", 
+        gas: 150000})
+
+    // Raw transaction
+        
+        sym.sendRawTransaction("0xf8738a0000000000000000000901850430e2340083015f908a00000000000000000009808002cb8a0000000000000000000901a068c19c97383288faa6373c8b058ed386753c767a3e4976937b2afca1515df875a0142de5cf2687167da8d13f51a4767536ea1473b6d46f76edfa644b04aa428901")
+
+    // Check balance
+        
+        sym.getBalance("0x00021000000000010002")
+
+
+Type ‘1’ - SCT transaction
+==========================
+
+-   When ‘type’ is 1, it indicates SCT operation.
+
+-   If ‘to’ is nil, it is SCT creation. Otherwise it is SCT call.
+
+-   ‘input’ is mandatory for SCT creation or SCT call.
+
+-   In case of SCT call, ‘to’ should be contract address.
+
+-   Parameters
+
+| Fiend         | Type      | Description                                                               |
+| ------------- | --------- | ------------------------------------------------------------------------- |
+| from          | address   | [10]bytes, sender address                                                 |
+| to            | address   | [10]bytes, **contract address or nil**                    |
+| gas           | int       | gas amount for executing transaction                                      |
+| gasPrice      | int       | gas price per gas unit                                                    |
+| value         | int       | not used               |
+| nonce         | int       | the count of transaction publication in the account                       |
+| type          | int       | transaction type (0: general(default), **1: sct**, 2: deposit)                |
+| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
+| input         | data      | []byte, **rlp encoded data (sct)**                                |
+
+-   Example
+
+    // SCT creation
+
+        sym.sendTransaction({from: "0x0002A000000000010002”, type: "0x1",input:"0xf8418080f83d9a30783533373936643736363537323733363534333666363936658830783533353934648b39313834653732613030308c307830303030303030303031",
+        gas: 150000})
+
+    // SCT call
+
+        sym.sendTransaction({from: "0x0002A000000000010002”, to: "0x0ced1024eed02b234df2", type: "0x1", 
+        input:"0xde8001db963078303030303030303030303030303030303030303283316634"})
+
+    // Raw transaction
+
+        sendRawTransaction("0xf8918a000200000000000100028a123456789abcde000000808a000036564120696a000194e46ab546f699c95a00840871b8085c6a661b571f010101800101840133ed67840134147986125a994a04ba80a0a755891b6693960828814da9b306a6ffe2f7f52495efb684a3ad0780324801e2a07df54bfe808bacc3a8ae1952680418c9f51130b0c407c75ee6f4e0b43b3f2064")
+
+    // Check SCT state
+
+        sct.getContract("0x0ced1024eed02b234df2")
+
+        sct.getContractAccount("0x0ced1024eed02b234df2", "0x0002A000000000020002”)
+
+Type ‘2’ - Deposit transaction
+==============================
+
+-   When ‘type’ is 2, it indicates deposit operation.
+
+-   If ‘to’ is nil, it is deposit set. Otherwise it is deposit restoration.
+
+-   ‘value’ is amount of deposit for deposit set transaction.
+
+-   ‘from’ and ‘to’ should be same for deposit restoration transaction.
+
+-   In case of deposit set, deposit will be added to amount of the account state.
+
+-   In case of deposit restoration, the deposit amount of the account state will be cleared, except for that the account is acting as Warrant node, or the role of account is CA or Oraclizer.
+
+-   Parameters
+
+| Fiend         | Type      | Description                                                               |
+| ------------- | --------- | ------------------------------------------------------------------------- |
+| from          | address   | [10]bytes, sender address                                                 |
+| to            | address   | [10]bytes, **deposit owner address or nil**                    |
+| gas           | int       | gas amount for executing transaction                                      |
+| gasPrice      | int       | gas price per gas unit                                                    |
+| value         | int       | **amount of deposit**               |
+| nonce         | int       | the count of transaction publication in the account                       |
+| type          | int       | transaction type (0: general(default), 1: sct, **2: deposit**)                |
+| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
+| input         | data      | not used |
+
+-   Example
+
+    // Deposit set
+
+        sym.sendTransaction({from: "0x0002A000000000010002", type: "0x2", value:web3.toHug(20, "sym")})
+
+        sym.setDeposit("0x0002A000000000010002", web3.toHug(20, "sym")) //optional method: gas is set as default and gas price is set as suggested
+
+    // Deposit restoration
+
+        sym.sendTransaction({from: "0x0002A000000000010002", to:"0x0002A000000000010002", type: "0x2"})
+
+        sym.restoreDeposit("0x0002A000000000010002") //optional method: gas is set as default and gas price is set as suggested
+
+    // Raw transaction
+
+        sym.sendRawTransaction("0xf8758a0000000000000000000901850430e2340083015f90808901158e460913d00000838207d002cb8a0000000000000000000980a0dceb7d07d0ba181f8d918a2b61cf9e55f8cac1b19dc94729f56dd7210e0a4b9aa0511c581b649ce6748586f176be60042b6b020fbc22615c5248c14ef54c97fc05")
+
+    // Check deposit
+
+        sym.getDeposit("0x0002A000000000010002")
+
+Appendix – Deposit policy
+=========================
+
+-   Deposit set
+
+    - User can set a deposit only for their own account at any time.
+
+    - If the deposit set transaction is issued, the balance is deducted and
+    converted to a deposit at account state.
+
+    - The deposit set transaction can be issued several times even if the balance
+    is enough.
+
+-   Deposit restoration
+
+    - User can restore a deposit only for their own account at any time.
+
+    - However, deposit restoration transaction is failed if account is in activity
+    as Warrant node or CA or Oraclizer.
+
+    - If deposit restoration transaction is succeeded, all deposit is cleared and
+    converted to a balance at account state.
+
+-   Restriction of restoring deposit
+
+    - When an account is acting as Warrant node, in other words, SymID is included
+    in current/active warrant block.
+
+    - When the role of account is CA.
+
+    - When the role of account is Oraclizer.
