@@ -1,7 +1,6 @@
 # CA Service - API
 
 # 유의 사항
-- 기존에 만들어진 문서는 현재 통신 변경사항이 반영되지 않았기 때문에 이 문서가 가장 최신의 내용입니다.
 - 현재 회원가입 단계 및 통신은 익명계정 가입 기능 지원을 위해 현 3단계(인증요청, 인증확인, 회원가입)를 1단계로 단순화 하는 작업이 반영될 예정입니다.
 - 회원가입 단계가 단순화 된 이후에는 별도의 인증을 위한 통신이 추가됩니다.
 - CA에 등록된 정보를 수정하기 위해서는 상호인증을 진행해야 합니다.
@@ -98,7 +97,7 @@
 | ---------------- | ------ | ---------------------------------------------------------------------------------- |
 | id               | String | 인증 식별용 ID                                                                          |
 | mobileNum        | String | 인증 요청한 휴대전화 번호                                                                     |
-| publicKeyHash    | String | 개인키를 생성한 후 만들어진 SymVerse용 PublicKey Hash<br>PublicKey → SHA-3 256 → Latest 20Bytes |
+| publicKeyHash    | String | 개인키를 생성한 후 만들어진 PublicKey Hash<br>PublicKey → SHA-3 256 → Latest 20Bytes |
 | userNm           | String | 사용자 이름(닉네임)                                                                        |
 | verificationType | String | 인증 식별 요청을 진행한 타입<br>CELL_PHONE<br>EMAIL                                            |
 
@@ -118,7 +117,7 @@
 | httpStatus         | String        | OK                                                                                               |
 | message            | String        | success                                                                                          |
 | : symId            | String        | SymID                                                                                            |
-| : citizenBlockList | Array[Object] | CA에서 관리하는 SymID의 정보 레코드 전체<br>GSym에 citizen_getCitizenBySymId으로 블록체인에 추가된 정보를 얻을 수 있으므로 참고적으로 사용 |
+| : citizenBlockList | Array[Object] | CA에서 관리하는 SymID의 정보 레코드 전체<br>GSym(Blockchain-Node) JSON RPC API 중 [citizen_getCitizenBySymId](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#citizen_getcitizenbysymid)을 이용해서 블록체인에서 동일한 정보를 얻을 수 있다. |
 
     {
         "httpStatus": "OK",

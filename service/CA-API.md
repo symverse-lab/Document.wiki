@@ -1,10 +1,9 @@
 # CA Service - API
 
 # Notice
-- Previously created documents do not reflect on current changes, this is the most up-to-date.
 - Current membership registration process and call will streamline the current three phases (authentication request, certification verification, membership registration) into one step to support the anonymous account registration function.
 - After the registration step is streamlined, additional call for authentication will be added later.
-- Cross-verification is required to modify the information registered with the CA..
+- Mutual Authentication is required to modify the information registered with the CA..
 - CA URL
     https://ca.symverse.com
 # Membership Registration
@@ -98,7 +97,7 @@
 | ---------------- | ------ | ---------------------------------------------------------------------------------- |
 | id               | String | Verification ID for identification                                                                          |
 | mobileNum        | String | Mobile number requested for verification                                                                     |
-| publicKeyHash    | String | Generated SymVerse PublicKey Hash after creating private key <br>PublicKey → SHA-3 256 → Latest 20Bytes |
+| publicKeyHash    | String | Generated PublicKey Hash after creating private key <br>PublicKey → SHA-3 256 → Latest 20Bytes |
 | userNm           | String | user name (nickname)                                                                        |
 | verificationType | String | Type of request proceeded for id verification<br>CELL_PHONE<br>EMAIL                                            |
 
@@ -118,7 +117,7 @@
 | httpStatus         | String        | OK                                                                                               |
 | message            | String        | Success                                                                                          |
 | : symId            | String        | SymID                                                                                            |
-| : citizenBlockList | Array[Object] | Full record of SymID managed by CA<br>Used as a reference as it can retreive information that are later added to the blockchain via citizen_getCitizenBySymId in GSym. |
+| : citizenBlockList | Array[Object] | Full record of SymID managed by CA<br>It can retreive information that are later added to the blockchain via [citizen_getCitizenBySymId](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#citizen_getcitizenbysymid) in GSym(Blockchain Node)  JSON RPC API. |
 
     {
         "httpStatus": "OK",
@@ -163,17 +162,17 @@
 # Modify membership information
 ## Change basic information of a member account
 
-**Two-way verification**
+**Mutual Authentication**
 **Send memer information**
 
 ## Request account lockout
 
-**Two-way verification**
+**Mutual Authentication**
 **Request account lockout**
 
 ## Request for unlock
 
-**Two-way verification**
+**Mutual Authentication**
 **Request to dimiss lock account**
 
 - Perform only upon request and unlock process is conducted by a separate verification process from the CA.
