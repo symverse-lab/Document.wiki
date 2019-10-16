@@ -12,6 +12,7 @@
         Solidity.
 
     -   Can be developed by a simple API call, which reduces development time.
+    
     ![sct_usage](https://github.com/symverse-lab/Document/wiki/document/image/sct_usage.png)
 
 
@@ -179,7 +180,7 @@
 >   **Total Gas = SCT Gas Fee + Transaction Gas Fee (Unit: Hug)**
 
 | Type  | Function                  | Explanation                | SCT Gas | Total Gas |
-|-------|---------------------------|----------------------------|---------|-----------|
+|-------|---------------------------|----------------------------|--------:|----------:|
 | SCT20 | SCT20_CREATE              | Create SCT20 contract      | 49,000  | 70,000    |
 |       | SCT20_TRANSFER            | Transfer token             | 7,000   | 28,000    |
 |       | SCT20_TRANSFER_FROM       | Token delegation transfer  | 9,000   | 30,000    |
