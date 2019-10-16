@@ -8,7 +8,7 @@ Welcome to the Symverse Official Wiki page!
 - Transaction : [eng](https://github.com/symverse-lab/Document/wiki/Transaction)
 - SCT (SymVerse Contract Template) :
   [eng](https://github.com/symverse-lab/Document/wiki/SCT),
-  [kor](https://github.com/symverse-lab/Document/wiki/document/SCT-KOR.pdf) (download)
+  [kor](https://github.com/symverse-lab/Document/wiki/document/SCT-KOR.pdf) 
 - SymReward (Refund of gas fee & New Coin Distribution): [kor](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf) (download)
 
 ## Service Platform API
