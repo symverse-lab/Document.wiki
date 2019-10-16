@@ -20,6 +20,7 @@
 
 # Setting up the SDK 
 ## AndroidManifest.xml
+```xml
     <!--
         {appId} : Issued ID at the requested App
         i.e.) <meta-data android:name="SymAppID" android:value="aBs3hLh5ei0K"/>
@@ -37,8 +38,10 @@
         </intent-filter>
     
     </receiver>
+```    
 # Receive responses to requests
 ## CustomServiceReceiver.java
+```java
     @Override
     public void onReceive(RequestId requestId, WalletAPI.API api, SendData sendData, ReceiveData receiveData) {
         if (receiveData.getStatus().equals("success")) {
@@ -86,6 +89,8 @@
             // Failed
         }
     }
+```
+
 # SymWallet API
 - Provide functions of SymWallet
 ## Send
