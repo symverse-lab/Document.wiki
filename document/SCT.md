@@ -84,13 +84,13 @@
 >   Spender can send tokens to other accounts for the amount allotted by the
 >   delegator.
 
->   For an example
-
+>   For an example <br>
 >   In the situation where there is Owner (A), User (B, C)
 
 >       - When A owns 100 tokens,
 >       - A appoints B as Spender and delegates 50 remittance rights.
->       - B sends 10 of the 50 delegated by A to C. (SCT \* \_TRANSFER_FROM)
+>       - B sends 10 of the 50 delegated by A to C. (SCT*_TRANSFER_FROM)
+
 >       ※ B cannot appoint C as Spender. (Accounts appointed as Spender cannot
 >       delegate remittance rights to another account.)
 >       ※ When B (Spender) sends the tokens to another account, the transaction is
