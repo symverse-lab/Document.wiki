@@ -92,7 +92,7 @@
     ※ B cannot appoint C as Spender. (Accounts appointed as Spender cannot delegate remittance rights to another account.)<br>
     ※ When B (Spender) sends the tokens to another account, the transaction is made with using B’s private key, however the actual tokens are sent from A to C.
 
-    *Delegating a Spender account is used for two reasons.*
+    **Delegating a Spender account is used for two reasons.**
 
     `First`, it is used when a token holder can't manage the tokens alone.<br>
     `Second`, it is used to prevent the loss of the private key of the holder’s account. If the Owner designates a Spender and the Application Server is operated using a Spender’s account, the Owner can designate a new Spender when the Application Server loses or leaks the private key due to hacking.
