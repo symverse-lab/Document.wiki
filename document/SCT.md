@@ -1,4 +1,4 @@
-**SCT(Symverse Contract Template) Introduction**
+**SCT(Symverse Contract Template)**
 ================================================
 
 **Features**
@@ -12,7 +12,7 @@
         Solidity.
 
     -   Can be developed by a simple API call, which reduces development time.
-    ![sct_usage](./image/sct_usage.png)
+    ![sct_usage](https://github.com/symverse-lab/Document/wiki/document/image/sct_usage.png)
 
 
 -   **Reduce maintenance costs**
