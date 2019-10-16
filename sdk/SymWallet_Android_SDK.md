@@ -109,8 +109,9 @@
 | value     | Amount to send. For value without Decimal Scale, input as String type.     |
 
 **Code**
-
+```java
     SymSDK.WalletAPI.send(accplicationContext, callbackReceiver, "0x010000000002", "0x00020000000000000002", "1000000000000000000")
+```    
 ## Paid
 - Provides payment functions using SymWallet.
 - Addition provision is needed in order to display the payment information such as ID, store name, and product name. Moreover, it must pay special attention to the actual payment price before delivering, since the price is determined as `value * quantities-discount`.
@@ -135,8 +136,9 @@
 | discount   | Discounted price (Available in the future)                                                                |
 
 **Code**
-
+```java
     SymSDK.WalletAPI.paid(accplicationContext, callbackReceiver, "0x010000000002", "Sym Store", "item_0100012", "SymCafe Expresso", "0x010000000002", "0x00020000000000000002", "15", "2", "1")
+```    
 ## SignIn
 - Create linked account data by using SymWallet
 - Sign and deliver linked data with the selected keystore file
@@ -157,8 +159,9 @@
 | user      | `UUID` or equivalent used by the requesting service                    |
 
 **Code**
-
+```java
     String messageHashString = SymSDK.WalletAPI.signIn(applicationContext, callbackReceiver, "aBs3hLh5ei0K", "user_0")
+```    
 ## SignData
 - Create linked account data by using SymWallet
 - Sign and deliver linked data with the selected keystore file
@@ -176,8 +179,9 @@
 | data      | String data for delivering sign                                 |
 
 **Code**
-
+```java
     String messageHashString = SymSDK.WalletAPI.signData(applicationContext, callbackReceiver, data)
+```    
 ## VerifyingSign
 - The signature is verified through the SymWallet.
 - Deliver the signature to be verified by the service.
@@ -193,8 +197,9 @@
 | sign      | Delivering signed data through SignIn or SignData without modification (Hex String)     |
 
 **Code**
-
+```java
     String messageHashString = SymSDK.WalletAPI.verifyingSign(applicationContext, callbackReceiver, sign)
+```    
 ## ListKeyStore
 - Sends the list of SymVerse keystores running on SymWallet.
 - Only SymIDs are sent from the keystore and it can be used to find SymIDs that are mapped with the service subscriber.
@@ -208,8 +213,9 @@
 | receiver  | Receiver that handles Callback which implements WalletServiceReceiver interface  |
 
 **Code**
-
+```java
     SymSDK.WalletAPI.exportKey(applicationContext, callbackReceiver)
+```    
 ## ExportKey
 - Extract keyStore from SymWallet.
 - The extracted KeyStore is used in the server-side SDK  for dApp service development and cannot be used in wallets.
