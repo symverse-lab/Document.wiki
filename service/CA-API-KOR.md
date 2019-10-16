@@ -117,7 +117,7 @@
 | httpStatus         | String        | OK                                                                                               |
 | message            | String        | success                                                                                          |
 | : symId            | String        | SymID                                                                                            |
-| : citizenBlockList | Array[Object] | CA에서 관리하는 SymID의 정보 레코드 전체<br>GSym(Blockchain-Node) JSON RPC API 중 [citizen_getCitizenBySymId](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#citizen_getcitizenbysymid)을 이용해서 블록체인에서 동일한 정보를 얻을 수 있다. |
+| : citizenBlockList | Array[Object] | CA에서 관리하는 SymID의 정보 레코드 전체, <br>GSym(Blockchain-Node) JSON RPC API 중 [citizen_getCitizenBySymId](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#citizen_getcitizenbysymid)을 이용해서 블록체인에서 동일한 정보를 얻을 수 있다. |
 
     {
         "httpStatus": "OK",
