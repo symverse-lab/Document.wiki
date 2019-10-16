@@ -91,19 +91,13 @@
 >       - A appoints B as Spender and delegates 50 remittance rights.
 >       - B sends 10 of the 50 delegated by A to C. (SCT*_TRANSFER_FROM)
 
->       ※ B cannot appoint C as Spender. (Accounts appointed as Spender cannot
->       delegate remittance rights to another account.)
->       ※ When B (Spender) sends the tokens to another account, the transaction is
->       made with using B’s private key, however the actual tokens are sent from A to C.
+>       ※ B cannot appoint C as Spender. (Accounts appointed as Spender cannot delegate remittance rights to another account.)
+>       ※ When B (Spender) sends the tokens to another account, the transaction is made with using B’s private key, however the actual tokens are sent from A to C.
 
 >   **Delegating a Spender account is used for two reasons.**
 
 >       First, it is used when a token holder can't manage the tokens alone.
-
->       Second, it is used to prevent the loss of the private key of the holder’s
->       account. If the Owner designates a Spender and the Application Server is
->       operated using a Spender’s account, the Owner can designate a new Spender
->       when the Application Server loses or leaks the private key due to hacking.
+>       Second, it is used to prevent the loss of the private key of the holder’s account. If the Owner designates a Spender and the Application Server is operated using a Spender’s account, the Owner can designate a new Spender when the Application Server loses or leaks the private key due to hacking.
 
 **SCT API**
 ===========
@@ -112,24 +106,17 @@
 
 >   The SCT Write API is handled using SendTransaction or SendRawTransaction.
 
->   Other parts of the general transaction and the SCT transaction are as
->   follows:
+>   Other parts of the general transaction and the SCT transaction are as follows:
 
->   **to ** : Null means generation, SCT address means execution of the SCT
->   function.
+>   **to** : Null means generation, SCT address means execution of the SCT function.
 
 >   **type** : 0x1 (general transaction is 0x0)
 
->   **input(or data)** : It is the RLP Encoding value of type, method, and
->   parameter.
-
--   Type : Type of SCT to execute.
-
--   Method : The method code of the SCT to execute.
-
--   Parameter : The parameter of the method of the SCT to execute.
-
->   input = rlpEncode[ \${Type}, \${Method}, \${Parameter} ]
+>   **input(or data)** : It is the RLP Encoding value of type, method, and parameter.<br>
+>       - Type : Type of SCT to execute.<br>
+>       - Method : The method code of the SCT to execute.<br>
+>       - Parameter : The parameter of the method of the SCT to execute.<br>
+>       input = rlpEncode[ \${Type}, \${Method}, \${Parameter} ]
 
 >   Ex.) How to create SCT20
 
