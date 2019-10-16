@@ -89,8 +89,8 @@
         - A appoints B as Spender and delegates 50 remittance rights.
         - B can send 10 of the 50 delegated by A to C. (SCT*_TRANSFER_FROM)
 
-        ※ B cannot appoint C as Spender. (Accounts appointed as Spender cannot delegate remittance rights to another account.)<br>
-        ※ When B (Spender) sends the tokens to another account, the transaction is made with using B’s private key, however the actual tokens are sent from A to C.
+    ※ B cannot appoint C as Spender. (Accounts appointed as Spender cannot delegate remittance rights to another account.)<br>
+    ※ When B (Spender) sends the tokens to another account, the transaction is made with using B’s private key, however the actual tokens are sent from A to C.
 
     *Delegating a Spender account is used for two reasons.*
 
