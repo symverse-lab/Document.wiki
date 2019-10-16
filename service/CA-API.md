@@ -148,32 +148,28 @@
         }
     }
 # User Verification
-## One-way verification
+ ## One-way verification
+  **Step 1. Request nonce**
+  **Step 2. Send account signature**
 
-**Request nonce**
-**Send account signature**
+ ## Two-way verification
+  **Step 1. Request nonce**
+  **Step 2. Confirm server signature**
+  **Step 3. Send account signature**
 
-## Two-way verification
-
-**Request nonce**
-**Confirm server signature**
-**Send account signature**
 
 # Modify membership information
-## Change basic information of a member account
+ ## Change basic information of a member account
+  **Step 1. Mutual Authentication**
+  **Step 2. Send memer information**
 
-**Mutual Authentication**
-**Send memer information**
+ ## Request account lockout
+  **Step 1. Mutual Authentication**
+  **Step 2. Request account lockout**
 
-## Request account lockout
-
-**Mutual Authentication**
-**Request account lockout**
-
-## Request for unlock
-
-**Mutual Authentication**
-**Request to dimiss lock account**
+ ## Request for unlock
+  **Step 1. Mutual Authentication**
+  **Step 2. Request to dimiss lock account**
 
 - Perform only upon request and unlock process is conducted by a separate verification process from the CA.
 
