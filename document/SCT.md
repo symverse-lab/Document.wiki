@@ -108,15 +108,13 @@
 
 >   Other parts of the general transaction and the SCT transaction are as follows:
 
->   **to** : Null means generation, SCT address means execution of the SCT function.
-
->   **type** : 0x1 (general transaction is 0x0)
-
->   **input(or data)** : It is the RLP Encoding value of type, method, and parameter.<br>
->       - Type : Type of SCT to execute.<br>
->       - Method : The method code of the SCT to execute.<br>
->       - Parameter : The parameter of the method of the SCT to execute.<br>
->       input = rlpEncode[ \${Type}, \${Method}, \${Parameter} ]
+>       to : Null means generation, SCT address means execution of the SCT function.
+>       type : 0x1 (general transaction is 0x0)
+>       input(or data)** : It is the RLP Encoding value of type, method, and parameter.
+>           - Type : Type of SCT to execute.
+>           - Method : The method code of the SCT to execute.
+>           - Parameter : The parameter of the method of the SCT to execute.
+>           ※ input = rlpEncode[ ${Type}, ${Method}, ${Parameter} ]
 
 >   Ex.) How to create SCT20
 
