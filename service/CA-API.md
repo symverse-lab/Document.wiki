@@ -112,12 +112,12 @@
 **Response**
 **Payload**
 
-| Key                | Type          | Value                                                                                            |
-| ------------------ | ------------- | ------------------------------------------------------------------------------------------------ |
-| httpStatus         | String        | OK                                                                                               |
-| message            | String        | Success                                                                                          |
-| : symId            | String        | SymID                                                                                            |
-| : citizenBlockList | Array[Object] | Full record of SymID managed by CA, <br>It can retreive information that are later added to the blockchain via [citizen_getCitizenBySymId](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#citizen_getcitizenbysymid) in GSym(Blockchain Node)  JSON RPC API. |
+| Key                 | Type          | Value                                                                                            |
+| ------------------- | ------------- | ------------------------------------------------------------------------------------------------ |
+| httpStatus          | String        | OK                                                                                               |
+| message             | String        | Success                                                                                          |
+| : symId             | String        | SymID                                                                                            |
+| : citizenBlockList  | Array[Object] | Full record of SymID managed by CA, <br>It can retreive information that are later added to the blockchain via [citizen_getCitizenBySymId](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#citizen_getcitizenbysymid) in GSym(Blockchain Node)  JSON RPC API. |
 
     {
         "httpStatus": "OK",
