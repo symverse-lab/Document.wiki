@@ -40,22 +40,16 @@ Transaction data
     type ‘2’: Deposit transaction
 
 -   ‘workNodes’ should be included in the transaction by wallet before it is signed. If this is not specified, it will be set from symbase of node by default.
-
 -   ‘nonce’ will be automatically increased ‘1’ from last state of account, when it is not specified.
-
 -   ‘type’, ‘gas’, ‘gasPrice’, ‘value’, and ‘workNodes’ will be default value, when it is not specified.
 
 Type ‘0’ - General transaction
 ===============================
 
 -   When ‘type’ is zero(0), it indicates remit transaction compatible with Ethereum. If ‘type’ is not specified, the transaction will be general transaction by default.
-
 -   If ‘to’ is nil, it is a smart contract creation. Otherwise it is general transaction or contract call.
-
 -   ‘input’ is mandatory for contract creation or contract call.
-
 -   In case of contract call, ‘to’ should be contract address.
-
 -   Remit transaction parameters
 
 | Fiend         | Type      | Description                                                               |
