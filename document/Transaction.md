@@ -55,29 +55,29 @@ Type ‘0’ - General transaction
 
 | Fiend         | Type      | Description                                                               |
 | ------------- | --------- | ------------------------------------------------------------------------- |
-| from          | address   | [10]bytes, sender address                                                 |
-| to            | address   | [10]bytes, **receiver address**                   |
-| gas           | int       | gas amount for executing transaction                                      |
-| gasPrice      | int       | gas price per gas unit                                                    |
-| value         | int       | the value sent with this transaction                |
-| nonce         | int       | the count of transaction publication in the account                       |
-| type          | int       | transaction type (**0: general(default)**, 1: sct, 2: deposit)                |
+| from          | address   | [10]bytes, sender address                   |
+| to            | address   | [10]bytes, `receiver address`               |
+| gas           | int       | gas amount for executing transaction        |
+| gasPrice      | int       | gas price per gas unit                      |
+| value         | int       | the value sent with this transaction        |
+| nonce         | int       | the count of transaction publication in the account |
+| type          | int       | transaction type (`0: general(default)`, 1: sct, 2: deposit) |
 | workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
-| input         | data      | []byte, rlp encoded data                                |
+| input         | data      | []byte, rlp encoded data                    |
 
 -   Contract transaction parameters
 
 | Fiend         | Type      | Description                                                               |
 | ------------- | --------- | ------------------------------------------------------------------------- |
-| from          | address   | [10]bytes, sender address                                                 |
-| to            | address   | [10]bytes, **contract address or nil**                    |
-| gas           | int       | gas amount for executing transaction                                      |
-| gasPrice      | int       | gas price per gas unit                                                    |
-| value         | int       | the value sent with this transaction               |
-| nonce         | int       | the count of transaction publication in the account                       |
-| type          | int       | transaction type (**0: general(default)**, 1: sct, 2: deposit)                |
+| from          | address   | [10]bytes, sender address                   |
+| to            | address   | [10]bytes, `contract address or nil`        |
+| gas           | int       | gas amount for executing transaction        |
+| gasPrice      | int       | gas price per gas unit                      |
+| value         | int       | the value sent with this transaction        |
+| nonce         | int       | the count of transaction publication in the account  |
+| type          | int       | transaction type (`0: general(default)`, 1: sct, 2: deposit) |
 | workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
-| input         | data      | []byte, rlp encoded data (contract)                                |
+| input         | data      | []byte, rlp encoded data (contract)         |
 
 
 -   Example
@@ -116,17 +116,17 @@ Type ‘1’ - SCT transaction
 
 -   Parameters
 
-| Fiend         | Type      | Description                                                               |
-| ------------- | --------- | ------------------------------------------------------------------------- |
-| from          | address   | [10]bytes, sender address                                                 |
-| to            | address   | [10]bytes, **contract address or nil**                    |
-| gas           | int       | gas amount for executing transaction                                      |
-| gasPrice      | int       | gas price per gas unit                                                    |
-| value         | int       | not used               |
-| nonce         | int       | the count of transaction publication in the account                       |
-| type          | int       | transaction type (0: general(default), **1: sct**, 2: deposit)                |
-| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
-| input         | data      | []byte, **rlp encoded data (sct)**                                |
+| Fiend         | Type      | Description                                                              |
+| ------------- | --------- | ------------------------------------------------------------------------ |
+| from          | address   | [10]bytes, sender address                                                |
+| to            | address   | [10]bytes, `contract address or nil`                                     |
+| gas           | int       | gas amount for executing transaction                                     |
+| gasPrice      | int       | gas price per gas unit                                                   |
+| value         | int       | not used                                                                 |
+| nonce         | int       | the count of transaction publication in the account                      |
+| type          | int       | transaction type (0: general(default), `1: sct`, 2: deposit)             |
+| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3) |
+| input         | data      | []byte, `rlp encoded data (sct)`                                         |
 
 -   Example
 
@@ -168,12 +168,12 @@ Type ‘2’ - Deposit transaction
 | Fiend         | Type      | Description                                                               |
 | ------------- | --------- | ------------------------------------------------------------------------- |
 | from          | address   | [10]bytes, sender address                                                 |
-| to            | address   | [10]bytes, **deposit owner address or nil**                    |
+| to            | address   | [10]bytes, `deposit owner address or nil`                                 |
 | gas           | int       | gas amount for executing transaction                                      |
 | gasPrice      | int       | gas price per gas unit                                                    |
-| value         | int       | **amount of deposit**               |
+| value         | int       | `amount of deposit`                                                       |
 | nonce         | int       | the count of transaction publication in the account                       |
-| type          | int       | transaction type (0: general(default), 1: sct, **2: deposit**)                |
+| type          | int       | transaction type (0: general(default), 1: sct, `2: deposit`)              |
 | workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
 | input         | data      | not used |
 
