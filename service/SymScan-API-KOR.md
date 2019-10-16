@@ -1,4 +1,3 @@
-# API Service - API
 
 # 유의 사항
 - API는 User-Agent에 단말에서 생성한 고유한 값을 요구합니다.

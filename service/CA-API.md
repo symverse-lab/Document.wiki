@@ -1,4 +1,4 @@
-# CA Service - API
+
 
 # Notice
 - Current membership registration process and call will streamline the current three phases (authentication request, certification verification, membership registration) into one step to support the anonymous account registration function.

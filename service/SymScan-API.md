@@ -1,4 +1,3 @@
-# API Service - API
 
 # Notice
 - API requests a unique value generated in the device from User-Agent 
