@@ -25,13 +25,13 @@
 **Response**
 **Payload**
 
-| Key               | Type    | Value     |
-| ----------------- | ------- | --------- |
-| httpStatus        | String  | OK        |
-| message           | String  | success   |
-| result            | Object  |           |
-| : id              | Integer | Verification ID for identification |
-| : verificationNum | String  | Confirmation verification code  |
+| Key               | Type    | Value                                 |
+| ----------------- | ------- | ------------------------------------- |
+| httpStatus        | String  | OK                                    |
+| message           | String  | success                               |
+| result            | Object  |                                       |
+| : id              | Integer | Verification ID for identification    |
+| : verificationNum | String  | Confirmation verification code        |
 
     {
         "httpStatus": "OK",
@@ -55,10 +55,10 @@
 **Request**
 **Payload**
 
-| Key             | Type   | Value     |
-| --------------- | ------ | --------- |
+| Key             | Type   | Value                              |
+| --------------- | ------ | ---------------------------------- |
 | id              | String | Verification ID for identification |
-| verificationNum | String | Confirmation verification code  |
+| verificationNum | String | Confirmation verification code     |
 
     {
         "id": "2762",
@@ -68,10 +68,10 @@
 **Response**
 **Payload**
 
-| Key        | Type   | Value   |
-| ---------- | ------ | ------- |
-| httpStatus | String | OK      |
-| message    | String | Success |
+| Key        | Type   | Value           |
+| ---------- | ------ | --------------- |
+| httpStatus | String | OK              |
+| message    | String | Success         |
 | result     | String | Server message  |
 
     {
@@ -93,13 +93,13 @@
 **Request**
 **Payload**
 
-| Key              | Type   | Value                                                                              |
-| ---------------- | ------ | ---------------------------------------------------------------------------------- |
-| id               | String | Verification ID for identification                                                                          |
-| mobileNum        | String | Mobile number requested for verification                                                                     |
-| publicKeyHash    | String | Generated PublicKey Hash after creating private key <br>PublicKey → SHA-3 256 → Latest 20Bytes |
-| userNm           | String | user name (nickname)                                                                        |
-| verificationType | String | Type of request proceeded for id verification<br>CELL_PHONE<br>EMAIL                                            |
+| Key              | Type   | Value                                                                                             |
+| ---------------- | ------ | ------------------------------------------------------------------------------------------------- |
+| id               | String | Verification ID for identification                                                                |
+| mobileNum        | String | Mobile number requested for verification                                                          |
+| publicKeyHash    | String | Generated PublicKey Hash after creating private key (PublicKey → SHA-3 256 → Latest 20Bytes)      |
+| userNm           | String | user name (nickname)                                                                              |
+| verificationType | String | Type of request proceeded for id verification (CELL_PHONE or EMAIL)                               |
 
     {
         "id": "2762",
