@@ -64,8 +64,8 @@
 
 >   The Creator can appoint and revoke Owner to one account.
 
->       - appoint : SCT\*_APPROVE
->       - dismiss : SCT\*_DECREASE_APPROVE
+>       - appoint : SCT*_APPROVE
+>       - dismiss : SCT*_DECREASE_APPROVE
 
 >   When creating the initial contract, the Creator must designate itself as
 >   Owner or another account as Owner.
