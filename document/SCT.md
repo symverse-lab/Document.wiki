@@ -119,7 +119,7 @@
 ```javascript
     // Setting SCT Parameter
     sct_param = "[
-       "20", // Type
+        "20", // Type
         "0", // Method
         [
             "SymToken", // Token Name
@@ -129,7 +129,6 @@
         ]
     ])"
 
-    // rlp encoding
     // rlp encoding rule is same the ethereum.
     rlp.encode(sct_param)
 
@@ -169,8 +168,8 @@
 **SCT Function and Gas Fee**
 ============================
 
-    SYM Coin is needed to create and use SCT contracts. 
-    Gas Fee is the number of SYM Coins needed to call the SCT function.
+SYM Coin is needed to create and use SCT contracts. 
+Gas Fee is the number of SYM Coins needed to call the SCT function.
 
                         **Total Gas = SCT Gas Fee + Transaction Gas Fee (Unit: Hug)**
 
