@@ -117,22 +117,22 @@
     Ex.) How to create SCT20
 
 ```javascript
-    // Setting SCT Parameter
+    //Setting SCT Parameter
     sct_param = "[
-        "20", // Type
-        "0", // Method
+        "20", //Type
+        "0",  //Method
         [
-            "SymToken", // Token Name
-            "STK",      // Token Symbol
-            "0x5000000000000000", //Total Supply
+            "SymToken", //Token Name
+            "STK",      //Token Symbol
+            "0x5000000000000000",    //Total Supply
             "0x00000000000000000001" //Contract Owner SymID"
         ]
     ])"
 
-    // rlp encoding rule is same the ethereum.
+    //rlp encoding rule is same the ethereum.
     rlp.encode(sct_param)
 
-    // result of rlp ending (It use as an input value of transaction)
+    //result of rlp ending (It use as an input value of transaction)
     "0xe00280dd8c53796d7665727365436f696e8353594d0a8a00000000000000000001"
 
     sym.sendTransaction({
@@ -146,8 +146,8 @@
     Ex.) How to search the SCT
 ```javascript
         sct.getContract(
-            '0x02ba6482f454606ea5f9', // SCT address
-            'latest' // block number to search (default: latest)
+            '0x02ba6482f454606ea5f9', //SCT address
+            'latest' //block number to search (default: latest)
         )
         //Result
         {
