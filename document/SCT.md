@@ -62,9 +62,10 @@
 
 -   **Creator**
 
->   The Creator can appoint and revoke Owner to one account.<br>
->    \- appoint : SCT\*_APPROVE<br>
->    \- dismiss : SCT\*_DECREASE_APPROVE
+>   The Creator can appoint and revoke Owner to one account.
+
+>       - appoint : SCT\*_APPROVE
+>       - dismiss : SCT\*_DECREASE_APPROVE
 
 >   When creating the initial contract, the Creator must designate itself as
 >   Owner or another account as Owner.
@@ -72,9 +73,10 @@
 -   **Owner**
 
 >   Owner has all the rights of the Creator’s. However, the following two
->   functions of SCT21 are excluded under Owner.<br>
->    \- SCT21_SUB_LOCK_AMOUNT<br>
->    \- SCT21_ADD_LOCK_AMOUNT
+>   functions of SCT21 are excluded under Owner.
+
+>       - SCT21_SUB_LOCK_AMOUNT
+>       - SCT21_ADD_LOCK_AMOUNT
 
 -   **Spender (Delegator)**
 
