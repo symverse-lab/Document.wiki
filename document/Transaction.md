@@ -1,4 +1,3 @@
-Transaction
 
 Types of transaction
 ====================
