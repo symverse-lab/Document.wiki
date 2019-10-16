@@ -81,7 +81,7 @@ Type ‘0’ - General transaction
 
 
 -   Example
-
+```javascript
     // Remit transaction
 
         sym.sendTransaction({from: "0x00021000000000010002", to: "0x00021000000000070002", workNodes: ["0x00021000000000010002", "0x00021000000000080002", "0x00021000000000090002"], value: web3.toHug(100, "sym")})
@@ -101,7 +101,7 @@ Type ‘0’ - General transaction
     // Check balance
         
         sym.getBalance("0x00021000000000010002")
-
+```
 
 Type ‘1’ - SCT transaction
 ==========================
@@ -129,7 +129,7 @@ Type ‘1’ - SCT transaction
 | input         | data      | []byte, `rlp encoded data (sct)`                                         |
 
 -   Example
-
+```javascript
     // SCT creation
 
         sym.sendTransaction({from: "0x0002A000000000010002”, type: "0x1",input:"0xf8418080f83d9a30783533373936643736363537323733363534333666363936658830783533353934648b39313834653732613030308c307830303030303030303031", gas: 150000})
@@ -147,6 +147,7 @@ Type ‘1’ - SCT transaction
         sct.getContract("0x0ced1024eed02b234df2")
 
         sct.getContractAccount("0x0ced1024eed02b234df2", "0x0002A000000000020002”)
+```
 
 Type ‘2’ - Deposit transaction
 ==============================
@@ -178,7 +179,7 @@ Type ‘2’ - Deposit transaction
 | input         | data      | not used |
 
 -   Example
-
+```javascript
     // Deposit set
 
         sym.sendTransaction({from: "0x0002A000000000010002", type: "0x2", value:web3.toHug(20, "sym")})
@@ -198,6 +199,7 @@ Type ‘2’ - Deposit transaction
     // Check deposit
 
         sym.getDeposit("0x0002A000000000010002")
+```
 
 Appendix – Deposit policy
 =========================
