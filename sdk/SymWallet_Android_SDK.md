@@ -3,12 +3,6 @@
 # Android
 - Version : 0.4.1
 - Date created
-    - August 9th 2019
-    - August 12th 2019
-    - August 22th 2019
-    - August 26th 2019
-    - August 27th 2019
-    - August 28th 2019
     - September 2nd 2019 [+SymWallet Application SDK 0.3.1](https://paper.dropbox.com/doc/SymWallet-Application-SDK-0.3.1-2XDa2Cc7ySaln502zd3px) 
     - September 25th 2019 [+SymWallet Application SDK 0.4.0](https://paper.dropbox.com/doc/SymWallet-Application-SDK-0.4.0-QrM6nPWzTM9r2flNbcORj) 
     - October 4th 2019
