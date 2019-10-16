@@ -3,12 +3,6 @@
 # Android
 - 버전 : 0.4.1
 - 작성일
-    - 2019년 8월 9일
-    - 2019년 8월 12일
-    - 2019년 8월 22일
-    - 2019년 8월 26일
-    - 2019년 8월 27일
-    - 2019년 8월 28일
     - 2019년 9월 2일 [+SymWallet Application SDK 0.3.1](https://paper.dropbox.com/doc/SymWallet-Application-SDK-0.3.1-2XDa2Cc7ySaln502zd3px) 
     - 2019년 9월 27일 [+SymWallet Application SDK 0.4.0](https://paper.dropbox.com/doc/SymWallet-Application-SDK-0.4.0-QrM6nPWzTM9r2flNbcORj) 
     - 2019년 10월 4일

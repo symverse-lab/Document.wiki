@@ -40,6 +40,35 @@ Transaction data
 -   ‘nonce’ will be automatically increased ‘1’ from last state of account, when it is not specified.
 -   ‘type’, ‘gas’, ‘gasPrice’, ‘value’, and ‘workNodes’ will be default value, when it is not specified.
 
+
+Signing Process
+===============================
+-   Signing process is as follow.
+
+    *step 1.* prepare RawTx <br>
+    *step 2.* tx_hash = RawTx <br>
+    *step 3.* V, R, S = SIGN(tx_hash)<br>
+    *step 4.* SignedTx = (RawTx , V, R, S)
+
+-   The raw data of transaction for signing is [from, nonce, gasPrice , gas, to, value, input, type, workNodes,
+extraData, (1), (2), (3)], and the order should be Last 3 components are needed for chain
+segmentation. (1) value is used recovery identifier like Ethereum. (1) value should be chain_id and (2), (3)
+values should be 0 for signing. The value types of (1), (2), and (3) are integer.
+
+-   After getting a hash from the raw data of transaction, the signing process signs for that hash, and makes
+signed transaction with the sign. The algorithm is SHA3 for hash, and ECDSA Sign Algorithm for signing.
+
+-   The signature value V, R, S are returned from sign function after signing. The V value is used as
+recovery identifier, it should be 0 or 1. The R value indicates lower 32bytes of Sign, and the S value
+indicates upper 32bytes of Sign. These sign values should be attached to the transaction before sending it to
+blockchain.
+
+-   In case of sendTransaction method, the values are set as default if data fields are not filled.
+
+-   In case of sendRawTransaction method, all fields are should be given even though default value. The default
+value means initial value in given data type. The default value of array such as "input", "extra" is empty array.
+
+
 Type ‘0’ - General transaction
 ===============================
 
