@@ -1,27 +1,27 @@
 # CA Service - API
 
-# 유의 사항
-- 기존에 만들어진 문서는 현재 통신 변경사항이 반영되지 않았기 때문에 이 문서가 가장 최신의 내용입니다.
-- 현재 회원가입 단계 및 통신은 익명계정 가입 기능 지원을 위해 현 3단계(인증요청, 인증확인, 회원가입)를 1단계로 단순화 하는 작업이 반영될 예정입니다.
-- 회원가입 단계가 단순화 된 이후에는 별도의 인증을 위한 통신이 추가됩니다.
-- CA에 등록된 정보를 수정하기 위해서는 상호인증을 진행해야 합니다.
+# Notice
+- Previously created documents do not reflect on current changes, this is the most up-to-date.
+- Current membership registration process and call will streamline the current three phases (authentication request, certification verification, membership registration) into one step to support the anonymous account registration function.
+- After the registration step is streamlined, additional call for authentication will be added later.
+- Cross-verification is required to modify the information registered with the CA..
 - CA URL
     https://ca.symverse.com
-# 회원가입
-## 인증번호 요청
+# Membership Registration
+## Request verification number
     POST https://{CA_URL}/ca/v1/verification/sms/{Phone_Number}
 
 **Path**
 
-- 인증을 요청할 휴대폰 번호
+- Mobile number to request verification
 
 **Parameters**
 
-- 없음
+- null
 
 **Request**
 
-- 없음
+- null
 
 **Response**
 **Payload**
@@ -31,8 +31,8 @@
 | httpStatus        | String  | OK        |
 | message           | String  | success   |
 | result            | Object  |           |
-| : id              | Integer | 인증 식별용 ID |
-| : verificationNum | String  | 인증 확인 코드  |
+| : id              | Integer | Verification ID for identification |
+| : verificationNum | String  | Confirmation verification code  |
 
     {
         "httpStatus": "OK",
@@ -42,24 +42,24 @@
             "verificationNum": "63461"
         }
     }
-## 인증번호 확인
+## Confirmation verification
     POST https://{CA_URL}/ca/v1/confirmVerificationNum
 
 **Path**
 
-- 없음
+- null
 
 **Parameters**
 
-- 없음
+- null
 
 **Request**
 **Payload**
 
 | Key             | Type   | Value     |
 | --------------- | ------ | --------- |
-| id              | String | 인증 식별용 ID |
-| verificationNum | String | 인증 확인 코드  |
+| id              | String | Verification ID for identification |
+| verificationNum | String | Confirmation verification code  |
 
     {
         "id": "2762",
@@ -72,41 +72,41 @@
 | Key        | Type   | Value   |
 | ---------- | ------ | ------- |
 | httpStatus | String | OK      |
-| message    | String | success |
-| result     | String | 서버 메시지  |
+| message    | String | Success |
+| result     | String | Server message  |
 
     {
         "httpStatus": "OK",
-        "message": "success",
-        "result": "인증번호 확인"
+        "message": "Success",
+        "result": "Confirm verification code"
     }
-## 회원가입
+## Member Registration
     POST https://{CA_URL}/ca/v1/citizenInfo
 
 **Path**
 
-- 없음
+- null
 
 **Parameters**
 
-- 없음
+- null
 
 **Request**
 **Payload**
 
 | Key              | Type   | Value                                                                              |
 | ---------------- | ------ | ---------------------------------------------------------------------------------- |
-| id               | String | 인증 식별용 ID                                                                          |
-| mobileNum        | String | 인증 요청한 휴대전화 번호                                                                     |
-| publicKeyHash    | String | 개인키를 생성한 후 만들어진 SymVerse용 PublicKey Hash<br>PublicKey → SHA-3 256 → Latest 20Bytes |
-| userNm           | String | 사용자 이름(닉네임)                                                                        |
-| verificationType | String | 인증 식별 요청을 진행한 타입<br>CELL_PHONE<br>EMAIL                                            |
+| id               | String | Verification ID for identification                                                                          |
+| mobileNum        | String | Mobile number requested for verification                                                                     |
+| publicKeyHash    | String | Generated SymVerse PublicKey Hash after creating private key <br>PublicKey → SHA-3 256 → Latest 20Bytes |
+| userNm           | String | user name (nickname)                                                                        |
+| verificationType | String | Type of request proceeded for id verification<br>CELL_PHONE<br>EMAIL                                            |
 
     {
         "id": "2762",
         "mobileNum": "821569477584737",
         "publicKeyHash": "91c66ab568501d9ea99bdad2e77b6ba78741c90d",
-        "userNm": "테스터",
+        "userNm": "Tester",
         "verificationType": "CELL_PHONE"
     }
 
@@ -116,9 +116,9 @@
 | Key                | Type          | Value                                                                                            |
 | ------------------ | ------------- | ------------------------------------------------------------------------------------------------ |
 | httpStatus         | String        | OK                                                                                               |
-| message            | String        | success                                                                                          |
+| message            | String        | Success                                                                                          |
 | : symId            | String        | SymID                                                                                            |
-| : citizenBlockList | Array[Object] | CA에서 관리하는 SymID의 정보 레코드 전체<br>GSym에 citizen_getCitizenBySymId으로 블록체인에 추가된 정보를 얻을 수 있으므로 참고적으로 사용 |
+| : citizenBlockList | Array[Object] | Full record of SymID managed by CA<br>Used as a reference as it can retreive information that are later added to the blockchain via citizen_getCitizenBySymId in GSym. |
 
     {
         "httpStatus": "OK",
@@ -148,33 +148,33 @@
             ]
         }
     }
-# 사용자 인증
-## 단방향 인증
+# User Verification
+## One-way verification
 
-**Nonce 요청**
-**계정 서명 전송**
+**Request nonce**
+**Send account signature**
 
-## 상호인증
+## Two-way verification
 
-**Nonce 요청**
-**서버 서명 확인**
-**계정 서명 전송**
+**Request nonce**
+**Confirm server signature**
+**Send account signature**
 
-# 회원정보 변경
-## 회원 기본 정보 변경
+# Modify membership information
+## Change basic information of a member account
 
-**상호인증**
-**회원 정보 전송**
+**Two-way verification**
+**Send memer information**
 
-## 계정 잠금 요청
+## Request account lockout
 
-**상호인증**
-**계정 잠금 요청**
+**Two-way verification**
+**Request account lockout**
 
-## 계정 잠금 해제
+## Request for unlock
 
-**상호인증**
-**계정 잠금 해제 요청**
+**Two-way verification**
+**Request to dimiss lock account**
 
-- 요청만 수행하며 해제 처리는 CA에서 별도의 확인 절차를 통해 진행
+- Perform only upon request and unlock process is conducted by a separate verification process from the CA.
 
