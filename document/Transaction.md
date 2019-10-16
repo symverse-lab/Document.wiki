@@ -30,7 +30,7 @@ Transaction data
 | input         | data      | []byte, rlp encoded data (contract or sct)                                |
 
 ※ Note
--   The address is the SymID
+-   The address is basically SymID
 -   ‘type’ decides the usage of transaction. If this is not specified, the transaction will be general transaction by default.
 
     type ‘0’: General transaction (default)
