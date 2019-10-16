@@ -32,7 +32,7 @@
 | result            | Object  |                                       |
 | : id              | Integer | Verification ID for identification    |
 | : verificationNum | String  | Confirmation verification code        |
-
+```json
     {
         "httpStatus": "OK",
         "message": "success",
@@ -41,6 +41,7 @@
             "verificationNum": "63461"
         }
     }
+```    
 ## Confirmation verification
     POST https://{CA_URL}/ca/v1/confirmVerificationNum
 
@@ -59,12 +60,12 @@
 | --------------- | ------ | ---------------------------------- |
 | id              | String | Verification ID for identification |
 | verificationNum | String | Confirmation verification code     |
-
+```json
     {
         "id": "2762",
         "verificationNum": "63461"
     }
-
+```
 **Response**
 **Payload**
 
@@ -73,12 +74,13 @@
 | httpStatus | String | OK              |
 | message    | String | Success         |
 | result     | String | Server message  |
-
+```json
     {
         "httpStatus": "OK",
         "message": "Success",
         "result": "Confirm verification code"
     }
+```    
 ## Member Registration
     POST https://{CA_URL}/ca/v1/citizenInfo
 
@@ -100,7 +102,7 @@
 | publicKeyHash    | String | Generated PublicKey Hash after creating private key (PublicKey → SHA-3 256 → Latest 20Bytes)      |
 | userNm           | String | user name (nickname)                                                                              |
 | verificationType | String | Type of request proceeded for id verification (CELL_PHONE or EMAIL)                               |
-
+```json
     {
         "id": "2762",
         "mobileNum": "821569477584737",
@@ -108,7 +110,7 @@
         "userNm": "Tester",
         "verificationType": "CELL_PHONE"
     }
-
+```
 **Response**
 **Payload**
 
@@ -118,7 +120,7 @@
 | message             | String        | Success                                                                                          |
 | : symId             | String        | SymID                                                                                            |
 | : citizenBlockList  | Array[Object] | Full record of SymID managed by CA, <br>It can retreive information that are later added to the blockchain via [citizen_getCitizenBySymId](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#citizen_getcitizenbysymid) in GSym(Blockchain Node)  JSON RPC API. |
-
+```json
     {
         "httpStatus": "OK",
         "message": "success",
@@ -147,6 +149,7 @@
             ]
         }
     }
+```    
 # User Verification
  - One-way verification<br>
   *Step 1. Request nonce*<br>

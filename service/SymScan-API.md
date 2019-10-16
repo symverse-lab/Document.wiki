@@ -46,7 +46,7 @@
 | v_app_version  | String | Application Version Name                                                           |
 | v_country_code | String | ISO two-letter country code                                                                      |
 | v_device_code  | String | {UUID}+{Random 8Byte Characters} added to User-agent                                   |
-
+```json
     {
         "check_token": "",
         "pcmd": "0",
@@ -61,7 +61,7 @@
         "v_country_code": "KR",
         "v_device_code": "2c09b086-a1c0-469b-bc5b-ecc538c08fd0+zqq24hPc"
     }
-
+```
 **Response**
 **Payload**
 
@@ -87,7 +87,7 @@
 | : v                | Hex String   | v                    |
 | : r                | Hex String   | r                    |
 | : s                | Hex String   | s                    |
-
+```json
     {
         "transactions": [
             {
@@ -114,4 +114,4 @@
              ...
         ]
     }
-
+```

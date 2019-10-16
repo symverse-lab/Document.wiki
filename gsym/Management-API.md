@@ -23,13 +23,13 @@ you enable. By default Gsym enables all APIs over the IPC (`ipc`) interface and 
 To determine which APIs an interface provides, the `modules` JSON-RPC method can be invoked. For
 example over an `ipc` interface on unix systems:
 
-```
+```json
 echo '{"jsonrpc":"2.0","method":"rpc_modules","params":[],"id":1}' | nc -U $datadir/gsym.ipc
 ```
 
 will give all enabled modules including the version number:
 
-```
+```json
 {  
    "id":1,
    "jsonrpc":"2.0",
