@@ -13,7 +13,7 @@
 - [SymID](https://github.com/symverse-lab/Document/wiki/document/SymID.pdf)
 - [SymSensus](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf)
 - [Transaction](https://github.com/symverse-lab/Document/wiki/Transaction)
-- [SCT](https://github.com/symverse-lab/Document/wiki/SCT),
+- [SCT](https://github.com/symverse-lab/Document/wiki/SCT)
 - [SymReward](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf)
 
 # Service API

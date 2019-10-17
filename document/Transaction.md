@@ -57,10 +57,13 @@ Signing Process
 ===============================
 -   Signing process is as follow.
 
-    *step 1.* prepare RawTx <br>
-    *step 2.* tx_hash = RawTx <br>
-    *step 3.* V, R, S = SIGN(tx_hash)<br>
-    *step 4.* SignedTx = (RawTx , V, R, S)
+    *step 1.* Tx = tx_data + {chain_id, "", ""} <br>
+    *step 2.* encoded_Tx = RLP_encode(Tx) <br>
+    *step 3.* tx_hash = SHA3-256(encoded_Tx) <br>
+    *step 4.* V, R, S = SIGN(tx_hash)<br>
+    *step 5.* signed_Tx = (tx_data , V, R, S)
+    *step 6.* RLP_encode(signed_Tx) // Optional, only rawTransaction
+    *step 7.* send message
 
 -   The raw data of transaction for signing is [from, nonce, gasPrice , gas, to, value, input, type, workNodes,
 extraData, (1), (2), (3)], and the order should be Last 3 components are needed for chain
