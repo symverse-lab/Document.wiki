@@ -8,7 +8,7 @@
 
 # [ÐApp Development](https://github.com/symverse-lab/Document/wiki)
 
-# Infrastructure Design Document
+# Infrastructure
 - [Network & Mechanism](https://github.com/symverse-lab/Document/wiki/document/EFDN.pdf)
 - [SymID](https://github.com/symverse-lab/Document/wiki/document/SymID.pdf)
 - [SymSensus](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf)
@@ -16,7 +16,7 @@
 - [SCT](https://github.com/symverse-lab/Document/wiki/SCT),
 - [SymReward](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf)
 
-# Service Platform API
+# Service API
 - [CA API](https://github.com/symverse-lab/Document/wiki/CA-API)
 - [SymScan API](https://github.com/symverse-lab/Document/wiki/SymScan-API)
 
@@ -24,7 +24,7 @@
 - [SCT20](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide.pdf)
 - [SymWallet Android](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK)
 
-# Gsym (Blockchain-Node)
+# Blockchain-Node
 - [Gsym User Guide](https://github.com/symverse-lab/Document/wiki/gsym/Gsym-User-Guide.pdf)
 - [Bootnode API](https://github.com/symverse-lab/Document/wiki/Bootnode-API)
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
