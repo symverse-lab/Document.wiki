@@ -3,8 +3,8 @@
 - [Home](https://github.com/symverse-lab/Document/wiki)
 - [SymVerse Introduction](https://www.symverse.com)
 - [Getting SymID](https://www.symverse.com)
-- [FAQs](https://github.com/ethereum/wiki/wiki/FAQs)
-- [Glossary](https://github.com/ethereum/wiki/wiki/Glossary)
+- [FAQs](https://www.symverse.com)
+- [Glossary](https://www.symverse.com)
 
 # [ÐApp Development](https://github.com/symverse-lab/Document/wiki)
 
