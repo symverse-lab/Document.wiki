@@ -40,6 +40,9 @@ Transaction data
 -   ‘nonce’ will be automatically increased ‘1’ from last state of account, when it is not specified.
 -   ‘type’, ‘gas’, ‘gasPrice’, ‘value’, and ‘workNodes’ will be default value, when it is not specified.
 
+※ Reference
+-    [RLP](https://github.com/ethereum/wiki)
+
 
 Signing Process
 ===============================
