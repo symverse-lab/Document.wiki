@@ -61,8 +61,8 @@ Signing Process
     *step 2.* encoded_Tx = RLP_encode(Tx) <br>
     *step 3.* tx_hash = SHA3(encoded_Tx) <br>
     *step 4.* V, R, S = SIGN(tx_hash) <br>
-    *step 5.* signed_Tx = (tx_data , V, R, S)
-    *step 6.* RLP_encode(signed_Tx) // Optional, only rawTransaction
+    *step 5.* signed_Tx = (tx_data , V, R, S)<br>
+    *step 6.* RLP_encode(signed_Tx) // Optional, only rawTransaction<br>
     *step 7.* send message
 
 -   The Tx is [from, nonce, gasPrice , gas, to, value, input, type, workNodes,extraData, {chain_id, "", ""} ], 
