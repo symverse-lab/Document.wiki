@@ -1,3 +1,12 @@
+**Contents**
+
+- [Types of transaction](#types-of-transaction)
+- [Transaction data](#transaction-data)
+- [Signing Process](#signing-process)
+- [Type ‘0’ - General transaction](#type-0---general-transaction)
+- [Type ‘1’ - SCT transaction](#type-1---sct-transaction)
+- [Type ‘2’ - Deposit transaction](#type-2---deposit-transaction)
+- [Appendix – Deposit policy](#appendix--deposit-policy)
 
 Types of transaction
 ====================
