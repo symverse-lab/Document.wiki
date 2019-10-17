@@ -59,19 +59,17 @@ Signing Process
 
     *step 1.* Tx = tx_data + {chain_id, "", ""} <br>
     *step 2.* encoded_Tx = RLP_encode(Tx) <br>
-    *step 3.* tx_hash = SHA3-256(encoded_Tx) <br>
-    *step 4.* V, R, S = SIGN(tx_hash)<br>
+    *step 3.* tx_hash = SHA3(encoded_Tx) <br>
+    *step 4.* V, R, S = SIGN(tx_hash) <br>
     *step 5.* signed_Tx = (tx_data , V, R, S)
     *step 6.* RLP_encode(signed_Tx) // Optional, only rawTransaction
     *step 7.* send message
 
--   The raw data of transaction for signing is [from, nonce, gasPrice , gas, to, value, input, type, workNodes,
-extraData, (1), (2), (3)], and the order should be Last 3 components are needed for chain
-segmentation. (1) value is used recovery identifier like Ethereum. (1) value should be chain_id and (2), (3)
-values should be 0 for signing. The value types of (1), (2), and (3) are integer.
+-   The Tx is [from, nonce, gasPrice , gas, to, value, input, type, workNodes,extraData, {chain_id, "", ""} ], 
+and the order should be observed. Last 3 components are needed for chain segmentation. 
 
--   After getting a hash from the raw data of transaction, the signing process signs for that hash, and makes
-signed transaction with the sign. The algorithm is SHA3 for hash, and ECDSA Sign Algorithm for signing.
+-   After getting a hash from the encoded_Tx, the signing process signs for that hash, and makes
+signed transaction with the sign. The algorithm is SHA3-256 for hash, and ECDSA Sign Algorithm for signing.
 
 -   The signature value V, R, S are returned from sign function after signing. The V value is used as
 recovery identifier, it should be 0 or 1. The R value indicates lower 32bytes of Sign, and the S value
@@ -82,6 +80,8 @@ blockchain.
 
 -   In case of sendRawTransaction method, all fields are should be given even though default value. The default
 value means initial value in given data type. The default value of array such as "input", "extra" is empty array.
+
+-   chain id : main net = 1, test net = 2
 
 
 Type ‘0’ - General transaction
