@@ -50,7 +50,7 @@ Transaction data
 -   ‘type’, ‘gas’, ‘gasPrice’, ‘value’, and ‘workNodes’ will be default value, when it is not specified.
 
 ※ Reference
--    [RLP](https://github.com/ethereum/wiki/wiki/RLP)
+-    [Ethereum RLP](https://github.com/ethereum/wiki/wiki/RLP)
 
 
 Signing Process
