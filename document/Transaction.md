@@ -17,9 +17,9 @@ Types of transaction
 
     -   Smart contract transaction: Ethereum convention
 
--   SCT transaction: Symverse Contract Template
+-   SCT (Symverse Contract Template) transaction
 
--   Deposit transaction: Managing deposit
+-   Deposit transaction
 
 Transaction data
 ================
