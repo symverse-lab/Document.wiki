@@ -49,6 +49,8 @@ Transaction data
 -   ‘workNodes’ should be included in the transaction by wallet before it is signed. If this is not specified, it will be set from symbase of node by default.
 -   ‘nonce’ will be automatically increased ‘1’ from last state of account, when it is not specified.
 -   ‘type’, ‘gas’, ‘gasPrice’, ‘value’, and ‘workNodes’ will be default value, when it is not specified.
+-   default value of ‘gas’ is 21000 (0x5208) 
+-   default value of ‘gasPrice’ is 18,000,000,000 (0x430E23400) Hug
 
 ※ Reference
 -    [Ethereum RLP](https://github.com/ethereum/wiki/wiki/RLP)
