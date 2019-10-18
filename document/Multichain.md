@@ -7,6 +7,18 @@ Multiple Blockchain
 여러 서브 블록체인으로 구성된다. 이는 다양한 데이터구조를 단순화시키며 복잡한
 비즈니스모델을 체계적인 데이터베이스로 바꾸어 주는 장점을 가지고 있다.
 
+**Contents**
+
+- [blockchain의 종류](#block-chain의-종류)
+- [내부 체인 연결](#내부-체인-연결-inter-connection-of-chains)
+- [블록-검증](#블록 검증)
+- [Block Structure](#block-structure)
+    - [Main Block Structure](#main-block-structure)
+    - [Warrant Block Structure](#warrant-block-structure)
+    - [Citizen Block Structure](#citizen-block-structure)
+    - [Oracle Block Structure](#oracle-block-structure)
+
+
 Block Chain의 종류
 ==================
 
