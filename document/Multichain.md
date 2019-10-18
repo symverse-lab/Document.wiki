@@ -89,15 +89,13 @@ Block Structure
 | Common.Hash       | 32              |
 | common.PubKeyHash | 20              |
 | \*big.Int         | 가변            |
-
-
-| **Field**         | **Size(Bytes)** |
 | BKeyPub           | 65              |
 | BKeyPubSigned     | 128             |
 | Sign              | 64              |
 | Bloom             | 256             |
 | Extra             | 256             |
 | Payload           | 32000           |
+<br>
 
 ## Main Block Structure
 
