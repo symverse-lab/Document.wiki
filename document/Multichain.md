@@ -11,7 +11,7 @@ Multiple Blockchain
 
 - [blockchain의 종류](#block-chain의-종류)
 - [내부 체인 연결](#내부-체인-연결-inter-connection-of-chains)
-- [블록-검증](#블록 검증)
+- [블록-검증](#블록-검증)
 - [Block Structure](#block-structure)
     - [Main Block Structure](#main-block-structure)
     - [Warrant Block Structure](#warrant-block-structure)
