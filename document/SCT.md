@@ -108,7 +108,7 @@
 
     to : Null means generation, SCT address means execution of the SCT function.<br>
     type : 0x1 (general transaction is 0x0)<br>
-    input(or data)** : It is the RLP Encoding value of type, method, and parameter.<br>
+    input(or data) : It is the RLP Encoding value of type, method, and parameter.<br>
         - Type : Type of SCT to execute.<br>
         - Method : The method code of the SCT to execute.<br>
         - Parameter : The parameter of the method of the SCT to execute.<br>
