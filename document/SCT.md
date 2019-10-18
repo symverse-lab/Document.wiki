@@ -144,7 +144,7 @@
 ```
 -   **Read**
 
-    Ex.) How to search the SCT
+    Ex.) How to retrieve the SCT
 ```javascript
         sct.getContract(
             '0x02ba6482f454606ea5f9', //SCT address
