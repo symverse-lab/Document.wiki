@@ -33,7 +33,7 @@ Block Chain의 종류
 Block만 조작할 수 없도록 서로 연결하여 관리된다. (Main Block의 CBHash,
 WBHash, OBHash, CBNum, WBNum, OBNum 과 각 Sub Block의 RelatedMBNum 참고)
 
-![multichain1](image/multichain1.png)
+![multichain1](https://github.com/symverse-lab/Document/wiki/document/image/multichain1.png)
 
  여러 개의 블록들은 다수의 내부 체인으로 연결되며 DAG([Directed Acyclic
 Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph))를 그리며 성장해
@@ -42,7 +42,7 @@ Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph))를 그리며 성�
 메인 블록 체인의 최초블록부터 시작해서 주기적으로 변경되는 불특정 다수의 보증
 노드들의 전자서명을 모두 위조해야 한다.
 
-![multichain2](image/multichain2.png)
+![multichain2](https://github.com/symverse-lab/Document/wiki/document/image/multichain2.png)
 
  또한 Main Block이 생성될 때 유효한 Sub Block의 정보(Number)를 기록함으로써 Main
 Block 생성 시점에 활동 중인 Sub Block의 검색이 가능하다.
@@ -60,7 +60,7 @@ Warrant Block의 적용 주기와 Warrant Node 임기가 포함되어 있다.
 
 >   참고 : Main Block의 ActiveCBNum, ActiveWBNum, ActiveOBNum
 
-![multichain3](image/multichain3.png)
+![multichain3](https://github.com/symverse-lab/Document/wiki/document/image/multichain3.png)
 
 블록 검증
 =========
@@ -69,13 +69,13 @@ Warrant Block의 적용 주기와 Warrant Node 임기가 포함되어 있다.
 서명은 결합 서명 방식을 사용하며, 이는 블록 합의에 찬성한 보증 노드들이 생성한
 서명을 결합하여 생성된다.
 
-![multichain4](image/multichain4.png)
+![multichain4](https://github.com/symverse-lab/Document/wiki/document/image/multichain4.png)
 
 이렇게 생성된 서명을 검증하기 위해서는 블록 합의에 찬성한 전체 보증 노드들의
 신원을 확인할 수 있어야만 하며, 이는 블록을 조작하기 위해서는 결합 서명 생성에
 사용된 전체 보증 노드들의 전자서명을 모두 위조해야 한다는 것을 의미한다.
 
-![multichain5](image/multichain5.png)
+![multichain5](https://github.com/symverse-lab/Document/wiki/document/image/multichain5.png)
 
 Block Structure
 ===============
