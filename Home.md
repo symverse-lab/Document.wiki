@@ -46,7 +46,7 @@ Welcome to the Symverse Official Wiki page!
    (
       [kor](https://github.com/symverse-lab/Document/wiki/SymScan-API-KOR)
    )
-## SCT20 SDK (SymVerse Contract Template)
+## SCT20 SDK
 - SCT20 Guide
    (
       pdf
