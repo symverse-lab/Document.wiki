@@ -2,9 +2,8 @@
 
 - [Home](https://github.com/symverse-lab/Document/wiki)
 - [SymVerse Introduction](https://www.symverse.com)
-- [Getting SymID](https://www.symverse.com)
-- [FAQs](https://www.symverse.com)
-- [Glossary](https://www.symverse.com)
+- [FAQs](https://github.com/symverse-lab/Document/wiki)
+- [Glossary](https://github.com/symverse-lab/Document/wiki)
 
 # Infrastructure
 - [Network & Mechanism](https://github.com/symverse-lab/Document/wiki/document/EFDN.pdf)
