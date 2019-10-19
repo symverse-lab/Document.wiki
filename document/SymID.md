@@ -89,7 +89,7 @@ Zero-Knowledge Proof, and has the following characteristics.
 
 Each user gets one Citizen ID and it can issue numerous Accounts.
 
-`Therefore, User : Citizen ID : SymID = 1 : 1 : N`
+Therefore, `User : Citizen ID : SymID = 1 : 1 : N`
 
  SymID contains the user's Account information, so it can be used as an
 account number when performing transactions. In general, users do not have
@@ -98,20 +98,25 @@ to worry about details and only need to manage SymID.
  SymID is issued with an Account, and SymID and Account are composed of the
 items in the following table.
 
-| **Item**        |                   |          |  **Size** |       **Explanation**      |
-|-----------------|-------------------|----------|---------: |----------------------------|
-| **SymID**       | Version           |          | 2 bits    | Version number             |
-|                 | Citizen ID        | CA ID    | 14 bits   | Issuer identification code |
-|                 |                   | Random   | 6 Bytes   | User identification code   |
-|                 | SeqNum            |          | 2 Bytes   | Account sequential number  |
-| **Account**     | PubKeyHash        |          | 20 Bytes  | Public-Key hash            |
-| **(Document)**  | Role              |          | 2 Bytes   | Role and purpose of SymID  |
-|                 | Verification Flag |          | 2 Bytes   | Issuer verification strength       |
-|                 | State             |          | 1 Byte    | SymID Status                       |       
-|                 | Credit            |          | 1 Byte    | Block-Chain external credit rating |       
-|                 | Country           |          | 1 Byte    | Country code                       |       
-|                 | Ref. code         |          | 4 Bytes   | Issuer reference code              |       
-|                 | Issued            |          | 7 Bytes   | Date issued                        |       
+## SymID (DID)
+| Field           | sub-field |  Size    |       Explanation          |
+|-----------------|-----------|---------:|----------------------------|
+| Version         |           | 2 bits   | Version number             |
+| Citizen ID      | CA ID     | 14 bits  | Issuer identification code |
+|                 | Random    | 6 Bytes  | User identification code   |
+| SeqNum          |           | 2 Bytes  | Account sequential number  |
+
+## Account (Document)
+| Field                       | Size     |       Explanation          |
+|-----------------------------|---------:|----------------------------|
+| PubKeyHash                  | 20 Bytes | Public-Key hash            |
+| Role                        | 2 Bytes  | Role and purpose of SymID  |
+| Verification Flag           | 2 Bytes  | Issuer verification strength       |
+| State                       | 1 Byte   | SymID Status                       |     
+| Credit                      | 1 Byte   | Block-Chain external credit rating |     
+| Country                     | 1 Byte   | Country code                       |     
+| Ref. code                   | 4 Bytes  | Issuer reference code              |     
+| Issued                      | 7 Bytes  | Date issued                        |       
 
 -   Citizen ID: Can be used to reflect a person’s identity, like an existing ID card.
 
