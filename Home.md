@@ -25,8 +25,7 @@ Welcome to the Symverse Official Wiki page!
   [kor](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf)
 
 ## Service Platform API
-- CA(Citizen Alliance) API : 
-   [eng](https://github.com/symverse-lab/Document/wiki/CA-API),
+- [CA(Citizen Alliance) API](https://github.com/symverse-lab/Document/wiki/CA-API) :
    [kor](https://github.com/symverse-lab/Document/wiki/CA-API-KOR)
 - SymScan API :
    [eng](https://github.com/symverse-lab/Document/wiki/SymScan-API),
