@@ -6,8 +6,6 @@
 - [FAQs](https://www.symverse.com)
 - [Glossary](https://www.symverse.com)
 
-# [ÐApp Development](https://github.com/symverse-lab/Document/wiki)
-
 # Infrastructure
 - [Network & Mechanism](https://github.com/symverse-lab/Document/wiki/document/EFDN.pdf)
 - [SymID](https://github.com/symverse-lab/Document/wiki/SymID)
