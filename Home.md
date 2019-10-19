@@ -2,15 +2,27 @@ Welcome to the Symverse Official Wiki page!
 
 
 ## Infrastructure Design Document
-- EFDN & PoN (Network & Mechanism) : [kor](https://github.com/symverse-lab/Document/wiki/document/EFDN.pdf) (download)
-- [SymID (DID)](https://github.com/symverse-lab/Document/wiki/SymID) : [kor](https://github.com/symverse-lab/Document/wiki/document/SymID.pdf) (download)
-- SymSensus & BMT (Consensus & Organization of nodes) : [kor](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf) (download)
-- [Multichain](https://github.com/symverse-lab/Document/wiki/Multichain) : [kor](https://github.com/symverse-lab/Document/wiki/document/Multichain-KOR.pdf) (download)
-- [Transaction](https://github.com/symverse-lab/Document/wiki/Transaction) : [eng](https://github.com/symverse-lab/Document/wiki/document/Transaction.pdf) (download)
-- SCT (SymVerse Contract Template) : 
-  [eng](https://github.com/symverse-lab/Document/wiki/SCT),
+- EFDN & PoN (Network & Mechanism) : 
+  download
+  [kor](https://github.com/symverse-lab/Document/wiki/document/EFDN.pdf) 
+- [SymID (DID)](https://github.com/symverse-lab/Document/wiki/SymID) : 
+  downlaod
+  [kor](https://github.com/symverse-lab/Document/wiki/document/SymID-KOR.pdf) 
+- SymSensus & BMT (Consensus & Organization of nodes) : 
+  download
+  [kor](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf) 
+- [Multichain](https://github.com/symverse-lab/Document/wiki/Multichain) : 
+  download
+  [kor](https://github.com/symverse-lab/Document/wiki/document/Multichain-KOR.pdf) 
+- [Transaction](https://github.com/symverse-lab/Document/wiki/Transaction) : 
+  download
+  [eng](https://github.com/symverse-lab/Document/wiki/document/Transaction.pdf) 
+- [SCT (SymVerse Contract Template)](https://github.com/symverse-lab/Document/wiki/SCT) :
+  download
   [kor](https://github.com/symverse-lab/Document/wiki/document/SCT-KOR.pdf) 
-- SymReward (Refund of gas fee & New Coin Distribution): [kor](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf) (download)
+- SymReward (Refund of gas fee & New Coin Distribution):
+  download
+  [kor](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf)
 
 ## Service Platform API
 - CA(Citizen Alliance) API : 
@@ -22,15 +34,15 @@ Welcome to the Symverse Official Wiki page!
 
 ## SCT20 SDK (SymVerse Contract Template)
 - SCT20 Guide :
+   download
    [eng](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide.pdf),
-   [kor](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide-KOR.pdf) (download)
-- [SCT20 Sample Project - Source](https://github.com/symverse-lab/Document/wiki/sdk/sct20SampleProject.zip) (download)
+   [kor](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide-KOR.pdf) 
+- [SCT20 Sample Project - Source](https://github.com/symverse-lab/Document/wiki/sdk/sct20SampleProject.zip)
 
 ## SymWallet SDK
-- SymWallet Android SDK Guide :
-   [eng](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK),
+- [SymWallet Android SDK Guide](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK) :
    [kor](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK-KOR)
-- [SymWallet Android SDK - Source](https://github.com/symverse-lab/Document/wiki/sdk/SymWallet_Android_SDK-source.zip) (download)
+- [SymWallet Android SDK - Source](https://github.com/symverse-lab/Document/wiki/sdk/SymWallet_Android_SDK-source.zip) 
 
 ## Gsym (Blockchain-Node)
 - [Gsym User Guide](https://github.com/symverse-lab/Document/wiki/gsym/Gsym-User-Guide.pdf) (download)
