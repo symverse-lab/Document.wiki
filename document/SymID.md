@@ -119,6 +119,8 @@ items in the following table.
 | Issued                      | 7 Bytes  | Date issued                        |       
 
 -   Citizen ID: Can be used to reflect a person’s identity, like an existing ID card.
+    -   8 Bytes
+    -   It consists of 'CA ID' and 'Random'.
 
 -   CA ID : It is a code assigned by each issuer (CA) and assigned by the Master CA.
     -   0x0001: Master CA (SymVerse Foundation)
