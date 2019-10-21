@@ -17,19 +17,10 @@ Welcome to the Symverse Official Wiki page!
       [kor](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf) 
    )
 - [Multichain](https://github.com/symverse-lab/Document/wiki/Multichain)
-   (
-      pdf
-      [kor](https://github.com/symverse-lab/Document/wiki/document/Multichain-KOR.pdf) 
-   )
 - [Transaction](https://github.com/symverse-lab/Document/wiki/Transaction)
-   (
-      pdf
-      [eng](https://github.com/symverse-lab/Document/wiki/document/Transaction.pdf) 
-   )
 - [SCT (SymVerse Contract Template)](https://github.com/symverse-lab/Document/wiki/SCT) 
    (
-      pdf
-      [kor](https://github.com/symverse-lab/Document/wiki/document/SCT-KOR.pdf) 
+      [kor](https://github.com/symverse-lab/Document/wiki/SCT-KOR)
    )
 - SymReward (Refund of gas fee & New Coin Distribution)
    (

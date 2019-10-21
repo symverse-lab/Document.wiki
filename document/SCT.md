@@ -3,10 +3,10 @@
 
 **Features**
 
--   **SCT contains all the commonly used functions of smart contracts so that it
-    is simple and easy to use.**
+-   SCT contains all the commonly used functions of smart contracts so that it
+    is simple and easy to use.
 
--   **Improved development environment**
+-   Improved development environment
 
     -   Does not rely on smart contract specific development language such as
         Solidity.
@@ -16,17 +16,17 @@
     ![sct_usage](https://github.com/symverse-lab/Document/wiki/document/image/sct_usage.png)
 
 
--   **Reduce maintenance costs**
+-   Reduce maintenance costs
 
     -   Minimize security issues from development
 
 **SCT Types**
 
--   **SCT20, SCT21** (ERC20 like)
+-   SCT20, SCT21 (ERC20 like)
 
     -   Tradeable tokens, utility tokens, digital currency, ICO, IEO
 
--   **SCT30** (ETC721 like)
+-   SCT30 (ETC721 like)
 
     -   Represent ownership of digital or physical assets
 
@@ -36,7 +36,7 @@
 
     -   Assets (loans, repayment burdens and other liabilities)
 
--   **SCT40** (Process contract via coupon)
+-   SCT40 (Process contract via coupon)
 
     -   Create and manage coupon agreements
 
@@ -142,7 +142,7 @@
         to: null
     })
 ```
--   **Read**
+-   Read
 
     Ex.) How to retrieve the SCT
 ```javascript
