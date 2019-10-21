@@ -204,9 +204,7 @@ Node가 되기를 희망하는 Work Node 중에서 BMT를 거처 선발한다.
 노드)개 Node를 선출하며 다음과 같은 활동 주기를 가진다.
 
 1.  인증에 참여하려는 Work Node는 Full Node의 조건을 갖추어야한다.
-
 2.  BMT를 통해서 선출된 Node는 4일동안 Warrant Node로 활동한다.
-
 3.  임기가 끝난 Warrant Node는 Work Node로 활동한다.
 
 **후보 노드 평가**
