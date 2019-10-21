@@ -166,7 +166,7 @@
         }
 ```
 
-**SCT Function and Gas Fee**
+**SCT Function and Gas**
 ============================
 
 **SYM Coin is needed to create and use SCT contracts. 
