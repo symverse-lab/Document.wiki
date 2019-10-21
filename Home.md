@@ -9,8 +9,7 @@ Welcome to the Symverse Official Wiki page!
    )
 - [SymID (DID)](https://github.com/symverse-lab/Document/wiki/SymID)
    (
-      pdf
-      [kor](https://github.com/symverse-lab/Document/wiki/document/SymID-KOR.pdf) 
+      [kor](https://github.com/symverse-lab/Document/wiki/document/SymID-KOR) 
    )
 - SymSensus & BMT (Consensus & Organization of nodes)
    (

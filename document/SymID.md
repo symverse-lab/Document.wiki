@@ -136,7 +136,6 @@ items in the following table.
     -   0x00...02 or above : Normal user
 
 -   SeqNum : Issued serial number of the Account.
-
     -   1 : Reserved
     -   2 \~ 9999 : Account
     -   above 10000 : Reserved
@@ -146,7 +145,6 @@ items in the following table.
 
 -   Role : Refers to the role of SymID. This code is used for identifying its
     characteristics, such as industrial functions and tax related burdens.
-
     -   0x0001 : General (default)
     -   …      : reserved
     -   0xF0F0 : Master CA
@@ -154,7 +152,6 @@ items in the following table.
 
 -   Verification Flag : Provides information about how strong SymID has been
     registered and verified with the identity. Each bit contains a meaning.
-
     -   lsb+5 \~ msb : reserved
     -   lsb+4 : deposit
     -   lsb+3 : Checks face-to-face
@@ -165,7 +162,6 @@ items in the following table.
 -   State : Provides information about the current state of the SymID. Status
     type is Active (default), Revoked, Locked, Holding, Marked. The meaning of
     each state is as follows.
-
     -   0x01 : Active (default)
     -   0x02 : Revoked, discarded by the user.
     -   0x03 : Locked, suspend transaction by the user
@@ -203,7 +199,7 @@ information data repository, as shown below.
 
 ![symid2](https://github.com/symverse-lab/Document/wiki/document/image/symid2.png)
 
--   **User** : In order to access Block-Chain, the issuer needs to be issued a
+-   User : In order to access Block-Chain, the issuer needs to be issued a
     SymID. Users can be classified as follows according to their role.
 
     -   Service consumer : Users requesting access to services from service
@@ -213,13 +209,12 @@ information data repository, as shown below.
         SymID of the submitted information by the user and provides the service when
         verification is complete.
 
--   **Issuer** : The issuer is divided into 'Top CA' (Master CA) and 'General
-    Issuer' (CA). The 'top issuer' checks the qualification of the general
+-   Issuer : The issuer is divided into 'Root Issuer' (Master CA) and 'General
+    Issuer' (CA). The 'Root Issuer' checks the qualification of the general
     issuer and records the SymID of the general issuer in the 'SymID ledger'.
-    'General Issuer' is divided into Trusted, Open, and Anonymous issuers
+    'General Issuer' is divided into Trusted, Public, and Anonymous issuers
     depending on the strength of user's verification identity and the anonymity
     guarantee.
-
     -   Trusted Issuer: Issuing SymID that can be used to provide services to
         citizens of a specific country and/or to provide services that may be of
         concern to age or tax evasion.
@@ -236,21 +231,21 @@ information data repository, as shown below.
 depending on the identity verification strength and anonymity guarantee by
 the participation of multiple issuers.
 
--   **SymID ledger** : Refers to a Citizen-Block that is added to the blockchain
+-   SymID ledger : Refers to a Citizen-Block that is added to the blockchain
     to record and verify the user's or issuer's SymID information. User
     identification of all transactions is made with SymID. On the other hand,
     Main-Block is a block that stores transaction details.
 
 ![symid4](https://github.com/symverse-lab/Document/wiki/document/image/symid4.png)
 
--   **Privacy Repository** : It is a separate repository apart from the
+-   Privacy Repository : It is a separate repository apart from the
     distributed network that stores personal information provided by the user
     used when issuing SymID.
 
 **Services using SymID**
 ========================
 
--   **Trusted service**
+-   Trusted service
 
  In case of services when dealing with citizens of a certain country and/or
 in instances where age, tax, etc., related issues can arise, such service
@@ -260,13 +255,13 @@ history via Block-Chain, which includes SymID. Therefore, in the event of
 conflict resolutions among participants, each right can be protected more
 transparently.
 
--   **Public service**
+-   Public service
 
  The public issuer 200b may check only the bare minimum information that is
 difficult to identify an individual, such as an e-mail and tracks and
 verifies usage history via block-chain that is tied to SymID.
 
--   **Anonymous service**
+-   Anonymous service
 
  The anonymous issuer 200c issues SymID without requiring any personal
 information from the user. By ensuring anonymity, participants have more
@@ -275,7 +270,7 @@ free economic activities and expressions.
 **Process flow of SymID** 
 ==========================
 
--   **When issuing SymID**
+-   When issuing SymID**
 
 ![symid5](https://github.com/symverse-lab/Document/wiki/document/image/symid5.png)
 
@@ -311,15 +306,15 @@ repository.
 provider (100b) checking the SymID of another user (100a). Verification
 steps are as follows:
 
-1. User (100a) who wants to access the service performs a mutual authentication
-via using issuer's SymID in the Block-Chain and the SymID of the service
-provider’s (100b)
+1.  User (100a) who wants to access the service performs a mutual authentication
+    via using issuer's SymID in the Block-Chain and the SymID of the service
+    provider’s (100b)
     -   Users can be searched based on the public information recorded in the
         Block-Chain before executing a call. (Currently not implemented)
     -   The user may choose to reject mutual authentication of the counterparty
         after checking the user’s public records of SymID
 
-2. The service provider (100b) determines whether to provide the service to
-   user (100a) depending on the verification of SymID.
+2.  The service provider (100b) determines whether to provide the service to
+    user (100a) depending on the verification of SymID.
 
-3. The service provider (100b) allows user 100a to access the service.
+3.  The service provider (100b) allows user 100a to access the service.
