@@ -8,7 +8,7 @@
 # Infrastructure
 - [Network & Mechanism](https://github.com/symverse-lab/Document/wiki/document/EFDN.pdf)
 - [SymID](https://github.com/symverse-lab/Document/wiki/SymID)
-- [SymSensus](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf)
+- [SymSensus](https://github.com/symverse-lab/Document/wiki/SymSensus-KOR)
 - [Multichain](https://github.com/symverse-lab/Document/wiki/Multichain)
 - [Transaction](https://github.com/symverse-lab/Document/wiki/Transaction)
 - [SCT](https://github.com/symverse-lab/Document/wiki/SCT)
