@@ -94,25 +94,25 @@ Account를 가진다.
 | Field           | sub-field |  Size    |       Explanation          |
 |-----------------|-----------|---------:|----------------------------|
 | Version         |           | 2 bits   | Version number             |
-| Citizen ID      | CA ID     | 14 bits  | Issuer identification code |
-|                 | Random    | 6 Bytes  | User identification code   |
-| SeqNum          |           | 2 Bytes  | Account sequential number  |
+| Citizen ID      | CA ID     | 14 bits  | 발급자 구분 코드            |
+|                 | Random    | 6 Bytes  | 사용자 구분 코드            |
+| SeqNum          |           | 2 Bytes  | Account 발급 일련번호       |
 
 ## Account (Document)
 | Field                       | Size     |       Explanation          |
 |-----------------------------|---------:|----------------------------|
 | PubKeyHash                  | 20 Bytes | Public-Key hash            |
 | Role                        | 2 Bytes  | Role and purpose of SymID  |
-| Verification Flag           | 2 Bytes  | Issuer verification strength       |
-| State                       | 1 Byte   | SymID Status                       |     
-| Credit                      | 1 Byte   | Block-Chain external credit rating |     
-| Country                     | 1 Byte   | Country code                       |     
-| Ref. code                   | 4 Bytes  | Issuer reference code              |     
-| Issued                      | 7 Bytes  | Date issued                        |  
+| Verification Flag           | 2 Bytes  | 사용자 인증 강도(항목)       |
+| State                       | 1 Byte   | SymID Status                |     
+| Credit                      | 1 Byte   | Block-Chain 외부 신용도 정보 |     
+| Country                     | 1 Byte   | 국가코드                     |     
+| Ref. code                   | 4 Bytes  | 발급자 참조 코드            |     
+| Issued                      | 7 Bytes  | 발급 일시                   |  
 
 -   Citizen ID: 기존 ID처럼 사용자의 구분자로 이용될 수 있다
     -   8 Bytes
-    -   It consists of 'CA ID' and 'Random'.
+    -   Citizen ID는 'CA ID' 와 'Random' 로 구성된다.
 
 -   CA ID : 발급자(CA) 별로 할당되는 코드이며 Master CA에 의해서 할당된다.
     -   0x0001 : Master CA (SymVerse 재단)
