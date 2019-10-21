@@ -51,7 +51,7 @@ Warrant Node는 역할에 따라 다음과 같이 나뉜다.
 
 ![SymSensus1](https://github.com/symverse-lab/Document/wiki/document/image/SymSensus1.png)
 
-    합의 시 A그룹 노드 수의 1/2+1이 넘는 의견은 A그룹 전체의 의견으로 보고
+ 합의 시 A그룹 노드 수의 1/2+1이 넘는 의견은 A그룹 전체의 의견으로 보고
 합의한다. 이는 동일한 투표결과를 보여주는 집단적인 거부권(Veto)을 행사할 수
 있도록 한 것이다.
 
