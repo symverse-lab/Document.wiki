@@ -172,7 +172,7 @@
 **SYM Coin is needed to create and use SCT contracts. 
 Gas Fee is the number of SYM Coins needed to call the SCT function.**
 
-*Total Gas = SCT Gas Fee + Transaction Gas Fee (Unit: Hug)*
+*Total Gas = SCT Gas + Transaction Gas (Unit: Hug)*
 
 | Type  | Function                  | Explanation                | SCT Gas | Total Gas |
 |-------|---------------------------|----------------------------|--------:|----------:|
