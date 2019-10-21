@@ -48,7 +48,6 @@ Welcome to the Symverse Official Wiki page!
 ## SymWallet SDK
 - [SymWallet Android SDK Guide](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK)
    (
-      pdf
       [kor](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK-KOR)
    )
 - [SymWallet Android SDK - Source](https://github.com/symverse-lab/Document/wiki/sdk/SymWallet_Android_SDK-source.zip) 
