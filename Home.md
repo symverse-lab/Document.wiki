@@ -4,7 +4,7 @@ Welcome to the Symverse Official Wiki page!
 ## Infrastructure Design Document
 - EFDN & PoN (Network & Mechanism) 
    (
-      [kor](https://github.com/symverse-lab/Document/wiki/EFDN-KOR) 
+      [kor](https://github.com/symverse-lab/Document/wiki/EFDN-KOR)
    )
 - [SymID (DID)](https://github.com/symverse-lab/Document/wiki/SymID)
    (
