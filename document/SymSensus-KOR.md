@@ -1,11 +1,7 @@
-SymSensus
-
-(거부권을 적용한 합의 알고리즘)
-
 SymSensus의 특징
 ================
 
-SymSensus는 다음과 같은 특징을 가지고 있습니다.
+SymSensus는 다음과 같은 특징을 가지고 있다.
 
 -   SymSensus의 설계는 게임이론에 기반하고 있다. 특히 사회선택이론의 가장 중요한
     정리를 활용하여 구조설계(Mechanism Design)기법을 적용하였다.
@@ -53,26 +49,26 @@ Warrant Node는 역할에 따라 다음과 같이 나뉜다.
 -   Verifier Node : Primary Node를 제외 한 모든 Warrant Node는 Verifier Node로서
     제안된 블록을 검증한다.
 
-![](media/8ab7652c0e8b318352afcb48c67328f9.png)
+![SymSensus1](https://github.com/symverse-lab/Document/wiki/document/image/SymSensus1.png)
 
->   합의 시 A그룹 노드 수의 1/2+1이 넘는 의견은 A그룹 전체의 의견으로 보고
->   합의한다. 이는 동일한 투표결과를 보여주는 집단적인 거부권(Veto)을 행사할 수
->   있도록 한 것이다.
+    합의 시 A그룹 노드 수의 1/2+1이 넘는 의견은 A그룹 전체의 의견으로 보고
+합의한다. 이는 동일한 투표결과를 보여주는 집단적인 거부권(Veto)을 행사할 수
+있도록 한 것이다.
 
 -   가결 조건 (합의가 되는 조건)
 
->   A그룹 노드 수의 1/2+1 개 노드가 찬성하고 B그룹 노드 수의 1/2개 이상의 Node가
->   찬성하면 합의된 것으로 본다.
+    A그룹 노드 수의 1/2+1 개 노드가 찬성하고 B그룹 노드 수의 1/2개 이상의 Node가
+    찬성하면 합의된 것으로 본다.
 
 -   부결 조건 (합의가 안되는 조건)
 
->   \- A그룹 노드 수의 1/2+1 개 노드가 반대하는 경우 (F/2+1 개 Node의 반대)
+    - A그룹 노드 수의 1/2+1 개 노드가 반대하는 경우 (F/2+1 개 Node의 반대)
 
->   \- B그룹 노드 수의 1/2+1 개 노드가 반대하는 경우 (F+1 개 Node의 반대)
+    - B그룹 노드 수의 1/2+1 개 노드가 반대하는 경우 (F+1 개 Node의 반대)
 
->   블록 생성은 Propose, Verify, Pre-Commit, Commit 단계를 거처 생성 및
->   확정된다. 각 단계 별로 합의 가결 조건을 만족하면 다음 단계로 넘어 가고 합의
->   부결 조건을 만족하면 Propose부터 새로 시작한다.
+ 블록 생성은 Propose, Verify, Pre-Commit, Commit 단계를 거처 생성 및
+확정된다. 각 단계 별로 가결 조건을 만족하면 다음 단계로 넘어 가고 부결 조건 중 
+하나이상 만족하면 Propose 단계부터 새로 시작한다.
 
 -   Propose 단계는 Primary가 유효한 블록을 생성하여 다른 노드에게 제안하는
     단계이다. Primary는 Transaction, Reward등의 집합을 이용하여 블록을 구성하고
@@ -96,129 +92,115 @@ Warrant Node는 역할에 따라 다음과 같이 나뉜다.
 FE-VoW 알고리즘
 ===============
 
->   VoW(View of Warrant)는 B그룹 중에서 Primary Node가 될 수 있는 후보 Node들의
->   그룹이며 V로 표기한다.
+ VoW(View of Warrant)는 B그룹 중에서 Primary Node가 될 수 있는 후보 Node들의
+그룹이며 V로 표기한다.
 
-![](media/1d603af4e448cf2ca2db2af18fd51cd5.png)
+![SymSensus2](https://github.com/symverse-lab/Document/wiki/document/image/SymSensus2.png)
 
->   FE-VoW는 SymSensus와 같이 동작하며 Primary Node 선출 및 관리를 지원하는
->   알고리즘이며 동시에 다수 Node의 장애 여부를 합의하기 적합한 형태로
->   설계되었다. FE-VoW는 이벤트 발생시 시작되며 종료 조건을 만족할 때까지 무한
->   반복된다.
+ FE-VoW는 SymSensus와 같이 동작하며 Primary Node 선출 및 관리를 지원하는
+알고리즘이며 동시에 다수 Node의 장애 여부를 합의하기 적합한 형태로
+설계되었다. FE-VoW는 이벤트 발생시 시작되며 종료 조건을 만족할 때까지 무한
+반복된다.
 
--   **VoW 합의 시작**
+-   VoW 합의 시작
 
->   Warrant Node는 다음 이벤트 중 하나 이상 발행하면 VoW 합의를 진행한다.
+    Warrant Node는 다음 이벤트 중 하나 이상 발행하면 VoW 합의를 진행한다.
 
->   \- Primary Node가 일정 시간 이상 Propose 나 Pre-Commit Message를 보내지 않을
->   시
+    - Primary Node가 일정 시간 이상 Propose 나 Pre-Commit Message를 보내지 않을 시
+    - Warrant Node의 연결 상태 변경 시
+    - Suggest Message를 2/3+1 이상의 Warrant Node에서 수신 시
 
->   \- Warrant Node의 연결 상태 변경 시
+    각각의 Warrant Node는 합의 시작 시점이 다를 수 있다.
 
->   \- Suggest Message를 2/3+1 이상의 Warrant Node에서 수신 시
+-   VoW 합의 진행
 
->   각각의 Warrant Node는 합의 시작 시점이 다를 수 있다.
+![SymSensus3](https://github.com/symverse-lab/Document/wiki/document/image/SymSensus3.png)
 
--   **VoW 합의 진행**
+ Warrant Node는 VoW 합의가 시작되면 Main-Block을 포함한 모든 Block의 생성을 중지한다.
+B그룹에서 F를 제외하고 노드ID(SymID)가 담긴 V를 생성한다음 다른 Warrant Node들에게 
+Suggest Message를 합의 종료시까지 주기적으로 반복하여 Multicasting 한다. 
+이때 VoW 합의에 참여하지 않는 B그룹의 Node는 F로 간주한다. 또한 합의 완료 전까지 자신이 
+만든 V를 변경할 수 있다.
 
-![](media/c515976a0bce7838693844e94dbf6b09.png)
+-   VoW 합의 종료
 
->   Warrant Node는 VoW 합의가 시작되면 Main-Block을 포함한 모든 Block의 생성을
->   중지한다.
+    다음 모든 조건이 만족하면 VoW 합의가 종료된다.
 
->   B그룹에서 F를 제외하고 노드ID(SymID)가 담긴 V를 생성한다음 다른 Warrant
->   Node들에게 Suggest Message를 합의 종료시까지 주기적으로 반복하여
->   Multicasting 한다. 이때 VoW 합의에 참여하지 않는 B그룹의 Node는 F로
->   간주한다. 또한 합의 완료 전까지 자신이 만든 V를 변경할 수 있다.
+    - 2/3+1 이상의 Warrant Node가 VoW 합의에 참여해야 한다.
+    - V에 포함된 Node별로 합의가 되어야한다.
+    - V에 포함된 전체 Node의 수는 B그룹의 최소 정족 수를 넘어야한다.
+    - 일정시간 동안 새로운 V가 없어야 한다. (V에 포함된 Node목록이 같으면 같은 V로 본다.)
 
--   **VoW 합의 종료**
+-   Primary 선출
 
->   다음 모든 조건이 만족하면 VoW 합의가 종료된다.
+    노르웨이의 수학자는 Hylland는 투표방식과 관련해서 다음과 같은 정리를 했다.
+    “시민주권사회에서 확률적인 독재자(비토권)의 투표방식은 어느 누구도
+    투표결과를 조작하여 이득을 얻을 수 없다.” Hylland의 결과를 BFT에 적용하면
+    다음과 같은 정리를 도출할 수 있다.
 
->   \- 2/3+1 이상의 Warrant Node가 VoW 합의에 참여해야 한다.
+    `“Veto권이 존재하는 BFT 합의과정에서 Primary 노드(확률적 독재자)가 블록을
+    생성할 때 투표참가자들은 합의과정을 조작하여 이득을 얻을 수 없다”`
 
->   \- V에 포함된 Node별로 합의가 되어야한다.
-
->   \- V에 포함된 전체 Node의 수는 B그룹의 최소 정족 수를 넘어야한다.
-
->   \- 일정시간 동안 새로운 V가 없어야 한다. (V에 포함된 Node목록이 같으면 같은
->   V로 본다.)
-
--   **Primary 선출**
-
->   노르웨이의 수학자는 Hylland는 투표방식과 관련해서 다음과 같은 정리를 했다.
->   “시민주권사회에서 확률적인 독재자(비토권)의 투표방식은 어느 누구도
->   투표결과를 조작하여 이득을 얻을 수 없다.” Hylland의 결과를 BFT에 적용하면
->   다음과 같은 정리를 도출할 수 있다.
-
->   “Veto권이 존재하는 BFT 합의과정에서 Primary 노드(확률적 독재자)가 블록을
->   생성할 때
-
->   투표참가자들은 합의과정을 조작하여 이득을 얻을 수 없다”
-
->   SymSensus는 최종 Main-Block의 Hash값을 Seed값으로 한 Random Number로 VoW
->   중에서 Primary Node를 선정된다. 따라서 매 블록마다 Random하게 Primary가
->   변경된다.
+    SymSensus는 최종 Main-Block의 Hash값을 Seed값으로 한 Random Number로 VoW
+    중에서 Primary Node를 선정된다. 따라서 매 블록마다 Random하게 Primary가
+    변경된다.
 
 N2N Protocol
 ============
 
->   N2N(Node To Node) 프로토콜은 Warrant Node간의 합의 시 신뢰성 있는 통신을
->   지원해주는 프로토콜이다.
+ N2N(Node To Node) 프로토콜은 Warrant Node간의 합의 시 신뢰성 있는 통신을
+지원해주는 프로토콜이다.
 
->   N2N 은 TCP상위 프로토콜이며 Warrant Boot Node에 접속하여 현재 활동중인
->   Warrant Node 목록을 얻어오고 각각의 Warrant Node와 1:1로 연결하여 통신한다.
->   모든 Warrant Node는 Warrant Boot Node의 기능을 포함하고 있다.
+ N2N 은 TCP상위 프로토콜이며 Warrant Boot Node에 접속하여 현재 활동중인
+Warrant Node 목록을 얻어오고 각각의 Warrant Node와 1:1로 연결하여 통신한다.
+모든 Warrant Node는 Warrant Boot Node의 기능을 포함하고 있다.
 
 N2N은 다음의 기능을 제공한다.
 
 -   Handshake
 
->   SymID 및 최종 Warrant Block을 기반으로 하여 Warrant Node의 유효성을 판단하고
->   합의 전용 키를 이용하여 handshake를 진행한다.
+    SymID 및 최종 Warrant Block을 기반으로 하여 Warrant Node의 유효성을 판단하고
+    합의 전용 키를 이용하여 handshake를 진행한다.
 
 -   Security (PKI)
 
->   모든 Packet을 전자 서명하여 전송한다.
+    모든 Packet을 전자 서명하여 전송한다.
 
 -   Node Share
 
->   활동중인 Warrant Node 목록을 서로 공유할 수 있는 기능을 제공한다.
+    활동중인 Warrant Node 목록을 서로 공유할 수 있는 기능을 제공한다.
 
 -   BMT
 
->   신규로 Warrant Node로 활동을 희망하는 Work Node를 BMT 할 수 있는 기능을
->   제공한다.
+    신규로 Warrant Node로 활동을 희망하는 Work Node를 BMT 할 수 있는 기능을
+    제공한다.
 
 -   Reputation Management (Yellow list, Black list)
 
->   장애 Node 및 악의 적인 Node를 관리하여 합의 및 Block 생성에 신뢰성과
->   지속성을 지원한다.
+    장애 Node 및 악의 적인 Node를 관리하여 합의 및 Block 생성에 신뢰성과
+    지속성을 지원한다.
 
 -   Node Management
 
->   Warrant Node중 B그룹은 주기적으로 변경된다. 따라서 각 노드 별로 임기가 있고
->   이에 대한 관리가 필요하다. 특정 기간에 활동하는 Warrant Node를 ToW(Table of
->   Warrant)로 정의하고 최종 합의된 MainBlock Number를 기준으로 Previous,
->   Active, Next, Candidate로 나뉘어서 관리한다.
+     Warrant Node중 B그룹은 주기적으로 변경된다. 따라서 각 노드 별로 임기가 있고
+    이에 대한 관리가 필요하다. 특정 기간에 활동하는 Warrant Node를 ToW(Table of
+    Warrant)로 정의하고 최종 합의된 MainBlock Number를 기준으로 Previous,
+    Active, Next, Candidate로 나뉘어서 관리한다.
 
--   Previous : 이전에 활동한 Warrant Node
-
--   Active : 현재 활동 중인 Warrant Node
-
--   Next : 다음에 활동할 Warrant Node
-
--   Candidate : BMT 중인 Warrant Node
+    -   Previous : 이전에 활동한 Warrant Node
+    -   Active : 현재 활동 중인 Warrant Node
+    -   Next : 다음에 활동할 Warrant Node
+    -   Candidate : BMT 중인 Warrant Node
 
 Warrant Node 선출 BMT
 =====================
 
->   Warrant Node의 B그룹은 임기를 가지고 활동한다. B그룹은 Work Node중 Warrant
->   Node가 되기를 희망하는 Work Node 중에서 BMT를 거처 선발한다.
+ Warrant Node의 B그룹은 임기를 가지고 활동한다. B그룹은 Work Node중 Warrant
+Node가 되기를 희망하는 Work Node 중에서 BMT를 거처 선발한다.
 
-![](media/a5bc2ac20144d5c0f375db51ef6c4cf6.png)
+![SymSensus4](https://github.com/symverse-lab/Document/wiki/document/image/SymSensus4.png)
 
-Warrant Node 중 B그룹 선출을 위한 BMT는 매일 시행하고 B그룹 Node 수의 1/4+α(장애
+ Warrant Node 중 B그룹 선출을 위한 BMT는 매일 시행하고 B그룹 Node 수의 1/4+α(장애
 노드)개 Node를 선출하며 다음과 같은 활동 주기를 가진다.
 
 1.  인증에 참여하려는 Work Node는 Full Node의 조건을 갖추어야한다.
@@ -229,10 +211,10 @@ Warrant Node 중 B그룹 선출을 위한 BMT는 매일 시행하고 B그룹 Nod
 
 **후보 노드 평가**
 
->   후보 노드가 현재 활동중인 Warrant Node에게 BMT 신청한다. 각 단계별로 평가표
->   공유 및 합의에 의하여 선출여부를 결정한다. 단계별로 선출 노드 수를 줄여가며
->   진행하며 현재 단계에서 선출된 노드만 다음 단계 평가의 대상이 된다. Warrant
->   Node로 선출된 Node는 활동 기간 동안 보증금(Deposit)을 인출할 수 없다.
+후보 노드가 현재 활동중인 Warrant Node에게 BMT 신청한다. 각 단계별로 평가표
+공유 및 합의에 의하여 선출여부를 결정한다. 단계별로 선출 노드 수를 줄여가며
+진행하며 현재 단계에서 선출된 노드만 다음 단계 평가의 대상이 된다. Warrant
+Node로 선출된 Node는 활동 기간 동안 보증금(Deposit)을 인출할 수 없다.
 
 **신규 노드 선출 기준**:
 
@@ -257,59 +239,59 @@ Warrant Node 중 B그룹 선출을 위한 BMT는 매일 시행하고 B그룹 Nod
 
 **신규 노드 선출 실패 시 처리**
 
->   Warrant Node 선출 BMT에 신청한 Work Node가 부족하거나 BMT를 통과한 Node의
->   수가 부족할 시 기존 Node들의 임기를 연장하여 운영한다.
+Warrant Node 선출 BMT에 신청한 Work Node가 부족하거나 BMT를 통과한 Node의
+수가 부족할 시 기존 Node들의 임기를 연장하여 운영한다.
 
 알려진 블록체인 이슈(공격) 대응 방법
 ====================================
 
 -   Nothing at stake(이기적인 투표 문제)
 
--   포크(블록 체인의 분기)발생 시 지분을 가진 자가 모든 포크(fork)에
+    포크(블록 체인의 분기)발생 시 지분을 가진 자가 모든 포크(fork)에
     투표함으로써 자신은 손해를 보지 않게(nothing at stake)하는 것을 말한다.
     SymVerse 블록체인에서는 fork가 발생하지 않는다.
 
 -   Bribe Attack(인증 노드 매수 공격)
 
--   블록생성자에게 인센티브를 주고 악의적인 거래가 포함된 거래내역을 생성시키는
+    블록생성자에게 인센티브를 주고 악의적인 거래가 포함된 거래내역을 생성시키는
     것을 말한다. SymVerse는 임기를 가진 보증 노드를 운영하기 때문에 공격자가
     2/3+1개의 Warrant Node를 매수하고 매수된 Node가 동일한 시간에 Warrant Node로
     활동할 때만 가능하다. 이는 매우 어렵다.
 
 -   Coin Age Accumulation Attack
 
--   코인 보유 기간으로 블록생성자를 선정할 경우 발행한다. SymVerse에서는
+    코인 보유 기간으로 블록생성자를 선정할 경우 발행한다. SymVerse에서는
     발생하지 않는다.
 
 -   Denial of Service (서비스 거부 공격)
 
--   다수의 작은 금액의 거래 발생으로 검증 작업을 지연시키는 공격을 말한다.
+    다수의 작은 금액의 거래 발생으로 검증 작업을 지연시키는 공격을 말한다.
     SymVerse에서는 수수료 정책으로 해결한다.
 
 -   Sybil Attack(불필요한 거래 생성 공격)
 
--   공격자가 가짜 노드를 만들어서 불필요한 거래를 만드는 행위로 SymVerse에서는
+    공격자가 가짜 노드를 만들어서 불필요한 거래를 만드는 행위로 SymVerse에서는
     SymID를 기반으로 하고 black list, yellow list정책, work node 검증, warrant
     node 검증, primary node 선출 정책 등 다양한방법으로 방어 가능하다. 악의 적인
     거래가 블록 생성자까지 도달하는 것은 거의 불가능하다.
 
 -   이중지불
 
--   SymVerse에서는 특정 시점에 하나의 primary node 만 블록을 생성하므로 이중
+    SymVerse에서는 특정 시점에 하나의 primary node 만 블록을 생성하므로 이중
     지불이 발생하지 않는다.
 
 -   Transaction Malleability (거래 가변성 공격)
 
--   정상적인 거래에 트랜잭션 ID등을 수정하여 허위 거래를 발생시키는
+    정상적인 거래에 트랜잭션 ID등을 수정하여 허위 거래를 발생시키는
     공격방법이다. SymVerse는 모든 거래 내용을 서명 대상 메시지에 포함하므로
     원천적으로 불가능하다.
 
 -   51% (66.6%) Attack
 
--   SymVerse는 재단이 전체 보증 노드의 1/3+1개의 보증 노드를 직접 운영하므로
+    SymVerse는 재단이 전체 보증 노드의 1/3+1개의 보증 노드를 직접 운영하므로
     원천적으로 불가능하다.
 
 -   없는 계정으로 송금
 
--   SymVere는 Citizen Block에 모든 이용자가 기록되므로 원천적으로 발생하지
+    SymVere는 Citizen Block에 모든 이용자가 기록되므로 원천적으로 발생하지
     않는다.

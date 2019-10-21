@@ -13,8 +13,7 @@ Welcome to the Symverse Official Wiki page!
    )
 - SymSensus & BMT (Consensus & Organization of nodes)
    (
-      pdf
-      [kor](https://github.com/symverse-lab/Document/wiki/document/SymSensus.pdf) 
+      [kor](https://github.com/symverse-lab/Document/wiki/SymSensus-KOR) 
    )
 - Multichain
    (
