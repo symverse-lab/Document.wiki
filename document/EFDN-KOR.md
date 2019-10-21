@@ -1,7 +1,3 @@
-EFDN
-
-
-
 EFDN (Evolutionary Functional Distributive Network)
 ===================================================
 
