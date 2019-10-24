@@ -66,3 +66,4 @@ Welcome to the Symverse Official Wiki page!
 - Application API
     - [JSON RPC API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API)
     - [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API)
+    - [JSON RPC SCT ErrorCodes](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-ErrorCodes)
