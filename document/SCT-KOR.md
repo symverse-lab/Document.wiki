@@ -103,75 +103,8 @@
 
 **SCT API**
 ===========
+[JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API)
 
--   Write
-
-    SCT Write API의 경우 SendTransaction 혹은 SendRawTransaction을 사용하여
-    처리한다.
-
-    일반 트랜젝션과 SCT 트랜잭션과 다른 부분은 다음과 같다.
-
-    to : Null 일경우 생성을 의미하고 SCT address 를 넣을 경우 SCT 함수 실행을 의미한다.<br>
-    type : 0x1 (참고: 일반 트랜잭션의 경우 0x0)<br>
-    input(or data) : 실행할 SCT 함수의 type, method, parameter를 RLP Encoding 한 값이다.<br>
-        - Type : 실행할 SCT의 타입을 의미한다.<br>
-        - Method : 실행할 SCT의 함수 코드를 의미한다.<br>
-        - Parameter : 실행할 SCT의 함수의 파라미터를 의미한다.<br>
-        ※ input = rlpEncode[ ${Type}, ${Method}, ${Parameter} ]
-
-    예) SCT20 생성
-
-```javascript
-    //Setting SCT Parameter
-    sct_param = "[
-        "20", //Type
-        "0",  //Method
-        [
-            "SymToken", //Token Name
-            "STK",      //Token Symbol
-            "0x5000000000000000",    //Total Supply
-            "0x00000000000000000001" //Contract Owner SymID"
-        ]
-    ])"
-
-    //rlp encoding rule is same the ethereum.
-    rlp.encode(sct_param)
-
-    //result of rlp ending (It use as an input value of transaction)
-    "0xe00280dd8c53796d7665727365436f696e8353594d0a8a00000000000000000001"
-
-    sym.sendTransaction({
-        type: "0x1"
-        input: "0xe00280dd8c53796d7665727365436f696e8353594d0a8a00000000000000000001",
-        from: sym.account[0],
-        to: null
-    })
-```
-
--   Read
-
-    예) SCT 계약정보 조회
-
-```javascript
-        sct.getContract(
-            '0x02ba6482f454606ea5f9', //SCT address
-            'latest' //block number to search (default: latest)
-        )
-        //Result
-        {
-            "jsonrpc":"2.0",
-            "id":1,
-            "result": {
-                "couponNo": "2",
-                "etc": "",
-                "groupNo": "1",
-                "name": "coupon2",
-                "state": 0,
-                "type": "123",
-                "usepoint": 500
-            }
-        }
-```
 
 **SCT 기능 및 Gas**
 =======================
