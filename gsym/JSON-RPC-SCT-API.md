@@ -1,6 +1,6 @@
 ## What is a SCT?
 
-SCT is an abbreviation of Symverse Contract Template. It is a contract that can be used through a simple API by embedding an interface that is commonly used during contract transactions as a real implementation.
+[SCT](https://github.com/symverse-lab/Document/wiki/SCT) 
 
 ## Enabling the SCT(Symverse Contract Template) APIs
 
