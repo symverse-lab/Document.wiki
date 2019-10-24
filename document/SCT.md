@@ -99,72 +99,9 @@
 
 **SCT API**
 ===========
+[JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API)
 
--   Write
 
-    The SCT Write API is handled using SendTransaction or SendRawTransaction.
-
-    Other parts of the general transaction and the SCT transaction are as follows:
-
-    to : Null means generation, SCT address means execution of the SCT function.<br>
-    type : 0x1 (general transaction is 0x0)<br>
-    input(or data) : It is the RLP Encoding value of type, method, and parameter.<br>
-        - Type : Type of SCT to execute.<br>
-        - Method : The method code of the SCT to execute.<br>
-        - Parameter : The parameter of the method of the SCT to execute.<br>
-        ※ input = rlpEncode[ ${Type}, ${Method}, ${Parameter} ]
-
-    Ex.) How to create SCT20
-
-```javascript
-    //Setting SCT Parameter
-    sct_param = "[
-        "20", //Type
-        "0",  //Method
-        [
-            "SymToken", //Token Name
-            "STK",      //Token Symbol
-            "0x5000000000000000",    //Total Supply
-            "0x00000000000000000001" //Contract Owner SymID"
-        ]
-    ])"
-
-    //rlp encoding rule is same the ethereum.
-    rlp.encode(sct_param)
-
-    //result of rlp ending (It use as an input value of transaction)
-    "0xe00280dd8c53796d7665727365436f696e8353594d0a8a00000000000000000001"
-
-    sym.sendTransaction({
-        type: "0x1"
-        input: "0xe00280dd8c53796d7665727365436f696e8353594d0a8a00000000000000000001",
-        from: sym.account[0],
-        to: null
-    })
-```
--   Read
-
-    Ex.) How to retrieve the SCT
-```javascript
-        sct.getContract(
-            '0x02ba6482f454606ea5f9', //SCT address
-            'latest' //block number to search (default: latest)
-        )
-        //Result
-        {
-            "jsonrpc":"2.0",
-            "id":1,
-            "result": {
-                "couponNo": "2",
-                "etc": "",
-                "groupNo": "1",
-                "name": "coupon2",
-                "state": 0,
-                "type": "123",
-                "usepoint": 500
-            }
-        }
-```
 
 **SCT Function and Gas**
 ============================
