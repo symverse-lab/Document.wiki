@@ -118,7 +118,7 @@ Account를 가진다.
     -   0x0001 : Master CA (SymVerse 재단)
     -   0x0002 \~ 0x0400 : 신뢰형 발급자 (Trusted CA)
     -   0x0401 \~ 0x0800 : 공개형 발급자 (Public CA)
-    -   0x0801 \~ 0x1400 : 익명형 발급자 (Amorous CA)
+    -   0x0801 \~ 0x1400 : 익명형 발급자 (Anonymous CA)
     -   0x1401 \~ 0xFFFF : Reserved
 -   Random : CA에서 각 사용자별로 할당하는 Random Number 이다.
     -   0x00...01 : CA

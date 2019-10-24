@@ -94,11 +94,11 @@
 
 | Key              | Type   | Value                                                                              |
 | ---------------- | ------ | ---------------------------------------------------------------------------------- |
-| id               | String | 인증 식별용 ID                                                                          |
-| mobileNum        | String | 인증 요청한 휴대전화 번호                                                                     |
-| publicKeyHash    | String | 개인키를 생성한 후 만들어진 PublicKey Hash (PublicKey → SHA-3 256 → Latest 20Bytes) |
-| userNm           | String | 사용자 이름(닉네임)                                                                        |
-| verificationType | String | 인증 식별 요청을 진행한 타입 (CELL_PHONE or EMAIL)                                            |
+| id               | String | 인증 식별용 ID                                                                      |
+| mobileNum        | String | 인증 요청한 휴대전화 번호                                                            |
+| publicKeyHash    | String | 개인키를 생성한 후 만들어진 PublicKey Hash (PublicKey → SHA-3 256 → Latest 20Bytes)  |
+| userNm           | String | 사용자 이름(닉네임)                                                                 |
+| verificationType | String | 인증 식별 요청을 진행한 타입 (CELL_PHONE or EMAIL)                                   |
 
     {
         "id": "2762",
