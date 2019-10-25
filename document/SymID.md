@@ -184,6 +184,8 @@ items in the following table.
 |--------------------------------- |--------------------------|
 | Master CA’s 1st Account          | 0x0001 000000000001 0002 |
 | Master CA’s 2nd Account          | 0x0001 000000000001 0003 |
+| Oracle                           | 0x0001 000000000002 0002 |
+| Reward                           | 0x0001 000000000003 0002 |
 | 1st CA’s 1st Account             | 0x0002 000000000001 0002 |
 | 1st CA’s 2nd Account             | 0x0002 000000000001 0003 |
 | 1st CA’s 1st User’s 1st Account  | 0x0002 XXXXXXXXXXXX 0002 |
