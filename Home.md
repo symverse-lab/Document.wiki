@@ -63,8 +63,9 @@ Welcome to the Symverse Official Wiki page!
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
 - [JavaScript Console](https://github.com/symverse-lab/Document/wiki/JavaScriptConsole)
 - [Management API](https://github.com/symverse-lab/Document/wiki/Management-API)
+   - [RLP Encoding / Decoding APIs](https://github.com/symverse-lab/Document/wiki/RLP-APIs)
+
 - Application API
     - [JSON RPC API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API)
     - [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API)
     - [JSON RPC SCT ErrorCodes](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-ErrorCodes)
-- [RLP Encoding / Decoding APIs](https://github.com/symverse-lab/Document/wiki/RLP-APIs)
