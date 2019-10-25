@@ -1,7 +1,5 @@
 # RLP Encoding / Decoding APIs
 
-
-
 - [RLP Encoding / Decoding APIs](https://github.com/symverse-lab/Document/wiki/Management-API#rlp-encoding--decoding-apis)
     - [getTransactionRlp](https://github.com/symverse-lab/Document/wiki/Management-API#debug_getTransactionRlp)       
     - [decodeTransactionRlp](https://github.com/symverse-lab/Document/wiki/Management-API#debug_decodeTransactionRlp) 
