@@ -180,7 +180,7 @@ items in the following table.
 
 -   Example of SymID’s structure
 
-| SymID Example                    |                          |
+| Owner (Holder)                   | SymID                    |
 |--------------------------------- |--------------------------|
 | Master CA’s 1st Account          | 0x0001 000000000001 0002 |
 | Master CA’s 2nd Account          | 0x0001 000000000001 0003 |
