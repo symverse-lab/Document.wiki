@@ -72,17 +72,21 @@ Beside the officially exposed official RPC API namespaces (`citizen`, `sym`, `wa
 * `personal`: Account management
 * `txpool`: Transaction pool inspection
 
-| [admin](#admin)              | [personal](#personal)  | [pon](#pon) | [txpool](#txpool) | [debug](#debug) |
-| :--------------------------- | :---------------------------------- | ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| [addPeer](#admin_addpeer)    | [importRawKey](#personal_importrawkey) | [currentPrimary](#pon_currentPrimary) | [content](#txpool_content) | [logSwitch](#debug_logSwitch) |
-| [datadir](#datadir)          | [listAccounts](#personal_listaccounts) | [start](#pon_start) | [inspect](#txpool_inspect) | [flogLife](#debug_flogLife) |
-| [nodeInfo](#admin_nodeinfo)  | [lockAccount](#personal_lockaccount) | [stop](#pon_stop) | [status](#txpool_status) | [flogPath](#debug_flogPath) |
-| [peers](#admin_peers)        | [newAccount](#personal_newaccount) | [submitBMT](#pon_submitBMT) |  | [vflag](#debug_vflag) |
-| [startRPC](#admin_startrpc) | [newSymAccount](#personal_newsymaccount) | [working](#pon_working) |  | [verbosity](#debug_verbosity) |
-| [startWS](#admin_startws)   | [unlockAccount](#personal_unlockaccount) | [setAutoBMT](#pon_setAutoBMT) |  | [vmodule](#debug_vmodule) |
-| [stopRPC](#admin_stoprpc) | [sendTransaction](#personal_sendtransaction) |  |  | [vstatus](#debug_vstatus) |
-| [stopWS](#admin_stopws)     |  |  |  |  |
-
+| [admin](#admin)              | [personal](#personal)                        | [pon](#pon)                           | [txpool](#txpool)           | [debug](#debug)                     |
+| :--------------------------- | :------------------------------------------- | ------------------------------------- | --------------------------- | ----------------------------------- |
+| [addPeer](#admin_addpeer)    | [importRawKey](#personal_importrawkey)       | [currentPrimary](#pon_currentPrimary) | [content](#txpool_content)  | [logSwitch](#debug_logSwitch)       |
+| [datadir](#datadir)          | [listAccounts](#personal_listaccounts)       | [start](#pon_start)                   | [inspect](#txpool_inspect)  | [flogLife](#debug_flogLife)         |
+| [nodeInfo](#admin_nodeinfo)  | [lockAccount](#personal_lockaccount)         | [stop](#pon_stop)                     | [status](#txpool_status)    | [flogPath](#debug_flogPath)         |
+| [peers](#admin_peers)        | [newAccount](#personal_newaccount)           | [submitBMT](#pon_submitBMT)           |                             | [vflag](#debug_vflag)               |
+| [startRPC](#admin_startrpc)  | [newSymAccount](#personal_newsymaccount)     | [working](#pon_working)               |                             | [verbosity](#debug_verbosity)       |
+| [startWS](#admin_startws)    | [unlockAccount](#personal_unlockaccount)     | [setAutoBMT](#pon_setAutoBMT)         |                             | [vmodule](#debug_vmodule)           |
+| [stopRPC](#admin_stoprpc)    | [sendTransaction](#personal_sendtransaction) |                                       |                             | [vstatus](#debug_vstatus)           |
+| [stopWS](#admin_stopws)      |                                              |                                       |                             |[getTransactionRlp](#debug_getTransactionRlp) |
+|  |  |  |  |[decodeTransactionRlp](#debug_decodeTransactionRlp) |
+|  |  |  |  |[getCitizenRlp](#debug_getCitizenRlp)               |
+|  |  |  |  |[decodeCitizenRlp](#debug_decodeCitizenRlp)         |
+|  |  |  |  |[getOracleRlp](#debug_getOracleRlp)                 |
+|  |  |  |  |[decodeOracleRlp](#debug_decodeOracleRlp)           |
 
 
 ## Admin
