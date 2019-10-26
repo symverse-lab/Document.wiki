@@ -13,7 +13,7 @@
 
     -   Can be developed by a simple API call, which reduces development time.
 
-    ![sct_usage](https://github.com/symverse-lab/Document/wiki/document/image/sct_usage.png)
+    ![sct_usage](https://github.com/symverse-lab/Document/wiki/document/image/sct_usage.png =200x200)
 
 
 -   Reduce maintenance costs
