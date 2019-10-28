@@ -1,7 +1,10 @@
 
 # Gsym 실행 방법
-gsym --testnet --rpc --rpcaddr "0.0.0.0" --syncmode “full”
---rpcport 8545 --rpcapi "admin,sym,debug,net,personal,web3,pon,citizen" --verbosity 3
+
+```shell
+    > gsym --testnet --rpc --rpcaddr "0.0.0.0" --syncmode “full”
+    --rpcport 8545 --rpcapi "admin,sym,debug,net,personal,web3,pon,citizen" --verbosity 3
+```
 
 Main-net과 연결을 하기 위해서는 networkid 옵션을 주지 않고 실행
 -   test-net에 접근하기 위해서는 --networkid 옵션을 2으로 주거나 --testnet 옵션을 넣어 실행
