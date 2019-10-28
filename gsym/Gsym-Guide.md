@@ -14,7 +14,7 @@ OPTIONS:
   --rpcaddr value        HTTP-RPC server listening interface (default: "localhost")
   --rpcport value        HTTP-RPC server listening port (default: 8545)
   --rpcapi value         API's offered over the HTTP-RPC interface
-  --verbosity value      Logging verbosity
+  --verbosity value      Logging verbosity (default:3 - info)
 ```
 
 -   Execution Example
