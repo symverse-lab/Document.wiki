@@ -40,7 +40,7 @@
     https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#sym_blocknumber
 
 
--   How to create new address?
+-   How to create new address or account?
 
     SymID is required to use SymVerse Blockchain. 
     SymID can be issued using SymWallet(an app for Mobile).
