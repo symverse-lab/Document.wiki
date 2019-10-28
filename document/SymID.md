@@ -280,13 +280,13 @@ free economic activities and expressions.
 according to the role of issuer, user, block-chain, and personal information
 repository.
 
-1. The user (100a) generates public and private key.
+1. The user(100a) generates public and private key.
     -   The private key of the user 100a is encrypted and stored securely in the keystore.
 
-2. User (100a) performs a mutual authentication and connects to the issuer
+2. User(100a) performs a mutual authentication and connects to the issuer
    using the issuer’s SymID obtained from Block-Chain
 
-3. User (100a) provides public key and personal data to the issuer and requests
+3. User(100a) provides public key and personal data to the issuer and requests
    issuance of SymID
     -   The issuer securely stores the personal data provided by the user in a
         personal data repository separate from the block chain.
@@ -294,11 +294,13 @@ repository.
 4. The issuer records the SymID in the Block-Chain, shares it with other users
    via Block-Chain, and issues SymID to the user.
 
-    -   The user 100a checks whether the SymID is correctly recorded in the
-        block-chain.
     -   The issuer signs it with their private key when creating user’s SymID.
-    -   SymID created by the issuer is used to ensure uniqueness throughout all
-        blockchain networks that the issuer participates.
+
+5. The user(100a) checks whether the SymID is correctly recorded in the
+        block-chain.
+
+ SymID created by the issuer is used to ensure uniqueness throughout all
+blockchain networks that the issuer participates.
 
 -   **When verifying SymID**
 
