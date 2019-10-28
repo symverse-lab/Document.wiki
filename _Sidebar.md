@@ -2,7 +2,7 @@
 
 - [Home](https://github.com/symverse-lab/Document/wiki)
 - [SymVerse Introduction](https://www.symverse.com)
-- [FAQs](https://github.com/symverse-lab/Document/wiki)
+- [FAQs](https://github.com/symverse-lab/Document/wiki/FAQs)
 - [Glossary](https://github.com/symverse-lab/Document/wiki/Glossary)
 
 # Infrastructure
