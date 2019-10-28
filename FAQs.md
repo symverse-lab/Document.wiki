@@ -93,22 +93,24 @@
     그리고 사용자 인터페이로 SymWallet이 있으며 블록체인 정보 제공 서비스로 SymScan이 있습니다.
 
 -   Symverse에서 운영하는 네트워크는 무엇이 있는가요?
+
     현재는 일반 사용자들이 Wallet을 통해 접속하여 거래를 할 수 있는 Main-net 과 Symverse 블록체인을 이용해 다양한 dApp을 개발이나 테스트를 수행해 볼 수 있는 Test-net이 있습니다.
     
 -   Symverse에서 운영하는 네트워크에 접속하기 위해서는 어떻게 해야 하나요?
+
     일반적으로 사용자들은 Wallet을 실행하여 Main-net에 접속하여 여러 서비스를 사용할 수 있습니다.
 
 -   Transaction 발행시 정상적으로 처리되었는지 확인하는 방법은 무엇입니까?
+
     Transaction은 정상적으로 발행되면 sym_getTransaction("<tx_hash>") 메소드로 transaction hash 값을 조회하여 발행 여부를 확인할 수 있습니다.
     그리고 거래 처리가 완료되면 블록체인에 기록되고, sym_getReceipt("<tx_hash>") 메소드를 사용하여 거래 성공 여부를 확인할 수 있습니다.
     자세한 사항은 [API 문서](https://github.com/symverse-lab/Document/wiki#gsym-blockchain-node)를 참조하시기 바랍니다.
 
--   Node 운영 중 bug 사항을 발견했습니다. 어디에 문의해야 하나요?
-    Bug 사항에 대해 자세한 설명과 log 등을 모아 개발자 커뮤니티로 문의해 주시기 바랍니다.
-
 -   Symverse에 추가 기능을 제안하고 싶습니다. 어디에 문의해야 하나요?
+
     해당 제안 내용을 자세한 설명과 함께 개발자 커뮤니티로 문의해 주시기 바랍니다.
 
 -   스마트컨트랙트를 이용해 토큰이나 쿠폰을 생성해 보고 싶습니다. 어떻게 해야 하나요?
+
     SCT 사용법에 대한 내용은 [SCT 설명](https://github.com/symverse-lab/Document/wiki/SCT), [API 문서](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API)를 참조하시기 바랍니다.
 

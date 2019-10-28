@@ -36,6 +36,7 @@
     개인은 누구든 Warrant Node에 참여하며, Warrant Node의 기여도 보상을 받을 수 있다.
 
 -  PoN(Proof of Network) 
+
     노드 활성화, 블록생성 Node 심사, 블록 생성 합의, 코인 분배 등의 Blockchain Network의 작동원리 이다.
 
 -   Main block chain
@@ -72,6 +73,7 @@
     기존 ID처럼 사용자의 구분자로 이용될 수 있다
 
 - Transaction
+
     Blockcahin 기록 요청 메시지, 기능에 따라 General transaction, SCT transaction, Deposit transaction 으로 구분된다.
 
 - gsym
