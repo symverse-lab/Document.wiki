@@ -24,7 +24,7 @@ OPTIONS:
 ```
 
 ```sh
-    > gsym --testnet --rpc --rpcaddr "0.0.0.0" --syncmode “full”
+    > gsym --testnet --rpc --rpcaddr "0.0.0.0" --syncmode "full"
     --rpcport 8545 --rpcapi "admin,sym,debug,net,personal,web3,pon,citizen" --verbosity 3
 ```
 
