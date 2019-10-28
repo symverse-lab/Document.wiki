@@ -22,7 +22,7 @@
 - [SCT20](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide.pdf)
 - [SymWallet Android](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK)
 
-# Blockchain-Node
+# Gsym
 - [Quick Guide](https://github.com/symverse-lab/Document/wiki/QuickGuide)
 - [Bootnode API](https://github.com/symverse-lab/Document/wiki/Bootnode-API)
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
