@@ -37,21 +37,28 @@ Welcome to the Symverse Official Wiki page!
    (
       [kor](https://github.com/symverse-lab/Document/wiki/SymScan-API-KOR)
    )
-## SCT20 SDK
-- SCT20 Guide
-   (
-      pdf
-      [eng](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide.pdf),
-      [kor](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide-KOR.pdf) 
-   )
-- [SCT20 Sample Project - Source](https://github.com/symverse-lab/Document/wiki/sdk/sct20SampleProject.zip)
 
-## SymWallet SDK
-- [SymWallet Android SDK Guide](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK)
-   (
-      [kor](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK-KOR)
-   )
-- [SymWallet Android SDK - Source](https://github.com/symverse-lab/Document/wiki/sdk/SymWallet_Android_SDK-source.zip) 
+
+## SDK 
+-  SCT20
+   - SCT20 Guide
+      (
+         pdf
+         [eng](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide.pdf),
+         [kor](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide-KOR.pdf) 
+      )
+   - [SCT20 Sample Project - Source](https://github.com/symverse-lab/Document/wiki/sdk/sct20SampleProject.zip)
+
+-  SymWallet
+      - [SymWallet Android SDK Guide](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK)
+         (
+            [kor](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK-KOR)
+         )
+      - [SymWallet Android SDK - Source](https://github.com/symverse-lab/Document/wiki/sdk/SymWallet_Android_SDK-source.zip) 
+-  symgw
+
+   https://github.com/symverse-lab/symgw
+
 
 ## Gsym (Blockchain-Node)
 - [Quick Guide](https://github.com/symverse-lab/Document/wiki/QuickGuide)
