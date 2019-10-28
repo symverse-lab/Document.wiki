@@ -2,7 +2,7 @@ Welcome to the Symverse Official Wiki page!
 
 
 ## Infrastructure Design Document
-- EFDN & PoN (Network & Mechanism) 
+- EFDN & PoN (Network & Mechanism)(https://github.com/symverse-lab/Document/wiki/EFDN)
    (
       [kor](https://github.com/symverse-lab/Document/wiki/EFDN-KOR)
    )

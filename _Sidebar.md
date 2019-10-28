@@ -6,7 +6,7 @@
 - [Glossary](https://github.com/symverse-lab/Document/wiki/Glossary)
 
 # Infrastructure
-- [EFDN & PoN](https://github.com/symverse-lab/Document/wiki/EFDN-KOR)
+- [EFDN & PoN](https://github.com/symverse-lab/Document/wiki/EFDN)
 - [SymID](https://github.com/symverse-lab/Document/wiki/SymID)
 - [SymSensus](https://github.com/symverse-lab/Document/wiki/SymSensus-KOR)
 - [Multichain](https://github.com/symverse-lab/Document/wiki/Multichain)
