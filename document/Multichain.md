@@ -1,5 +1,3 @@
-Multiple Blockchain
-
 소개
 ====
 
