@@ -61,6 +61,9 @@ Welcome to the Symverse Official Wiki page!
 
 
 ## Gsym (Blockchain-Node)
+   Gsym was developed based on the [go-ethereum](https://github.com/ethereum/go-ethereum) source code. 
+   The internal implementation is very different from the Ethereum, but the API is almost similar to the Ethereum.
+
 - [Quick Guide](https://github.com/symverse-lab/Document/wiki/QuickGuide)
 - [Bootnode API](https://github.com/symverse-lab/Document/wiki/Bootnode-API)
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
