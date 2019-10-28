@@ -5,7 +5,12 @@
 USAGE:
    gsym [options] command [command options] [arguments...]
 
-OPTIONS:
+command:
+   console           Start an interactive JavaScript environment
+   version           Print version numbers
+   help, h           Shows a list of commands or help for one command
+
+options:
   --datadir "/home/symverse"  Data directory for the databases and keystore
   --networkid value      Network identifier (1=SymNet, 2=TestNet) (default: 1)
   --testnet              symverse Testnet
