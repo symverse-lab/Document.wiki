@@ -278,19 +278,19 @@ Default JSON-RPC endpoints:
 You can start the HTTP JSON-RPC with the `--rpc` flag
 
 ```bash
-gsym --rpc
+  > gsym --rpc
 ```
 
 change the default port (8545) and listing address (localhost) with:
 
 ```bash
-gsym --rpc --rpcaddr <ip> --rpcport <portnumber>
+  > gsym --rpc --rpcaddr <ip> --rpcport <portnumber>
 ```
 
 If accessing the RPC from a browser, CORS will need to be enabled with the appropriate domain set. Otherwise, JavaScript calls are limit by the same-origin policy and requests will fail:
 
 ```bash
-gsym --rpc --rpccorsdomain "http://localhost:3000"
+  > gsym --rpc --rpccorsdomain "http://localhost:3000"
 ```
 
 The JSON RPC can also be started from the gsym console using the `admin.startRPC(addr, port)` command.
