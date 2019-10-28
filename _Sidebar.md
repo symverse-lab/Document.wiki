@@ -23,7 +23,7 @@
 - [SymWallet Android](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK)
 
 # Blockchain-Node
-- [Gsym Guide](https://github.com/symverse-lab/Document/wiki/Gsym-Guide)
+- [Quick Guide](https://github.com/symverse-lab/Document/wiki/Gsym-Guide)
 - [Bootnode API](https://github.com/symverse-lab/Document/wiki/Bootnode-API)
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
 - [JavaScript Console](https://github.com/symverse-lab/Document/wiki/JavaScriptConsole)
