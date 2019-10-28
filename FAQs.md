@@ -70,7 +70,7 @@
 -   SymID란 무엇인가요?
 
     SymID는 블록체인의 계정 주소로 사용되고, CA에서 발급해 줍니다. SymID에 대한 계정 정보는 CA를 통해 블록체인에 등록되고, 해당 정보를 블록체인에서 조회하여 확인할 수 있습니다.
-    자세한 사항은 SymID에 대한 문서를 참조하시기 바랍니다.
+    자세한 사항은 [SymID에 대한 문서](https://github.com/symverse-lab/Document/wiki/SymID)를 참조하시기 바랍니다.
 
 -   CA란 무엇입니까?
 
