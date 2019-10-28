@@ -56,7 +56,7 @@ Welcome to the Symverse Official Wiki page!
 ## Gsym (Blockchain-Node)
 - Gsym Guide
    (
-      [kor](https://github.com/symverse-lab/Document/wiki/gsym/Gsym-Guide)
+      [kor](https://github.com/symverse-lab/Document/wiki/Gsym-Guide)
    )
 - [Bootnode API](https://github.com/symverse-lab/Document/wiki/Bootnode-API)
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
