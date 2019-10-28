@@ -272,7 +272,7 @@ the library gives an convenient interface for the RPC methods. See the [JavaScri
 Default JSON-RPC endpoints:
 
 ```
-C++: http://localhost:8545
+  http://localhost:8545
 ```
 
 You can start the HTTP JSON-RPC with the `--rpc` flag
