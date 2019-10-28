@@ -30,7 +30,7 @@ Block Chain의 종류
 
 -   Oracle block chain: 운영 정책 파라미터, 토큰간 환율 정보 등 기록
 
--   Future block chain: 예약 거래 기록
+-   Future block chain: 예약 거래 기록 (개발중)
 
 내부 체인 연결 (Inter-connection Of Chains)
 ===========================================

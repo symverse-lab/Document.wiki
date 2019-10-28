@@ -3,7 +3,7 @@
 - [Home](https://github.com/symverse-lab/Document/wiki)
 - [SymVerse Introduction](https://www.symverse.com)
 - [FAQs](https://github.com/symverse-lab/Document/wiki)
-- [Glossary](https://github.com/symverse-lab/Document/wiki)
+- [Glossary](https://github.com/symverse-lab/Document/wiki/Glossary)
 
 # Infrastructure
 - [EFDN & PoN](https://github.com/symverse-lab/Document/wiki/EFDN-KOR)
