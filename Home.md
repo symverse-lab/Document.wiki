@@ -54,7 +54,7 @@ Welcome to the Symverse Official Wiki page!
 - [SymWallet Android SDK - Source](https://github.com/symverse-lab/Document/wiki/sdk/SymWallet_Android_SDK-source.zip) 
 
 ## Gsym (Blockchain-Node)
-- [Quick Guide](https://github.com/symverse-lab/Document/wiki/Gsym-Guide)
+- [Quick Guide](https://github.com/symverse-lab/Document/wiki/QuickGuide)
 - [Bootnode API](https://github.com/symverse-lab/Document/wiki/Bootnode-API)
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
 - [JavaScript Console](https://github.com/symverse-lab/Document/wiki/JavaScriptConsole)
