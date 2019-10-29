@@ -77,7 +77,7 @@ Warrant Node term.
 
 Reference
 
->   Main Block의 ActiveCBNum, ActiveWBNum, ActiveOBNum
+>   Main Block's ActiveCBNum, ActiveWBNum, ActiveOBNum
 
 ![multichain3](https://github.com/symverse-lab/Document/wiki/document/image/multichain3.png)
 
