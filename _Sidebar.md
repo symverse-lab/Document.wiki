@@ -12,7 +12,7 @@
 - [Multichain](https://github.com/symverse-lab/Document/wiki/Multichain)
 - [Transaction](https://github.com/symverse-lab/Document/wiki/Transaction)
 - [SCT](https://github.com/symverse-lab/Document/wiki/SCT)
-- [SymReward](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf)
+- [SymReward](https://github.com/symverse-lab/Document/wiki/SymReward)
 
 # Service API
 - [CA API](https://github.com/symverse-lab/Document/wiki/CA-API)

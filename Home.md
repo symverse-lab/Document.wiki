@@ -25,8 +25,7 @@ Welcome to the Symverse Official Wiki page!
    )
 - SymReward (Refund of gas fee & New Coin Distribution)
    (
-      pdf
-      [kor](https://github.com/symverse-lab/Document/wiki/document/SymReward.pdf)
+      [kor](https://github.com/symverse-lab/Document/wiki/SymReward)
    )
 ## Service Platform API
 - [CA(Citizen Alliance) API](https://github.com/symverse-lab/Document/wiki/CA-API) 
