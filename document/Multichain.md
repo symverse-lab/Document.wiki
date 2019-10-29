@@ -9,9 +9,9 @@ streamlined systematic databases.
 
 **Contents**
 
-- [Multichain Types]()
-- [Interweaving of Chains]()
-- [Block Validation]()
+- [Multichain Types](#multichain-types)
+- [Interweaving of Chains](#interweaving-of-chains)
+- [Block Validation](#block-validation)
 - [Block Structure](#block-structure)
     - [Main Block Structure](#main-block-structure)
     - [Warrant Block Structure](#warrant-block-structure)
