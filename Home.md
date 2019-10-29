@@ -14,9 +14,9 @@ Welcome to the Symverse Official Wiki page!
    (
       [kor](https://github.com/symverse-lab/Document/wiki/SymSensus-KOR) 
    )
-- Multichain
+- [Multichain](https://github.com/symverse-lab/Document/wiki/Multichain)
    (
-      [kor](https://github.com/symverse-lab/Document/wiki/Multichain)
+      [kor](https://github.com/symverse-lab/Document/wiki/Multichain-KOR)
    )
 - [Transaction](https://github.com/symverse-lab/Document/wiki/Transaction)
 - [SCT (SymVerse Contract Template)](https://github.com/symverse-lab/Document/wiki/SCT) 

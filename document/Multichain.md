@@ -1,91 +1,102 @@
-소개
-====
+Introduction
+=============
 
-다중블록체인 구조는 거래내역을 저장하는 메인 블록체인과 블록체인 운영에 관계되는
-여러 서브 블록체인으로 구성된다. 이는 다양한 데이터구조를 단순화시키며 복잡한
-비즈니스모델을 체계적인 데이터베이스로 바꾸어 주는 장점을 가지고 있다.
+SymVerse’s multichain structure consist largely of two parts: first is the Main
+Block that stores confirmed transaction details and second is Sub Blocks, which
+deal with various blockchain operations. This allows for the simplification of
+the data structure and lends itself to transforming complex business logic into
+streamlined systematic databases.
 
 **Contents**
 
-- [blockchain의 종류](#block-chain의-종류)
-- [내부 체인 연결](#내부-체인-연결-inter-connection-of-chains)
-- [블록-검증](#블록-검증)
+- [Multichain Types]()
+- [Interweaving of Chains]()
+- [Block Validation]()
 - [Block Structure](#block-structure)
     - [Main Block Structure](#main-block-structure)
     - [Warrant Block Structure](#warrant-block-structure)
     - [Citizen Block Structure](#citizen-block-structure)
     - [Oracle Block Structure](#oracle-block-structure)
 
-
-Block Chain의 종류
+Multichain Types
 ==================
+-   Main block chain: stores current transactions as well as records of
+contribution-based rewards
 
--   Main block chain: 단순 거래, 블록체인 기여도에 따른 보상 내역 등을 기록
+-   Citizen block chain: stores ID information
 
--   Citizen block chain: SymID 별 계정 정보 및 업데이트 정보 기록
+-   Warrant block chain: stores Warrant Node selection information
 
--   Warrant block chain: 인증 노드 선출 정보 기록
+-   Oracle block chain: stores exchange rate between tokens, governance
 
--   Oracle block chain: 운영 정책 파라미터, 토큰간 환율 정보 등 기록
+-   Future block chain: stores predetermined, future transactions
 
--   Future block chain: 예약 거래 기록 (개발중)
+Interweaving of Chains
+======================
+In order to enhance the security of the blockchain, the Main Block is created
+periodically, regardless of transaction activity, whereas Sub Blocks are created
+on an ad hoc basis alongside with the Main Block when data needs to be recorded.
 
-내부 체인 연결 (Inter-connection Of Chains)
-===========================================
-
- Main Block은 거래 내역이나 기록 사항이 없더라도 보안성 강화를 위해 일정
-주기마다 생성되며, Sub Block은 기록할 데이터가 있는 경우 Main Block과 함께
-생성된다.
-
- Sub Block은 Main Block보다 데이터가 적어 상대적으로 조작의 위험성이 높다.
-따라서 Sub Block이 생성될 때 Main Block의 정보(Number)를 블록에 기록하고,
-해당 Sub Block 정보(Number, Hash)를 Main Block에 기록함으로써 임의로 Sub
-Block만 조작할 수 없도록 서로 연결하여 관리된다. (Main Block의 CBHash,
-WBHash, OBHash, CBNum, WBNum, OBNum 과 각 Sub Block의 RelatedMBNum 참고)
+Sub Blocks, compared to the Main Block, are more likely susceptible to
+manipulation due to the smaller sized data set. To mitigate the issue, we
+enabled all Sub Blocks to be intricately interwoven together with the Main
+Block. Thus, when Sub Block is created, the information (Number) of the Main
+Block gets recorded onto the Sub Block and conversely, the corresponding Sub
+Block information (number, hash) gets recorded on the Main Block. It is designed
+in such a way so that the sub blocks cannot be arbitrarily manipulated. (See
+CBHash, WBHash, OBHash, CBNum, WBNum, OBNum of Main Block and RelatedMBNum of
+each Sub Block.)
 
 ![multichain1](https://github.com/symverse-lab/Document/wiki/document/image/multichain1.png)
 
- 여러 개의 블록들은 다수의 내부 체인으로 연결되며 DAG([Directed Acyclic
-Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph))를 그리며 성장해
-감으로 인해 비가역성을 확보한다. Sub Block Chain은 넝쿨 식물처럼 Main Chain을
-지주삼아 같이 자라는 방식이다. 따라서 특정 체인의 특정 블록을 조작 하기위해서는
-메인 블록 체인의 최초블록부터 시작해서 주기적으로 변경되는 불특정 다수의 보증
-노드들의 전자서명을 모두 위조해야 한다.
+Several blocks are connected by series of internal chains and are made
+irreversible as blocks expand by way of directed acyclic graph (DAG) structure.
+Therefore, in order to manipulate a specific block of a specific Sub chain, it
+must forge all digital signatures of an unspecified number of Warrant Nodes that
+change periodically from the genesis block of the main block chain.
 
 ![multichain2](https://github.com/symverse-lab/Document/wiki/document/image/multichain2.png)
 
- 또한 Main Block이 생성될 때 유효한 Sub Block의 정보(Number)를 기록함으로써 Main
-Block 생성 시점에 활동 중인 Sub Block의 검색이 가능하다.
+In addition, by recording the valid Sub Block information (Number) onto the
+newly created Main Block, it can identify active Sub Blocks at the time of the
+Main Block generation.
 
-모든 Sub Block은 생성시기와 적용 시기가 다를 수 있다.
+Sub Blocks may carry different timestamps for creating and implementation of
+blocks.
 
-아래 그림에서 Main Block M2 생성시 최종 Citizen Block은 C1이다. 즉 C1에 기록된
-내용은 Main Block M2부터 반영된다는 의미이다.
+As you can see in the figure below, when creating the Main Block at M2, the
+final Citizen Block is at C1. In other words, the recorded information of C1 is
+reflected at the Main Block M2.
 
-아래 그림에서 Main Block M3부터 활동한 Warrant Node들은 W1에 기록되어 있다는
-것을 알 수 있다. Warrant Block은 해당 Warrant Block을 적용하기 몇 블록 이전에
-생성된다. (예를 들어 Main Block Number가 100에서 200까지 적용할 Warrant Block은
-Main Block Number가 90일때 생성된다.) 이를 관리하기위해서 Warrant Block에는 각
-Warrant Block의 적용 주기와 Warrant Node 임기가 포함되어 있다.
+Moreover, we can see that Warrant Nodes, which have been active since Main Block
+M3, are recorded as W1 at M3. Warrant Blocks are created several blocks before
+the actual implementation. (For example, Warrant Block for the Main Block Number
+100 to 200 is created at the Main Block Number 90.) To manage this, Warrant
+Block includes the implementation period for each Warrant Block as well as
+Warrant Node term.
 
->   참고 : Main Block의 ActiveCBNum, ActiveWBNum, ActiveOBNum
+Reference
+
+>   Main Block의 ActiveCBNum, ActiveWBNum, ActiveOBNum
 
 ![multichain3](https://github.com/symverse-lab/Document/wiki/document/image/multichain3.png)
 
-블록 검증
-=========
+Block Validation
+================
 
-블록의 검증은 블록 내에 포함된 서명 값을 검증함으로써 이루어진다. 블록 내의
-서명은 결합 서명 방식을 사용하며, 이는 블록 합의에 찬성한 보증 노드들이 생성한
-서명을 결합하여 생성된다.
+Block validation is done by verifying a signature contained within each block.
+The signature in the block uses a joint signature scheme, created by combining
+all the signatures from the Warrant nodes in the consensus.
 
 ![multichain4](https://github.com/symverse-lab/Document/wiki/document/image/multichain4.png)
 
-이렇게 생성된 서명을 검증하기 위해서는 블록 합의에 찬성한 전체 보증 노드들의
-신원을 확인할 수 있어야만 하며, 이는 블록을 조작하기 위해서는 결합 서명 생성에
-사용된 전체 보증 노드들의 전자서명을 모두 위조해야 한다는 것을 의미한다.
+To validate such aggregated signature as seen above, it must identity all the
+Warrant nodes in the block consensus. This method of validation will allow it to
+be extremely time-consuming and nearly impossible to manipulate any blocks in
+the network, since every digital signature on the list must be forged.
 
 ![multichain5](https://github.com/symverse-lab/Document/wiki/document/image/multichain5.png)
+
 
 Block Structure
 ===============
@@ -98,7 +109,7 @@ Block Structure
 | common.Address    | 10              |
 | Common.Hash       | 32              |
 | common.PubKeyHash | 20              |
-| \*big.Int         | 가변            |
+| \*big.Int         | variable        |
 | BKeyPub           | 65              |
 | BKeyPubSigned     | 128             |
 | Sign              | 64              |
@@ -109,186 +120,184 @@ Block Structure
 
 ## Main Block Structure
 
-| **Name**       | **Type**      | **Description**                        |
-|----------------|---------------|----------------------------------------|
-| header         | \*Header      | 헤더                                   |
-| transactions   | Transactions  | 블록 내의 트랜잭션 리스트              |
-| rewards        | Rewards       | 블록 내의 보상 내역                    |
-| validatorInfos | ValidatorInfo | 블록 합의에 찬성한 보증 노드 정보 내역 |
-| signInfo       | \*SignInfo    | 블록 검증을 위한 서명 정보             |
+| **Name**       | **Type**      | **Description**                             |
+|----------------|---------------|---------------------------------------------|
+| header         | \*Header      | Header                                      |
+| transactions   | Transactions  | List of transactions in the block           |
+| rewards        | Rewards       | List of rewards in the block                |
+| validatorInfos | ValidatorInfo | Warrant Node history of the block consensus |
+| signInfo       | \*SignInfo    | Signature information for block validation  |
 
-- Header Structure in Main Block
+-   Header Structure in Main Block
 
-| **Name**    | **Type**       | **Json Name**    | **Description**                                                                                                     |
-|-------------|----------------|------------------|---------------------------------------------------------------------------------------------------------------------|
-| ParentHash  | Common.Hash    | parentHash       | 부모 블록 헤더의 해시값                                                                                             |
-| Primary     | Common.Address | primary          | 블록 제안자의 SymID                                                                                                 |
-| Root        | Common.Hash    | stateRoot        | 상태 트리 루트의 해시값                                                                                             |
-| SctRoot     | Common.Hash    | sctStateRoot     | SCT 트리 루트의 해시값                                                                                              |
-| TxHash      | Common.Hash    | transactionsRoot | 트랜잭션 트리 루트의 해시값                                                                                         |
-| RewardHash  | Common.Hash    | rewardRoot       | 보상 트리 루트의 해시값                                                                                             |
-| ReceiptHash | Common.Hash    | receiptsRoot     | 영수증 트리 루트의 해시값                                                                                           |
-| CBHash      | Common.Hash    | cbHash           | 블록과 연결된 시티즌 블록의 해시값                                                                                  |
-| WBHash      | Common.Hash    | wbHash           | 블록과 연결된 워런트 블록의 해시값                                                                                  |
-| OBHash      | Common.Hash    | obHash           | 블록과 연결된 오라클 블록의 해시값                                                                                  |
-| Number      | \*big.Int      | number           | 블록의 높이 (블록 생성 주기와 무관하게 트랜잭션이 존재하거나, 블록 생성 주기에 맞춰 블록 생성시 마다 카운트되는 값) |
-| CBNum       | \*big.Int      | cbNum            | 블록과 연결된 시티즌 블록의 높이                                                                                    |
-| WBNum       | \*big.Int      | wbNum            | 블록과 연결된 워런트 블록의 높이                                                                                    |
-| OBNum       | \*big.Int      | obNum            | 블록과 연결된 오라클 블록의 높이                                                                                    |
-| ActiveCBNum | \*big.Int      | activeCbNum      | 최종 생성된 시티즌 블록의 높이 번호                                                                                 |
-| ActiveWBNum | \*big.Int      | activeWbNum      | 블록을 검증하기 위해 필요한 워런트 블록의 높이 번호                                                                 |
-| ActiveOBNum | \*big.Int      | activeObNum      | 현재 적용 중인 오라클 블록의 높이 번호                                                                              |
-| Bloom       | Bloom          | logsBloom        | 트랜잭션들의 로그들을 블룸필터로 표현                                                                               |
-| TickStamp   | \*big.Int      | tickStamp        | 블록 생성 주기(BlockGenTick) 마다 카운트 되는 값                                                                    |
-| Time        | \*big.Int      | timeStamp        | 타임스탬프 epoch값 (UTC)                                                                                            |
-| GasLimit    | uint64         | gasLimit         | 블록당 현재 지급 가능한 최대 가스 총합                                                                              |
-| GasUsed     | uint64         | gasUsed          | 메인 블록 내에 트랜잭션에 의해 사용된 가스의 총합                                                                   |
-| Extra       | []byte         | extraData        | 추가 정보 (optional)                                                                                                |
+| **Name**    | **Type**       | **Json Name**    | **Description**                                                          |
+|-------------|----------------|------------------|--------------------------------------------------------------------------|
+| ParentHash  | Common.Hash    | parentHash       | The hash value of the parent block header                                |
+| Primary     | Common.Address | primary          | SymID of the block proposer                                              |
+| Root        | Common.Hash    | stateRoot        | Hash value of state tree root                                            |
+| SctRoot     | Common.Hash    | sctStateRoot     | Hash value of the SCT tree root                                          |
+| TxHash      | Common.Hash    | transactionsRoot | Hash value of the transaction tree root                                  |
+| RewardHash  | Common.Hash    | rewardRoot       | Hash value of the reward tree root                                       |
+| ReceiptHash | Common.Hash    | receiptsRoot     | Hash value of the receipt tree root                                      |
+| CBHash      | Common.Hash    | cbHash           | Hash value of the Citizen Block connected to the Main Block              |
+| WBHash      | Common.Hash    | wbHash           | Hash value of the Warrant Block connected to the Main Block              |
+| OBHash      | Common.Hash    | obHash           | Hash value of the Oracle Block connected to the Main Block               |
+| Number      | \*big.Int      | number           | Block height                                                             |
+| CBNum       | \*big.Int      | cbNum            | Height of Citizen Block connected to the Main Block                      |
+| WBNum       | \*big.Int      | wbNum            | Height of Warrant Block connected to the Main Block                      |
+| OBNum       | \*big.Int      | obNum            | Height of Oracle Block connected to the Main Block                       |
+| ActiveCBNum | \*big.Int      | activeCbNum      | Height number of the latest created Citizen Block                        |
+| ActiveWBNum | \*big.Int      | activeWbNum      | Warrant Block height for block validation                                |
+| ActiveOBNum | \*big.Int      | activeObNum      | Height of Oracle Block currently in effect                               |
+| Bloom       | Bloom          | logsBloom        | Represent logs of transactions in bloom filter                           |
+| TickStamp   | \*big.Int      | tickStamp        | The value that counts for every block generation interval (BlockGenTick) |
+| Time        | \*big.Int      | timeStamp        | Timestamp epoch value (UTC)                                              |
+| GasLimit    | uint64         | gasLimit         | Sum of the total gas currently payable per block                         |
+| GasUsed     | uint64         | gasUsed          | Sum of total gas used from transactions within the Main Block            |
+| Extra       | []byte         | extraData        | Additional information (optional)                                        |
 
-- Transactions in Main Block
+-   Transactions in Main Block
 
-| **Name**     | **Type**         | **Json Name** | **Description**                                                |
-|--------------|------------------|---------------|----------------------------------------------------------------|
-| Publisher    | common.Address   | from          | 발신자 주소                                                    |
-| AccountNonce | uint64           | nonce         | 트랜잭션 일련번호                                              |
-| Price        | \*big.Int        | gasPrice      | 발신자가 거래를 처리하기 위하여 지급하는 가스가격              |
-| GasLimit     | uint64           | gas           | 거래를 처리하는데 허용되는 최대 가스량                         |
-| Recipient    | common.Address   | to            | 수신자 주소 (계정 또는 컨트랙트 주소)                          |
-| Amount       | \*big.Int        | value         | 수신자에게 보내는 코인 양                                      |
-| Payload      | []byte           | input         | 임의의 메시지 or 계약에 대한 함수 호출 or 계약을 생성하는 코드 |
-| Type         | uint64           | type          | 트랜잭션 종류 ( 0: original, 1:sct, 2:deposit)                 |
-| WorkNode     | []common.Address | workNodes     | 트랜잭션을 중개하는 워크노드의 SymID                           |
-| Extra        | []byte           | extraData     | 추가 정보 (optional)                                           |
-| V            | \*big.Int        | v             | ECDSA 서명 구성 요소                                           |
-| R            | \*big.Int        | r             | ECDSA 서명 구성 요소                                           |
-| S            | \*big.Int        | s             | ECDSA 서명 구성 요소                                           |
+| **Name**     | **Type**         | **Json Name** | **Description**                                                               |
+|--------------|------------------|---------------|-------------------------------------------------------------------------------|
+| Publisher    | common.Address   | from          | Sender address                                                                |
+| AccountNonce | uint64           | nonce         | Transaction serial number                                                     |
+| Price        | \*big.Int        | gasPrice      | Gas fee paid by the sender to process transactions                            |
+| GasLimit     | uint64           | gas           | Maximum gas amount allowed to process a transaction                           |
+| Recipient    | common.Address   | to            | Receiver address (account or contract address)                                |
+| Amount       | \*big.Int        | value         | Number of tokens sending to a receiver                                        |
+| Payload      | []byte           | input         | Random message or smart contract function call or code to generate a contract |
+| Type         | uint64           | type          | Transaction type ( 0: original, 1:sct, 2:deposit)                             |
+| WorkNode     | []common.Address | workNodes     | Work node SymID that mediates transactions                                    |
+| Extra        | []byte           | extraData     | Additional information (optional)                                             |
+| V            | \*big.Int        | v             | ECDSA signature component                                                     |
+| R            | \*big.Int        | r             | ECDSA signature component                                                     |
+| S            | \*big.Int        | s             | ECDSA signature component                                                     |
 
-- Rewards in Main Block
+-   Rewards in Main Block
 
-| **Name** | **Type**       | **Json Name** | **Description**           |
-|----------|----------------|---------------|---------------------------|
-| SymId    | Common.Address | symId         | 보상을 받을 계정의 Sym ID |
-| Value    | \*big.Int      | value         | 보상을 받을 양            |
-| Type     | uint           | type          | 보상 종류 (Reserved)      |
-| Extra    | []byte         | extraData     | 추가 정보 (optional)      |
+| **Name** | **Type**       | **Json Name** | **Description**                   |
+|----------|----------------|---------------|-----------------------------------|
+| SymId    | Common.Address | symId         | Account of SymID for rewards      |
+| Value    | \*big.Int      | value         | Reward amount                     |
+| Type     | uint           | type          | Reward type (Reserved)            |
+| Extra    | []byte         | extraData     | Additional information (optional) |
 
-- ValidatorInfos in Main Block
+-   ValidatorInfos in Main Block
 
-| **Name** | **Type**       | **Json Name** | **Description**                       |
-|----------|----------------|---------------|---------------------------------------|
-| SymId    | Common.Address | symId         | 블록 합의에 찬성한 보증 노드의 Sym ID |
-| Extra    | []byte         | extraData     | 추가 정보 (optional)                  |
+| **Name** | **Type**       | **Json Name** | **Description**                                |
+|----------|----------------|---------------|------------------------------------------------|
+| SymId    | Common.Address | symId         | SymID node that is in favor of block consensus |
+| Extra    | []byte         | extraData     | Additional information (optional)              |
 
-- SignInfos in Main Block
+-   SignInfos in Main Block
 
-| **Name** | **Type**  | **Json Name** | **Description**                                                       |
-|----------|-----------|---------------|-----------------------------------------------------------------------|
-| MBNum    | \*big.Int | mbNum         | 서명 정보와 관련 된 메인 블록의 높이 번호 (블록 동기화시 사용)        |
-| Sign     | []byte    | sign          | 결합 서명 값(블록 검증자가 생성한 서명 + 프라이머리 서명을 결합한 값) |
-| Extra    | []byte    | extraData     | 추가 정보 (optional)                                                  |
+| **Name** | **Type**  | **Json Name** | **Description**                                                                                                     |
+|----------|-----------|---------------|---------------------------------------------------------------------------------------------------------------------|
+| MBNum    | \*big.Int | mbNum         | The Main Block height associated with signature information (Used for synchronizing blocks)                         |
+| Sign     | []byte    | sign          | Aggregated signature value (Signature created by the block validator + the value of the combined primary signature) |
+| Extra    | []byte    | extraData     | Additional information (optional)                                                                                   |
 
-    -   검증자 서명 범위 (Header, Transactions, Rewards)
-    -   프라이머리 서명 범위 (Header, Transactions, Rewards, ValidatorInfos)
+    - Validator signature range (Header, Transactions, Rewards)
+    - Primary signature range (Header, Transactions, Rewards, ValidatorInfos)
 
 ## Warrant Block Structure
 
-| **Name** | **Type**        | **Description**                 |
-|----------|-----------------|---------------------------------|
-| header   | \*WarrantHeader | 헤더                            |
-| warrants | []\*Warrant     | 블록 내의 보증 노드 정보 리스트 |
+| **Name** | **Type**        | **Description**                                   |
+|----------|-----------------|---------------------------------------------------|
+| header   | \*WarrantHeader | Header                                            |
+| warrants | []\*Warrant     | List of Warrant node information within the block |
 
-- Header in Warrant Block
+-   Header in Warrant Block
 
-| **Name**     | **Type**    | **Json Name** | **Description**                                                                |
-|--------------|-------------|---------------|--------------------------------------------------------------------------------|
-| ParentHash   | Common.Hash | parentHash    | 부모 블록 헤더의 해시값                                                        |
-| RelatedMBNum | \*big.Int   | relatedMbNum  | 블록과 관련 된 메인 블록 높이 번호                                             |
-| WarrantHash  | Common.Hash | warrantsRoot  | 보증노드정보 트리 루트의 해시값                                                |
-| Number       | \*big.Int   | number        | 현재 블록의 높이                                                               |
-| BeginMBNum   | \*big.Int   | beginMbNum    | 블록내에 포함 된 보증 노드 정보를 이용하여 검증 할 수 있는 메인 블록 시작 번호 |
-| EndMBNum     | \*big.Int   | endMbNum      | 블록내에 포함 된 보증 노드 정보를 이용하여 검증 할 수 있는 메인 블록 끝 번호   |
-| Extra        | []byte      | extraData     | 추가 정보 (optional)                                                           |
+| **Name**     | **Type**    | **Json Name** | **Description**                                                                              |
+|--------------|-------------|---------------|----------------------------------------------------------------------------------------------|
+| ParentHash   | Common.Hash | parentHash    | Hash value of the parent block header                                                        |
+| RelatedMBNum | \*big.Int   | relatedMbNum  | Main block height associated with the block                                                  |
+| WarrantHash  | Common.Hash | warrantsRoot  | The hash value for the Warrant node information tree root                                    |
+| Number       | \*big.Int   | number        | Current block height                                                                         |
+| BeginMBNum   | \*big.Int   | beginMbNum    | Main Block starting number that can be validated using Warrant node information in the block |
+| EndMBNum     | \*big.Int   | endMbNum      | Main Block ending number that can be validated using Warrant node information in the block   |
+| Extra        | []byte      | extraData     | Additional information (optional)                                                            |
 
-- Warrant Data in Warrant Block
+-   Warrant Data in Warrant Block
 
-| **Name**      | **Type**         | **Json Name** | **Description**                                             |
-|---------------|------------------|---------------|-------------------------------------------------------------|
-| SymId         | \*Common.Address | symId         | 보증 노드로 활동 할 노드의 Sym ID                           |
-| BKeyPub       | []byte           | bKeyPub       | 블록 검증용 공개키 값                                       |
-| BKeyPubSigned | []byte           | bKeyPubSigned | 블록 검증용 공개키를 어카운트 키로 서명한 값                |
-| Group         | \*uint64         | group         | 보증 노드 그룹 (A or B)                                     |
-| Elected       | \*big.Int        | elected       | 해당 노드가 보증 노드로 활동 할 수 있는 메인 블록 시작 번호 |
-| Finished      | \*big.Int        | finished      | 해당 노드가 보증 노드로 활동 할 수 있는 메인 블록 끝 번호   |
-| Extra         | []byte           | extraData     | 추가 정보 (optional)                                        |
+| **Name**      | **Type**         | **Json Name** | **Description**                                                     |
+|---------------|------------------|---------------|---------------------------------------------------------------------|
+| SymId         | \*Common.Address | symId         | Sym ID node acting as Warrant node                                  |
+| BKeyPub       | []byte           | bKeyPub       | Public key value for block validation                               |
+| BKeyPubSigned | []byte           | bKeyPubSigned | Value of the signed public key via account key for block validation |
+| Group         | \*uint64         | group         | Warrant node group (A or B)                                         |
+| Elected       | \*big.Int        | elected       | Main Block starting number that acts as a Warrant node              |
+| Finished      | \*big.Int        | finished      | Main Block ending number that acts as a Warrant node                |
+| Extra         | []byte           | extraData     | Additional information (optional)                                   |
 
 ## Citizen Block Structure
 
-
 | **Name**     | **Type**            | **Description**                    |
 |--------------|---------------------|------------------------------------|
-| **header**   | **\*CitizenHeader** | **헤더**                           |
-| **citizens** | **[]\*Citizen**     | **블록 내의 시티즌 데이터 리스트** |
+| **header**   | **\*CitizenHeader** | Header                             |
+| **citizens** | **[]\*Citizen**     | Citizen data list within the block |
 
-- Header in Citizen Block
+-   Header in Citizen Block
 
-| **Name**     | **Type**    | **Json Name** | **Description**                   |
-|--------------|-------------|---------------|-----------------------------------|
-| ParentHash   | Common.Hash | parentHash    | 부모 블록 헤더의 해시값           |
-| Root         | Common.Hash | stateRoot     | 시티즌 상태 트리 루트의 해시값    |
-| RelatedMBNum | \*big.Int   | relatedMbNum  | 블록과 관련 된 메인블록 높이 번호 |
-| CitizenHash  | Common.Hash | citizensRoot  | 시티즌 정보 트리 루트의 해시값    |
-| Number       | \*big.Int   | number        | 블록의 높이                       |
-| Extra        | []byte      | extraData     | 추가 정보 (optional)              |
+| **Name**     | **Type**    | **Json Name** | **Description**                               |
+|--------------|-------------|---------------|-----------------------------------------------|
+| ParentHash   | Common.Hash | parentHash    | Hash value of parent block header             |
+| Root         | Common.Hash | stateRoot     | Hash value of Citizen state tree root         |
+| RelatedMBNum | \*big.Int   | relatedMbNum  | Main block height number related to the block |
+| CitizenHash  | Common.Hash | citizensRoot  | Hash value of Citizen information tree root   |
+| Number       | \*big.Int   | number        | Block height                                  |
+| Extra        | []byte      | extraData     | Additional information (optional)             |
 
-- Citizen Data in Citizen Block
+-   Citizen Data in Citizen Block
 
 | **Name**     | **Type**          | **Json Name** | **Description**                                                                      |
 |--------------|-------------------|---------------|--------------------------------------------------------------------------------------|
-| Publisher    | common.Address    | from          | 시티즌 정보를 발행한 CA의 Sym ID                                                     |
+| Publisher    | common.Address    | from          | CA’s SymID that issued Citizen information                                           |
 | Recipient    | \*common.Address  | to            | Reserved                                                                             |
-| AccountNonce | uint64            | nonce         | 시티즌 일련번호                                                                      |
-| SymId        | common.Address    | symId         | 신규 등록 또는 업데이트할 Citizen의 Sym ID                                           |
-| AKeyPubH     | common.PubKeyHash | aKeyPubH      | 20bytes, Account 공개키 hash (20bytes cut)                                           |
-| VFlag        | \*uint64          | vFlag         | 검증 레벨                                                                            |
-| Country      | \*uint64          | country       | 국가 코드                                                                            |
-| Status       | \*uint64          | status        | 상태 코드 ( 0x01: Active, 0x02 :Revoked, 0x03 : Locked, 0x04 : Marked                |
-| Credit       | \*uint64          | credit        | 신용도                                                                               |
-| Role         | \*uint64          | role          | 역할 ( 0xf0f0 : Master CA, 0xf0f1 : CA, 0xf0f2 : Oracle, 0x1 : general, 0x02 : Dapp) |
-| RefCode      | \*uint64          | refCode       | 발급자 참조 코드                                                                     |
-| WriteTime    | \*big.Int         | writeTime     | 신규 등록 또는 업데이트 요청 시간                                                    |
-| Extra        | []byte            | extraData     | 추가 정보 (optional)                                                                 |
-| V            | \*big.Int         | v             | ECDSA 서명 구성 요소                                                                 |
-| R            | \*big.Int         | r             | ECDSA 서명 구성 요소                                                                 |
-| S            | \*big.Int         | s             | ECDSA 서명 구성 요소                                                                 |
+| AccountNonce | uint64            | nonce         | Citizen serial number                                                                |
+| SymId        | common.Address    | symId         | New registration or to be updated Citizen’s SymID                                    |
+| AKeyPubH     | common.PubKeyHash | aKeyPubH      | 20bytes, Account publickey hash (20bytes cut)                                        |
+| VFlag        | \*uint64          | vFlag         | Verification level                                                                   |
+| Country      | \*uint64          | country       | Country code                                                                         |
+| Status       | \*uint64          | status        | Status code ( 0x01: Active, 0x02 :Revoked, 0x03 : Locked, 0x04 : Marked              |
+| Credit       | \*uint64          | credit        | Credit                                                                               |
+| Role         | \*uint64          | role          | Role ( 0xf0f0 : Master CA, 0xf0f1 : CA, 0xf0f2 : Oracle, 0x1 : general, 0x02 : Dapp) |
+| RefCode      | \*uint64          | refCode       | Issuer reference code                                                                |
+| WriteTime    | \*big.Int         | writeTime     | New registration or update request time                                              |
+| Extra        | []byte            | extraData     | Additional information (optional)                                                    |
+| V            | \*big.Int         | v             | ECDSA signature component                                                            |
+| R            | \*big.Int         | r             | ECDSA signature component                                                            |
+| S            | \*big.Int         | s             | ECDSA signature component                                                            |
 
 ## Oracle Block Structure
 
+| **Name** | **Type**       | **Description**                   |
+|----------|----------------|-----------------------------------|
+| header   | \*OracleHeader | Header                            |
+| citizens | []\*Oracle     | Oracle data list within the block |
 
-| **Name** | **Type**       | **Description**                |
-|----------|----------------|--------------------------------|
-| header   | \*OracleHeader | 헤더                           |
-| citizens | []\*Oracle     | 블록 내의 오라클 데이터 리스트 |
+-   Header in Oracle Block
 
-- Header in Oracle Block
+| **Name**     | **Type**    | **Json Name** | **Description**                                     |
+|--------------|-------------|---------------|-----------------------------------------------------|
+| ParentHash   | Common.Hash | parentHash    | Hash value of parent block header                   |
+| Root         | Common.Hash | stateRoot     | Hash value of state Oracle tree root                |
+| RelatedMBNum | \*big.Int   | relatedMbNum  | The Main block height number connected to the block |
+| OracleHash   | Common.Hash | citizensRoot  | Hash value of Oracle information tree root          |
+| Number       | \*big.Int   | number        | Block height                                        |
+| Extra        | []byte      | extraData     | Additional information (optional)                   |
 
-| **Name**     | **Type**    | **Json Name** | **Description**                   |
-|--------------|-------------|---------------|-----------------------------------|
-| ParentHash   | Common.Hash | parentHash    | 부모 블록 헤더의 해시값           |
-| Root         | Common.Hash | stateRoot     | 오라클 상태 트리 루트의 해시값    |
-| RelatedMBNum | \*big.Int   | relatedMbNum  | 블록과 관련 된 메인블록 높이 번호 |
-| OracleHash   | Common.Hash | citizensRoot  | 오라클 정보 트리 루트의 해시값    |
-| Number       | \*big.Int   | number        | 블록의 높이                       |
-| Extra        | []byte      | extraData     | 추가 정보 (optional)              |
+-   Oracle Data in Oracle Block
 
-- Oracle Data in Oracle Block
-
-| **Name**     | **Type**         | **Json Name** | **Description**       |
-|--------------|------------------|---------------|-----------------------|
-| Publisher    | common.Address   | from          | 오라클라이저의 Sym ID |
-| Recipient    | \*common.Address | to            | Reserved              |
-| AccountNonce | uint64           | nonce         | 오라클 일련번호       |
-| Payload      | []byte           | payload       | 오라클 파라미터 정보  |
-| Extra        | []byte           | extraData     | 추가 정보 (optional)  |
-| V            | \*big.Int        | v             | ECDSA 서명 구성 요소  |
-| R            | \*big.Int        | r             | ECDSA 서명 구성 요소  |
-| S            | \*big.Int        | s             | ECDSA 서명 구성 요소  |
+| **Name**     | **Type**         | **Json Name** | **Description**                   |
+|--------------|------------------|---------------|-----------------------------------|
+| Publisher    | common.Address   | from          | Symid of Oracleizer               |
+| Recipient    | \*common.Address | to            | Reserved                          |
+| AccountNonce | uint64           | nonce         | Oracle serial number              |
+| Payload      | []byte           | payload       | Oracle parameter information      |
+| Extra        | []byte           | extraData     | Additional information (optional) |
+| V            | \*big.Int        | v             | ECDSA signature component         |
+| R            | \*big.Int        | r             | ECDSA signature component         |
+| S            | \*big.Int        | s             | ECDSA signature component         |
