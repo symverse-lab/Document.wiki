@@ -23,7 +23,7 @@ Welcome to the Symverse Official Wiki page!
    (
       [kor](https://github.com/symverse-lab/Document/wiki/SCT-KOR)
    )
-- SymReward (Refund of gas fee & New Coin Distribution)
+- SymReward (Refund of gas & New Coin Distribution)
    (
       [kor](https://github.com/symverse-lab/Document/wiki/SymReward)
    )

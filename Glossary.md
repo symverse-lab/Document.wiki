@@ -83,3 +83,7 @@
 - SymWallet
 
     Mobile 용 app, SymID를 발급 받고 거래 및 부가 기능을 사용 할 수 있다.    
+
+- SymReward
+    
+    Symverse 블록체인은 생산자와 소비자의 기여도에 따라 사용된 gas와 신규 발행 코인을 더하여 각 사용자에게 분배하는 메커니즘을 내장하고 있으며 이를 SymReward라 한다.
