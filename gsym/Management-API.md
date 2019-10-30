@@ -865,10 +865,13 @@ The `vstatus` inspection property can be queried about the current set restricti
 | Console | debug.vstatus()             |
 | RPC     | {"method": "debug_vstatus"} |
 
-
 ---
 
 ## RLP Encoding / Decoding APIs
+
+We are currently offering 3 cases of rlp encoding/decoding APIs. Each cases are handling about Transaction, Citizen and Oracle format. Also, this document guides each encoding cases with following 3-steps: **1) Encode data, 2) Send Encoded Raw Data, 3) Validate with hash**. 
+
+*caution) Do not use real coin for testing Sending APIs with main-network environment.*
 
 ### debug_getTransactionRlp
 
@@ -907,7 +910,7 @@ The `vstatus` inspection property can be queried about the current set restricti
 	    "v": "0x0",
 	    "r": "0xe3271aec693dea032e589f02f77042876809437562dd1cfdac6eebd8ed74b0ad",
 	    "s": "0x5c1b7deac74a2c9a918147195621566565115ad77b2d91b11b826c966a04e133"
-		}, "OvBWbKOsmKHQc"]
+		}]
 
 ```
 
@@ -916,11 +919,11 @@ The `vstatus` inspection property can be queried about the current set restricti
 1. `encodedResult`: `DATA` - RLP encoded Hex string about Transaction data.
 2. `signature`: `DATA` - notice signature value whether it is available or not. If not, it informs proper `v`, `r`, and `s` values.
 
-##### Example
+##### Example: JSON-RPC Format
 
 ```js
-// JSON Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug_getTransactionRlp","params":[{see above}],"id":1}'
+// RLP Encoding Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"debug_getTransactionRlp","params":[{see above}, passphrase],"id":1}' http://127.0.0.1:8545
 
 // Result
 {
@@ -934,8 +937,47 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug_getTransactionRlp","params
 ```
 
 ```js
-// Console command
-$ debug.getTransactionRlp({"from": "0x00020000000000030002", "to": "0x00020000000000040002", "gas": "0x76c0",  "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x0", "value": "0x9182a", "workNodes": ["0x00020000000000030002"], "data": "", "extraData": "", "v": "0x0", "r": "0xe3271aec693dea032e589f02f77042876809437562dd1cfdac6eebd8ed74b0ad", "s": "0x5c1b7deac74a2c9a918147195621566565115ad77b2d91b11b826c966a04e133"}, "OvBWbKOsmKHQc")
+// Send Raw Transaction Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"sym_sendRawTransaction","params":["0xf8778a00020000000000030002808609184e72a0008276c08a000200000000000400028309182a8080cb8a000200000000000300028080a0e3271aec693dea032e589f02f77042876809437562dd1cfdac6eebd8ed74b0ada05c1b7deac74a2c9a918147195621566565115ad77b2d91b11b826c966a04e133"],"id":1}' http://127.0.0.1:8545
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0xb61068dd779875993d6e95ad95659f1c5bc9772b7d502955d574427716fa3047"
+}
+```
+
+```js
+// Get Transaction Receipt by Transaction hash
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"sym_getTransactionReceipt","params":["0xb61068dd779875993d6e95ad95659f1c5bc9772b7d502955d574427716fa3047"],"id":1}' http://127.0.0.1:8545
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "blockHash": "0x5a697cd12387d8fdc5b15dbee986e3f12837e7bb643050f46d1ee86765cbb13d",
+        "blockNumber": "0x38",
+        "contractAddress": null,
+        "cumulativeGasUsed": "0x5208",
+        "from": "0x00020000000000030002",
+        "gasUsed": "0x5208",
+        "logs": [],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "status": "0x1",
+        "to": "0x00020000000000040002",
+        "transactionHash": "0xb61068dd779875993d6e95ad95659f1c5bc9772b7d502955d574427716fa3047",
+        "transactionIndex": "0x0"
+    }
+}
+```
+
+##### Example: Console command Format
+
+```js
+// Get RLP Encoded Transaction
+$ debug.getTransactionRlp({"from": "0x00020000000000030002", "to": "0x00020000000000040002", "gas": "0x76c0",  "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x0", "value": "0x9182a", "workNodes": ["0x00020000000000030002"], "data": "", "extraData": "", "v": "0x0", "r": "0xe3271aec693dea032e589f02f77042876809437562dd1cfdac6eebd8ed74b0ad", "s": "0x5c1b7deac74a2c9a918147195621566565115ad77b2d91b11b826c966a04e133"}, passphrase)
 
 // Result
 { 
@@ -944,17 +986,18 @@ $ debug.getTransactionRlp({"from": "0x00020000000000030002", "to": "0x0002000000
 }
 ```
 
-##### Validate
-
 ```js
 // Send Raw Transaction
 sym.sendRawTransaction("0xf8778a00020000000000030002808609184e72a0008276c08a000200000000000400028309182a8080cb8a000200000000000300028080a0e3271aec693dea032e589f02f77042876809437562dd1cfdac6eebd8ed74b0ada05c1b7deac74a2c9a918147195621566565115ad77b2d91b11b826c966a04e133")
+
 // Result
 "0xb61068dd779875993d6e95ad95659f1c5bc9772b7d502955d574427716fa3047"
+```
 
-    
+```js
 // Transaction Receipt
 sym.getTransactionReceipt("0xb61068dd779875993d6e95ad95659f1c5bc9772b7d502955d574427716fa3047")
+
 // Result
 { 
   blockHash: "0x5490f8a74e9fb6ffdfc1b50524f4ea36c0d62eeaa96690a677821f661abe399c",
@@ -991,11 +1034,11 @@ params:["0xf8778a00020000000000030002808609184e72a0008276c08a0002000000000004000
 
 1. `Object` - see [getTransactionRlp](#debug_getTransactionRlp) Parameters.
 
-##### Example
+##### Example: JSON-RPC Format
 
 ```js
-// JSON Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug_decodeTransactionRlp","params":[{see above}],"id":1}'
+// Decode RLP Encoded Transaction data
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"debug_decodeTransactionRlp","params":[{see above}],"id":1}' http://127.0.0.1:8545
 
 // Result
 {
@@ -1022,9 +1065,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug_decodeTransactionRlp","par
 }
 ```
 
+##### Example: Console command Format
+
 ```js
-// Console command
-$ debug.decodeTransactionRlp("0xf8778a00020000000000030002808609184e72a0008276c08a000200000000000400028309182a8080cb8a000200000000000300028080a0e3271aec693dea032e589f02f77042876809437562dd1cfdac6eebd8ed74b0ada05c1b7deac74a2c9a918147195621566565115ad77b2d91b11b826c966a04e133")     
+// Decode RLP Encoded Transaction data
+$ debug.decodeTransactionRlp("0xf8778a00020000000000030002808609184e72a0008276c08a000200000000000400028309182a8080cb8a000200000000000300028080a0e3271aec693dea032e589f02f77042876809437562dd1cfdac6eebd8ed74b0ada05c1b7deac74a2c9a918147195621566565115ad77b2d91b11b826c966a04e133")
 
 // Result
 { 
@@ -1090,7 +1135,7 @@ params: [{
 	    "v": "0x0",
 	    "r": "0xf88c087f7e398de09c0058621675897c6b6cb00536bb99fa4781bbb09b4e48db",
 	    "s": "0x4aae13197615f911f6d08eee9aafbb7fbca51b5e70d65cd407ea78b45c3d0f6d"
-	}, "YH0CDtiQqJV"]
+	}]
 ```
 
 ##### Returns
@@ -1098,26 +1143,73 @@ params: [{
 1. `encodedResult`: `DATA` - RLP encoded Hex string about Citizen data.
 2. `signature`: `DATA` - notice signature value whether it is available or not. If not, it informs proper `v`, `r`, and `s` values.
 
-##### Example
+##### Example: JSON-RPC Format
 
 ```js
-// JSON Request
-curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"debug_getCitizenRlp","params":[{see above}],"id":1}' http://127.0.0.1:8545
+// Get RLP Encoded Citizen
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"debug_getCitizenRlp","params":[{see above}, passphrase],"id":1}' http://127.0.0.1:8545
 
 // Result
 {
     "jsonrpc": "2.0",
     "id": 1,
     "result": {
-        "encodedResult": "0xf8858a000100000000000100028a00020000000000030002808a0001000000000001000394484e0b5d12913cec0b4e942828f6168e9f464a091280010f0180830894728080a0f88c087f7e398de09c0058621675897c6b6cb00536bb99fa4781bbb09b4e48dba04aae13197615f911f6d08eee9aafbb7fbca51b5e70d65cd407ea78b45c3d0f6d",
+        "encodedResult": "0xf8858a000100000000000100028a00020000000000030002808a0001000000000001000394484e0b5d12913cec0b4e942828f6168e9f464a091280010f0180830894728001a022e1be4541ef47766c0c8673f7b44a9df9cef7995308717c50cee08939e3dee6a01cef746f3bfe29b339893b62bd2053ad2f03de0796e0660db101343b3062cf81",
         "signature": "Success! Given signature is available."
     }
+}
+
+```
+
+```js
+// Send Raw Citizen
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"citizen_sendRawCitizen","params":["0xf8858a000100000000000100028a00020000000000030002808a0001000000000001000394484e0b5d12913cec0b4e942828f6168e9f464a091280010f0180830894728001a022e1be4541ef47766c0c8673f7b44a9df9cef7995308717c50cee08939e3dee6a01cef746f3bfe29b339893b62bd2053ad2f03de0796e0660db101343b3062cf81"],"id":1}' http://127.0.0.1:8545
+
+// Result 
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x65fd2c06b3624e3e5f5b2f79beefcee25d41de84e8fcc48b310a879968033233"
 }
 ```
 
 ```js
-// Console command
-$ debug.getCitizenRlp({"from": "0x00010000000000010002", "to": "0x00020000000000030002", "nonce": "0x0", "VFlag":"0x12", "symId":"0x00010000000000010003", "aKeyPubH":"0x484E0b5D12913CeC0B4e942828F6168E9F464A09", "country": "0x0", "status": "0x1", "credit": "0xf", "role": "0x1", "refcode": "0x0", "writeTime": "0x89472", "extraData": "", "v": "0x0", "r": "0xf88c087f7e398de09c0058621675897c6b6cb00536bb99fa4781bbb09b4e48db", "s": "0x4aae13197615f911f6d08eee9aafbb7fbca51b5e70d65cd407ea78b45c3d0f6d"}, "YH0CDtiQqJV")
+// Get Citizen By Hash
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"citizen_getCitizenByHash","params":[{"0x65fd2c06b3624e3e5f5b2f79beefcee25d41de84e8fcc48b310a879968033233"}, passphrase],"id":1}' http://127.0.0.1:8545
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "blockHash": "0x83cc978fbddb0b448af9d59379526b1e36af65d4f343b23d3582cb3e5c9ad4eb",
+        "blockNumber": "0x1",
+        "citizenIndex": "0x0",
+        "from": "0x00010000000000010002",
+        "to": "0x00020000000000030002",
+        "nonce": "0x0",
+        "symId": "0x00010000000000010003",
+        "aKeyPubH": "0x484e0b5d12913cec0b4e942828f6168e9f464a09",
+        "vFlag": "0x12",
+        "country": "0x0",
+        "status": "0x1",
+        "credit": "0xf",
+        "role": "0x1",
+        "refCode": "0x0",
+        "writeTime": "0x89472",
+        "hash": "0x65fd2c06b3624e3e5f5b2f79beefcee25d41de84e8fcc48b310a879968033233",
+        "v": "0x1",
+        "r": "0x22e1be4541ef47766c0c8673f7b44a9df9cef7995308717c50cee08939e3dee6",
+        "s": "0x1cef746f3bfe29b339893b62bd2053ad2f03de0796e0660db101343b3062cf81"
+    }
+}
+```
+
+##### Example: Console command Format
+
+```js
+// Get RLP Encoded Citizen
+$ debug.getCitizenRlp({"from": "0x00010000000000010002", "to": "0x00020000000000030002", "nonce": "0x0", "VFlag":"0x12", "symId":"0x00010000000000010003", "aKeyPubH":"0x484E0b5D12913CeC0B4e942828F6168E9F464A09", "country": "0x0", "status": "0x1", "credit": "0xf", "role": "0x1", "refcode": "0x0", "writeTime": "0x89472", "extraData": "", "v": "0x0", "r": "0xf88c087f7e398de09c0058621675897c6b6cb00536bb99fa4781bbb09b4e48db", "s": "0x4aae13197615f911f6d08eee9aafbb7fbca51b5e70d65cd407ea78b45c3d0f6d"}, passphrase)
 
 // Result
 { 
@@ -1126,16 +1218,18 @@ $ debug.getCitizenRlp({"from": "0x00010000000000010002", "to": "0x00020000000000
 }
 ```
 
-##### Validate
-
 ```js
 // Send Raw Citizen
 citizen.sendRawCitizen("0xf8858a000100000000000100028a00020000000000030002808a0001000000000001000394484e0b5d12913cec0b4e942828f6168e9f464a091280010f0180830894728080a0f88c087f7e398de09c0058621675897c6b6cb00536bb99fa4781bbb09b4e48dba04aae13197615f911f6d08eee9aafbb7fbca51b5e70d65cd407ea78b45c3d0f6d")
+
 // Result
 "0x892fb2f775c756d854bf3edcc351499406b455f1ce9cb058e334a284c9a99df1" 
-    
+```
+
+```js
 // Get Citizen By Hash
 citizen.getCitizenByHash("0x892fb2f775c756d854bf3edcc351499406b455f1ce9cb058e334a284c9a99df1")
+
 // Result
 { 
   aKeyPubH: "0x484e0b5d12913cec0b4e942828f6168e9f464a09",
@@ -1160,6 +1254,8 @@ citizen.getCitizenByHash("0x892fb2f775c756d854bf3edcc351499406b455f1ce9cb058e334
 }
 ```
 
+
+
 ------
 
 ### debug_decodeCitizenRlp
@@ -1172,18 +1268,17 @@ citizen.getCitizenByHash("0x892fb2f775c756d854bf3edcc351499406b455f1ce9cb058e334
 
 ```js
 params: ["0xf8858a000100000000000100028a00020000000000030002808a0001000000000001000394484e0b5d12913cec0b4e942828f6168e9f464a091280010f0180830894728080a0f88c087f7e398de09c0058621675897c6b6cb00536bb99fa4781bbb09b4e48dba04aae13197615f911f6d08eee9aafbb7fbca51b5e70d65cd407ea78b45c3d0f6d"]
-
 ```
 
 ##### Returns
 
 1. `Object` - see [getCitizenRlp](#debug_getCitizenRlp) Parameters.
 
-##### Example
+##### Example: JSON-RPC Format
 
 ```js
-// JSON Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug_decodeCitizenRlp","params":[{see above}],"id":100}'
+// Decode RLP Encoded Citizen data
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"debug_decodeCitizenRlp","params":[{see above}],"id":1}' http://127.0.0.1:8545
 
 // Result
 {
@@ -1212,10 +1307,10 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug_decodeCitizenRlp","params"
 
 ```
 
-##### Example
+##### Example: Console command Format
 
 ```js
-// Console command
+// Decode RLP Encoded Citizen data
 $ debug.decodeCitizenRlp("0xf8858a000100000000000100028a00020000000000030002808a0001000000000001000394484e0b5d12913cec0b4e942828f6168e9f464a091280010f0180830894728080a0f88c087f7e398de09c0058621675897c6b6cb00536bb99fa4781bbb09b4e48dba04aae13197615f911f6d08eee9aafbb7fbca51b5e70d65cd407ea78b45c3d0f6d")
 
 // Result
@@ -1267,7 +1362,7 @@ params: [{
 	    "v": "0x0",
         "r": "0x8e63053bb2eaa5dbd7061fae7ae329e7919b202f8a58026c3dd2fea5136ddd0b",
         "s": "0x226ae29e0ce8e17d2e779cfc7db24a7dd5bd7d2a7cb331c182cde96d02f5c4d4"
-		}, "6FdOMhXf2Q4"]
+		}]
 ```
 
 ##### Returns
@@ -1275,26 +1370,65 @@ params: [{
 1. `encodedResult`: `DATA` - RLP encoded Hex string about Oracle data.
 2. `signature`: `DATA` - notice signature value whether it is available or not. If not, it informs proper `v`, `r`, and `s` values.
 
-##### Example
+##### Example: JSON-RPC Format
 
 ```js
-// JSON Request
-curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"debug_getOracleRlp","params":[{see above}],"id":100}' http://127.0.0.1:8545
+// Get RLP Encoded Oracle
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"debug_getOracleRlp","params":[{see above}, passphrase],"id":100}' http://127.0.0.1:8545
 
 // Result
 {
     "jsonrpc": "2.0",
     "id": 1,
     "result": {
-        "encodedResult": "0xf901c38a000100000000000200028a0000000000000000000080b901627b227072696365223a302e312c22636f73744e6f646541223a313030302c22636f73744e6f646542223a302c22636f73744e6f64654341223a302c22636f73744e6f64654f7261223a302c226e756d4e6f646541223a302c226e756d4e6f646542223a302c226e756d4e6f64654341223a302c226e756d4e6f64654f7261223a302c227175616c44617070476173223a3130302c227175616c4e6f646541223a6e756c6c2c227175616c4e6f646542223a6e756c6c2c227175616c4e6f64654341223a6e756c6c2c227175616c4f7261636c697a6572223a6e756c6c2c227175616c526577617264476173223a6e756c6c2c226e756d526577617264476173223a302c22746f74616c537570706c79223a302c226465677265654f6646726565646f6d223a302c226d696e5478436f6e747269627574696f6e223a302c226d6178476173446973636f756e7452617465223a302c22626173655072696365223a307d8312312380a08e63053bb2eaa5dbd7061fae7ae329e7919b202f8a58026c3dd2fea5136ddd0ba0226ae29e0ce8e17d2e779cfc7db24a7dd5bd7d2a7cb331c182cde96d02f5c4d4",
+        "encodedResult": "0xf901c38a000100000000000200028a0000000000000000000080b901627b227072696365223a302e312c22636f73744e6f646541223a313030302c22636f73744e6f646542223a302c22636f73744e6f64654341223a302c22636f73744e6f64654f7261223a302c226e756d4e6f646541223a302c226e756d4e6f646542223a302c226e756d4e6f64654341223a302c226e756d4e6f64654f7261223a302c227175616c44617070476173223a3130302c227175616c4e6f646541223a6e756c6c2c227175616c4e6f646542223a6e756c6c2c227175616c4e6f64654341223a6e756c6c2c227175616c4f7261636c697a6572223a6e756c6c2c227175616c526577617264476173223a6e756c6c2c226e756d526577617264476173223a302c22746f74616c537570706c79223a302c226465677265654f6646726565646f6d223a302c226d696e5478436f6e747269627574696f6e223a302c226d6178476173446973636f756e7452617465223a302c22626173655072696365223a307d8312312380a0c7d3156181d220f2e0c25fc0d8c30cdaa81bf75d2c6275a30d79198e5951b9d2a018df1ca63c20726ddf205c5be89340a3ec5ff912eece804f0847354cc6a1cfa8",
         "signature": "Success! Given signature is available."
     }
 }
 ```
 
 ```js
-// Console command
-$ debug.getOracleRlp({"from": "0x00010000000000020002", "nonce": "0x0", "data": "0x7b227072696365223a302e312c22636f73744e6f646541223a313030302c22636f73744e6f646542223a302c22636f73744e6f64654341223a302c22636f73744e6f64654f7261223a302c226e756d4e6f646541223a302c226e756d4e6f646542223a302c226e756d4e6f64654341223a302c226e756d4e6f64654f7261223a302c227175616c44617070476173223a3130302c227175616c4e6f646541223a6e756c6c2c227175616c4e6f646542223a6e756c6c2c227175616c4e6f64654341223a6e756c6c2c227175616c4f7261636c697a6572223a6e756c6c2c227175616c526577617264476173223a6e756c6c2c226e756d526577617264476173223a302c22746f74616c537570706c79223a302c226465677265654f6646726565646f6d223a302c226d696e5478436f6e747269627574696f6e223a302c226d6178476173446973636f756e7452617465223a302c22626173655072696365223a307d", "extraData": "0x123123", "v": "0x0", "r": "0x8e63053bb2eaa5dbd7061fae7ae329e7919b202f8a58026c3dd2fea5136ddd0b", "s": "0x226ae29e0ce8e17d2e779cfc7db24a7dd5bd7d2a7cb331c182cde96d02f5c4d4"}, "6FdOMhXf2Q4")
+// Send Raw Oracle
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"oracle_sendRawOracle","params":["0xf901c38a000100000000000200028a0000000000000000000080b901627b227072696365223a302e312c22636f73744e6f646541223a313030302c22636f73744e6f646542223a302c22636f73744e6f64654341223a302c22636f73744e6f64654f7261223a302c226e756d4e6f646541223a302c226e756d4e6f646542223a302c226e756d4e6f64654341223a302c226e756d4e6f64654f7261223a302c227175616c44617070476173223a3130302c227175616c4e6f646541223a6e756c6c2c227175616c4e6f646542223a6e756c6c2c227175616c4e6f64654341223a6e756c6c2c227175616c4f7261636c697a6572223a6e756c6c2c227175616c526577617264476173223a6e756c6c2c226e756d526577617264476173223a302c22746f74616c537570706c79223a302c226465677265654f6646726565646f6d223a302c226d696e5478436f6e747269627574696f6e223a302c226d6178476173446973636f756e7452617465223a302c22626173655072696365223a307d8312312380a0c7d3156181d220f2e0c25fc0d8c30cdaa81bf75d2c6275a30d79198e5951b9d2a018df1ca63c20726ddf205c5be89340a3ec5ff912eece804f0847354cc6a1cfa8"],"id":100}' http://127.0.0.1:8545
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0xb67fc605d9d4810a8239cadad05c8b3479d602bdb8d10167816b84932d655a52"
+}
+```
+
+```js
+// Get Oracle By Hash
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"oracle_getOralceByHash","params":["0xb67fc605d9d4810a8239cadad05c8b3479d602bdb8d10167816b84932d655a52"],"id":100}' http://127.0.0.1:8545
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "blockHash": "0xeea4d6aa6f0d3d14c2502ca9e7d680d37e79e54ac29674ae6535f9a0752e8c02",
+        "blockNumber": "0x1",
+        "oracleIndex": "0x0",
+        "from": "0x00010000000000020002",
+        "to": "0x00000000000000000000",
+        "nonce": "0x0",
+        "data": "0x7b227072696365223a302e312c22636f73744e6f646541223a313030302c22636f73744e6f646542223a302c22636f73744e6f64654341223a302c22636f73744e6f64654f7261223a302c226e756d4e6f646541223a302c226e756d4e6f646542223a302c226e756d4e6f64654341223a302c226e756d4e6f64654f7261223a302c227175616c44617070476173223a3130302c227175616c4e6f646541223a6e756c6c2c227175616c4e6f646542223a6e756c6c2c227175616c4e6f64654341223a6e756c6c2c227175616c4f7261636c697a6572223a6e756c6c2c227175616c526577617264476173223a6e756c6c2c226e756d526577617264476173223a302c22746f74616c537570706c79223a302c226465677265654f6646726565646f6d223a302c226d696e5478436f6e747269627574696f6e223a302c226d6178476173446973636f756e7452617465223a302c22626173655072696365223a307d",
+        "extra": "0x123123",
+        "hash": "0xb67fc605d9d4810a8239cadad05c8b3479d602bdb8d10167816b84932d655a52",
+        "v": "0x0",
+        "r": "0xc7d3156181d220f2e0c25fc0d8c30cdaa81bf75d2c6275a30d79198e5951b9d2",
+        "s": "0x18df1ca63c20726ddf205c5be89340a3ec5ff912eece804f0847354cc6a1cfa8"
+    }
+}
+```
+
+##### Example: Console command Format
+
+```js
+// Get RLP Encoded Oracle
+$ debug.getOracleRlp({"from": "0x00010000000000020002", "nonce": "0x0", "data": "0x7b227072696365223a302e312c22636f73744e6f646541223a313030302c22636f73744e6f646542223a302c22636f73744e6f64654341223a302c22636f73744e6f64654f7261223a302c226e756d4e6f646541223a302c226e756d4e6f646542223a302c226e756d4e6f64654341223a302c226e756d4e6f64654f7261223a302c227175616c44617070476173223a3130302c227175616c4e6f646541223a6e756c6c2c227175616c4e6f646542223a6e756c6c2c227175616c4e6f64654341223a6e756c6c2c227175616c4f7261636c697a6572223a6e756c6c2c227175616c526577617264476173223a6e756c6c2c226e756d526577617264476173223a302c22746f74616c537570706c79223a302c226465677265654f6646726565646f6d223a302c226d696e5478436f6e747269627574696f6e223a302c226d6178476173446973636f756e7452617465223a302c22626173655072696365223a307d", "extraData": "0x123123", "v": "0x0", "r": "0x8e63053bb2eaa5dbd7061fae7ae329e7919b202f8a58026c3dd2fea5136ddd0b", "s": "0x226ae29e0ce8e17d2e779cfc7db24a7dd5bd7d2a7cb331c182cde96d02f5c4d4"}, passphrase)
 
 // Result
 { 
@@ -1303,16 +1437,18 @@ $ debug.getOracleRlp({"from": "0x00010000000000020002", "nonce": "0x0", "data": 
 }
 ```
 
-##### Validate
-
 ```js
 // Send Raw Oracle
 oracle.sendRawOracle("0xf901c38a000100000000000200028a0000000000000000000080b901627b227072696365223a302e312c22636f73744e6f646541223a313030302c22636f73744e6f646542223a302c22636f73744e6f64654341223a302c22636f73744e6f64654f7261223a302c226e756d4e6f646541223a302c226e756d4e6f646542223a302c226e756d4e6f64654341223a302c226e756d4e6f64654f7261223a302c227175616c44617070476173223a3130302c227175616c4e6f646541223a6e756c6c2c227175616c4e6f646542223a6e756c6c2c227175616c4e6f64654341223a6e756c6c2c227175616c4f7261636c697a6572223a6e756c6c2c227175616c526577617264476173223a6e756c6c2c226e756d526577617264476173223a302c22746f74616c537570706c79223a302c226465677265654f6646726565646f6d223a302c226d696e5478436f6e747269627574696f6e223a302c226d6178476173446973636f756e7452617465223a302c22626173655072696365223a307d8312312380a08e63053bb2eaa5dbd7061fae7ae329e7919b202f8a58026c3dd2fea5136ddd0ba0226ae29e0ce8e17d2e779cfc7db24a7dd5bd7d2a7cb331c182cde96d02f5c4d4")
+
 // Result
 "0xa133bdef08dd54842cbe34203ad5da1ac855bb3ea82699f45b611a7714a65f14" 
-    
+```
+
+```js
 // Get Oracle By Hash
 oracle.getOracleByHash("0xa133bdef08dd54842cbe34203ad5da1ac855bb3ea82699f45b611a7714a65f14")
+
 // Result
 { 
   blockHash: "0x3a8b14e19fc77d8e5f93fd1cad6e093b15d31bd6bb10f025aa81156c30b57c3d",
@@ -1330,6 +1466,8 @@ oracle.getOracleByHash("0xa133bdef08dd54842cbe34203ad5da1ac855bb3ea82699f45b611a
   v: "0x0"
 }
 ```
+
+
 
 ------
 
@@ -1350,11 +1488,11 @@ params: ["0xf901c38a000100000000000200028a0000000000000000000080b901627b22707269
 
 1. `Object` - see [getOracleRlp](#debug_getOracleRlp) Parameters.
 
-##### Example
+##### Example: JSON-RPC Format
 
 ```js
-// JSON Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug_decodeOracleRlp","params":[{see above}],"id":100}'
+// Decode RLP Encoded Oracle data
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"debug_decodeOracleRlp","params":[{see above}],"id":1}' http://127.0.0.1:8545
 
 // Result
 {
@@ -1374,10 +1512,10 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug_decodeOracleRlp","params":
 }
 ```
 
-##### Example
+##### Example: Console command Format
 
 ```js
-// Console Command
+// Decode RLP Encoded Oracle data
 $ debug.decodeOracleRlp("0xf901c38a000100000000000200028a0000000000000000000080b901627b227072696365223a302e312c22636f73744e6f646541223a313030302c22636f73744e6f646542223a302c22636f73744e6f64654341223a302c22636f73744e6f64654f7261223a302c226e756d4e6f646541223a302c226e756d4e6f646542223a302c226e756d4e6f64654341223a302c226e756d4e6f64654f7261223a302c227175616c44617070476173223a3130302c227175616c4e6f646541223a6e756c6c2c227175616c4e6f646542223a6e756c6c2c227175616c4e6f64654341223a6e756c6c2c227175616c4f7261636c697a6572223a6e756c6c2c227175616c526577617264476173223a6e756c6c2c226e756d526577617264476173223a302c22746f74616c537570706c79223a302c226465677265654f6646726565646f6d223a302c226d696e5478436f6e747269627574696f6e223a302c226d6178476173446973636f756e7452617465223a302c22626173655072696365223a307d8312312380a08e63053bb2eaa5dbd7061fae7ae329e7919b202f8a58026c3dd2fea5136ddd0ba0226ae29e0ce8e17d2e779cfc7db24a7dd5bd7d2a7cb331c182cde96d02f5c4d4")
 
 // Result
