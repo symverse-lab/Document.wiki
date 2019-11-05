@@ -121,18 +121,18 @@ FE-VoW starts when an event occurs and repeats indefinitely until the end condit
     -   When the connection status of Warrant Node is changed.
     -   When receiving Suggest Message from Warrant Node of 2/3 + 1 or higher.
 
-    Each Warrant Node can have a different starting point for consensus.
+    Each Warrant Node can have a different starting time for consensus.
 
 -   VoW agreement in process
 
 ![SymSensus3](https://github.com/symverse-lab/Document/wiki/document/image/SymSensus3.png)
 
 Warrant Node stops creating all blocks, including the Main-Block, when VoW
-consensus begins. Except for F in group B, V containing node ID (SymID) is
+agreement begins. Except for F in group B, V containing node ID (SymID) is
 created and Suggest Message is repeated to other Warrant Nodes until the end of
 the agreement.
 
-In this case, A node of Group B not participating in VoW consensus is considered
+In this case, A node of Group B not participating in VoW agreement is considered
 as F. 
 
 Each node can change own V until the node reach an agreement.
@@ -141,8 +141,8 @@ Each node can change own V until the node reach an agreement.
 
     If all the following conditions are met, the VoW agreement ends.
 
-    -   2/3 + 1 Warrant Nodes must participate in VoW consensus.
-    -   A consensus must be made for each node included in V.
+    -   2/3 + 1 Warrant Nodes must participate in VoW agreement.
+    -   A agreement must be made for each node included in V.
     -   The total number of nodes in V must exceed the minimum number of quorums in
         group B.
     -   There should be no new V for a period of time. (If the list of nodes
