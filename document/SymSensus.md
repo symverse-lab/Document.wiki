@@ -10,7 +10,7 @@ SymSensus has the following features:
 -   SymSensus uses PBFT (Practical Byzantine Fault Tolerant) with voting
     including veto.
 
--   The Warrant Node that generates blocks consists of two groups, A
+-   The Warrant Node that creates blocks consists of two groups, A
     and B, with group A having the right of group veto.
 
 -   Group B selects through the Autonomous Bench Marking Test among the Work
@@ -31,24 +31,24 @@ SymSensus Algorithm
 ====================
 
 SymSensus is a protocol that transforms PBFT into a form suitable for
-application to a blockchain. Nodes in charge of block generation are defined as
+application to a blockchain. Nodes in charge of block creation are defined as
 warrant nodes by consensus in the blockchain network composed of multiple nodes.
-Warrant Node consists of 3F + 1 to endure F malicious nodes and is divided into
+Warrant Node consists of 3F + 1 to endure F fault(malicious) nodes and is divided into
 Group A and Group B.
 
-In order to create a new block, a group must propose a block and obtain the
+In order to create a new block, Group B must proposes a block and obtain 
 group A's consent. The role of each group is as follows.
 
 -   Group A consists of F + 1 nodes and performs only the role of Verifier Node.
     Group A is elected according to the SymVerse Foundation operating rules.
 
--   Group B consists of 2F nodes, of which one primary node serves to suggest
-    block generation and the rest to act as verifier nodes. Group B is elected
+-   Group B consists of 2F nodes, of which one primary node serves to proposes
+    block creation and the rest to act as verifier nodes. Group B is elected
     through real-time BMT.
 
 Warrant Nodes are divided into the following roles.
 
--   Primary Node: Node that suggests block generation among nodes in B group.
+-   Primary Node: The node that proposes block creation among nodes in B group.
 
 -   Verifier Node: All Warrant Nodes except the Primary Node verify the proposed
     block as Verifier Node.
@@ -67,10 +67,10 @@ veto that shows the same result.
 -   Non-consensus condition
 
     -   When 1/2 + 1 node of A group node is opposite (the opposite of F / 2 + 1
-        node)
+        nodes)
 
     -   When 1/2 + 1 nodes of the number of B group nodes are opposite (the
-        opposite of F + 1 node)
+        opposite of F + 1 nodes)
 
 Block creation is created and confirmed through ‘Propose’, ‘Verify’,
 ‘Pre-Commit’, and ‘Commit’ steps. If each of the stages meets the conditions, we
@@ -96,7 +96,7 @@ start from the Propose stage.
 
 -   In the commit phase, the proposed block is confirmed. Wait for Commit
     Messages from other nodes to confirm the block. If the pass condition is
-    satisfied, the block is generated and propagated.
+    satisfied, the block is cereated and propagated.
 
 FE-VoW Algorithm
 ================
