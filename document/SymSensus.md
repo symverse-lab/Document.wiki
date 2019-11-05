@@ -90,11 +90,11 @@ it restarts from the Propose stage.
     agreeing to create a new block waits for a message from another node to
     enter the next step.
 
--   In the Pre-Commit phase, the Primary collects the signatures of the nodes in
+-   In the Pre-Commit step, the Primary collects the signatures of the nodes in
     favor, combines them into one signature, and sends a Pre-Commit Message to
     the other nodes.
 
--   In the commit phase, the proposed block is confirmed. Wait for Commit
+-   In the commit step, the proposed block is confirmed. Wait for Commit
     Messages from other nodes to confirm the block. If the pass condition is
     satisfied, the block is cereated and propagated.
 
