@@ -167,7 +167,7 @@ N2N Protocol
 ============
 
 N2N (Node to Node) protocol is a protocol that supports reliable communication
-in agreement between Warrant Nodes.
+in consensus(agreement) between Warrant Nodes.
 
 N2N is a TCP high protocol and accesses Warrant Boot Node to get a list of
 active Warrant Nodes and communicates with each Warrant Node 1:1. All Warrant
@@ -202,7 +202,7 @@ N2N provides the following functions.
 
     Group B among Warrant Nodes is changed periodically. Therefore, each node
     has a term and needs management. We define Warrant Nodes that are active
-    during a certain period as TOW (Table of Warrant) and manage them by
+    during a certain period as ToW (Table of Warrant) and manage them by
     dividing into Previous, Active, Next, Candidate based on the final agreed
     MainBlock Number.
     -   Previous: Previous Warrant Node
@@ -213,13 +213,13 @@ N2N provides the following functions.
 Warrant Node Election (BMT)
 ===========================
 
-Group B of the Warrant Node works for a term. Group B selects the BMT from the
+Group B of the Warrant Node works for a term. Group B is elected from the
 Work Nodes that wish to become Warrant Nodes among the Work Nodes.
 
 ![SymSensus4](https://github.com/symverse-lab/Document/wiki/document/image/SymSensus4.png)
 
-BMT for the selection of group B among the Warrant Nodes is conducted every day,
-and the 1/4+α (Fault Node) nodes of the number of B group nodes are selected and
+BMT for the election of group B among the Warrant Nodes is conducted every day,
+and the 1/4+α (Fault Node) nodes of the number of B group nodes are elected and
 have the following activity cycle.
 
 1.  Work Nodes that want to participate in certification must meet the
@@ -231,7 +231,7 @@ have the following activity cycle.
 
 The candidate node applies for BMT to the currently active Warrant Node. The
 decision of the election is made by sharing and agreeing the evaluation table at
-each stage. It proceeds by reducing the number of nodes selected in stages, and
+each stage. It proceeds by reducing the number of nodes elected in stages, and
 only nodes elected in the current stage are eligible for the next stage
 evaluation. Nodes elected as Warrant Nodes may not withdraw deposits during the
 active period.
@@ -248,7 +248,7 @@ active period.
 **Exclusion node selection criteria**
 
 1.  The oldest Warrant Node is used. (If there are several nodes with the same
-    participation time, they are randomly selected.)
+    participation time, they are randomly elected.)
 2.  Fault Node (α)
 
 **Processing when new node election fails**
