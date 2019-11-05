@@ -113,7 +113,7 @@ indefinitely until the end condition is met.
 
 -   VoW agreement outset
 
-    Warrant Node will proceed with VOW consensus once one or more of the
+    Warrant Node will proceed with VoW consensus once one or more of the
     following events are issued.
 
     -   When Primary Node doesn’t send a Propose or Pre-Commit Message for more than
@@ -132,14 +132,16 @@ consensus begins. Except for F in group B, V containing node ID (SymID) is
 created and Suggest Message is repeated to other Warrant Nodes until the end of
 the agreement.
 
-In this case, Node B of Group B not participating in VoW consensus is considered
-as F. You can also change your V until you reach an agreement.
+In this case, A node of Group B not participating in VoW consensus is considered
+as F. 
 
--   End of VOW agreement
+Each node can change own V until the node reach an agreement.
+
+-   End of VoW agreement
 
     If all the following conditions are met, the VoW agreement ends.
 
-    -   2/3 + 1 Warrant Nodes must participate in VOW consensus.
+    -   2/3 + 1 Warrant Nodes must participate in VoW consensus.
     -   A consensus must be made for each node included in V.
     -   The total number of nodes in V must exceed the minimum number of quorums in
         group B.
