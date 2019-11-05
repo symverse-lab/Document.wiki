@@ -10,7 +10,7 @@ Welcome to the Symverse Official Wiki page!
    (
       [kor](https://github.com/symverse-lab/Document/wiki/SymID-KOR) 
    )
-- SymSensus & BMT (Consensus & Organization of nodes)
+- [SymSensus & BMT (Consensus & Organization of nodes)](https://github.com/symverse-lab/Document/wiki/SymSensus) 
    (
       [kor](https://github.com/symverse-lab/Document/wiki/SymSensus-KOR) 
    )
