@@ -72,10 +72,10 @@ veto that shows the same result.
     -   When 1/2 + 1 nodes of the number of B group nodes are opposite (the
         opposite of F + 1 nodes)
 
-Block creation is created and confirmed through ‘Propose’, ‘Verify’,
-‘Pre-Commit’, and ‘Commit’ steps. If each of the stages meets the conditions, we
-move on to the next stage. If one or more of the conditions are satisfied, we
-start from the Propose stage.
+A block is created and confirmed through ‘Propose’, ‘Verify’,
+‘Pre-Commit’, and ‘Commit’ steps. If each of the stages meets the conditions, it
+moves on to the next stage. If one or more of the conditions are not satisfied, 
+it restarts from the Propose stage.
 
 -   The Propose step is a step in which a primary creates a valid block and
     proposes it to another node. Primary constructs a block using a set of
