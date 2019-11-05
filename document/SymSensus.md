@@ -10,11 +10,11 @@ SymSensus has the following features:
 -   SymSensus uses PBFT (Practical Byzantine Fault Tolerant) with voting
     including veto.
 
--   The Warrant Node that generates consensus blocks consists of two groups, A
-    and B, with group A having the right of group rejection.
+-   The Warrant Node that generates blocks consists of two groups, A
+    and B, with group A having the right of group veto.
 
 -   Group B selects through the Autonomous Bench Marking Test among the Work
-    Nodes (Full Nodes not participating in the agreement).
+    Nodes (Full Nodes not participating in the consensus).
 
 -   Unlike the existing blockchain consensus method, coins are not issued when
     creating blocks, and coins are distributed once a day by measuring network
@@ -22,7 +22,7 @@ SymSensus has the following features:
 
 -   Primary nodes are determined randomly every block.
 
--   Support Multi Block agreement.
+-   Support Multi Block consensus.
 
 -   Communicate between nodes using SymSensus dedicated consensus protocol
     (N2N).
