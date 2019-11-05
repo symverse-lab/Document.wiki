@@ -116,14 +116,12 @@ indefinitely until the end condition is met.
     Warrant Node will proceed with VOW consensus once one or more of the
     following events are issued.
 
--   When Primary Node doesn’t send a Propose or Pre-Commit Message for more than
-    a certain time.
+    -   When Primary Node doesn’t send a Propose or Pre-Commit Message for more than
+        a certain time.
+    -   When the connection status of Warrant Node is changed.
+    -   When receiving Suggest Message from Warrant Node of 2/3 + 1 or higher.
 
--   When the connection status of Warrant Node is changed.
-
--   When receiving Suggest Message from Warrant Node of 2/3 + 1 or higher.
-
-Each Warrant Node can have a different starting point for consensus.
+    Each Warrant Node can have a different starting point for consensus.
 
 -   VoW agreement in process
 
