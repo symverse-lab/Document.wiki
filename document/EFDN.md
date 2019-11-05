@@ -1,9 +1,9 @@
 EFDN (Evolutionary Functional Distributive Network)
 ===================================================
 
-SymNet is a forward-looking evolutionary functional distributive network (EFDN).
+EFDN is a forward-looking evolutionary functional distributive network (EFDN).
 
-SymNet achieves blockchain consumers and suppliers work together to build a
+EFDN achieves blockchain consumers and suppliers work together to build a
 distributed P2P network, with the following:
 
 -   Nodes are incentivized to stay switched on perform work on behalf of the
