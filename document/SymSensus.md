@@ -107,7 +107,7 @@ among B groups, denoted by V.
 ![SymSensus2](https://github.com/symverse-lab/Document/wiki/document/image/SymSensus2.png)
 
 FE-VoW works with SymSensus and supports the election and management of Primary
-Node. FE-VoW is designed in a form suitable to agree on the failure of multiple nodes.
+Node. It is designed in a suitable form to agree on the fault of multiple nodes at a time.
 FE-VoW starts when an event occurs and repeats indefinitely until the end condition is met.
 
 -   VoW agreement outset

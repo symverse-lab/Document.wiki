@@ -98,7 +98,7 @@ FE-VoW 알고리즘
 ![SymSensus2](https://github.com/symverse-lab/Document/wiki/document/image/SymSensus2.png)
 
  FE-VoW는 SymSensus와 같이 동작하며 Primary Node 선출 및 관리를 지원하는
-알고리즘이며 동시에 다수 Node의 장애 여부를 합의하기 적합한 형태로
+알고리즘이며, 한번에 다수 Node의 장애 여부를 합의하기 적합한 형태로
 설계되었다. FE-VoW는 이벤트 발생시 시작되며 종료 조건을 만족할 때까지 무한
 반복된다.
 
