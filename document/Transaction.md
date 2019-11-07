@@ -157,6 +157,20 @@ Type ‘1’ - SCT transaction
 
 -   In case of SCT call, ‘to’ should be contract address.
 
+In SCT processing, `input` fomart data has the following format. Invokes the SCT API through 
+a set of Type, method, and Parameter.
+Please check the contents of each SCT format below.
+
+` [ ${Type}, ${Method}, ${Parameter} ]`
+
+* **Type** - It means Type to be processed among SCT 20/21/30/40.
+* **Method** - Method corresponding to SCT Type.
+* **Parameter** - Parameter corresponding to SCT Type.
+
+After creating the format, input `RLP encoding` value into` input`.
+
+``` input = rlp.encode[ ${Type}, ${Method}, ${Parameter} ]```
+
 -   Parameters
 
 | Fiend         | Type      | Description                                                              |
