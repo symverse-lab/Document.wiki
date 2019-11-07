@@ -166,7 +166,7 @@ Type ‘1’ - SCT transaction
 -   ‘input’ is mandatory for SCT creation or SCT call.
 -   In case of SCT call, ‘to’ should be contract address.
 
-In SCT processing, `input` fomart data has the following format. Invokes the [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API) through a set of Type, method, and Parameter.
+In SCT processing, `input` fomart data has the following format. Invokes the [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API) through a set of Type, Method, and Parameter.
 Please check the contents of each SCT format below.
 
 ` [ ${Type}, ${Method}, ${Parameter} ]`
