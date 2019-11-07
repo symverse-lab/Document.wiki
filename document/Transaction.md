@@ -172,16 +172,18 @@ Please check the contents of each SCT format below.
 
 ` [ ${Type}, ${Method}, ${Parameter} ]`
 
-* **Type** - It means Type to be processed among SCT 20/21/30/40.
-* **Method** - Method corresponding to SCT Type.
-* **Parameter** - Parameter corresponding to SCT Type.
+* *Type* - It means Type to be processed among SCT 20/21/30/40.
+* *Method* - Method corresponding to SCT Type.
+* *Parameter* - Parameter corresponding to SCT Type.
 
 After creating the format, input `RLP encoding` value into` input`.
 
 ``` input = rlp.encode[ ${Type}, ${Method}, ${Parameter} ]```
 
-## Example
+ **Example**
+
 [SCT20_CREATE](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#example)
+
 
 Type ‘2’ - Deposit transaction
 ==============================
