@@ -148,31 +148,6 @@ Type ‘0’ - General transaction
 
 Type ‘1’ - SCT transaction
 ==========================
-
--   When ‘type’ is 1, it indicates SCT operation.
-
--   If ‘to’ is nil, it is SCT creation. Otherwise it is SCT call.
-
--   ‘input’ is mandatory for SCT creation or SCT call.
-
--   In case of SCT call, ‘to’ should be contract address.
-
-In SCT processing, `input` fomart data has the following format. Invokes the SCT API through 
-a set of Type, method, and Parameter.
-Please check the contents of each SCT format below.
-
-` [ ${Type}, ${Method}, ${Parameter} ]`
-
-* **Type** - It means Type to be processed among SCT 20/21/30/40.
-* **Method** - Method corresponding to SCT Type.
-* **Parameter** - Parameter corresponding to SCT Type.
-
-After creating the format, input `RLP encoding` value into` input`.
-
-``` input = rlp.encode[ ${Type}, ${Method}, ${Parameter} ]```
-
--   Parameters
-
 | Fiend         | Type      | Description                                                              |
 | ------------- | --------- | ------------------------------------------------------------------------ |
 | from          | address   | [10]bytes, sender address                                                |
@@ -185,6 +160,24 @@ After creating the format, input `RLP encoding` value into` input`.
 | type          | int       | transaction type (0: general(default), `1: sct`, 2: deposit)             |
 | workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3) |
 | extraData     | data      | []byte                                                                    |
+
+-   When ‘type’ is 1, it indicates SCT operation.
+-   If ‘to’ is nil, it is SCT creation. Otherwise it is SCT call.
+-   ‘input’ is mandatory for SCT creation or SCT call.
+-   In case of SCT call, ‘to’ should be contract address.
+
+In SCT processing, `input` fomart data has the following format. Invokes the [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API) through a set of Type, method, and Parameter.
+Please check the contents of each SCT format below.
+
+` [ ${Type}, ${Method}, ${Parameter} ]`
+
+* **Type** - It means Type to be processed among SCT 20/21/30/40.
+* **Method** - Method corresponding to SCT Type.
+* **Parameter** - Parameter corresponding to SCT Type.
+
+After creating the format, input `RLP encoding` value into` input`.
+
+``` input = rlp.encode[ ${Type}, ${Method}, ${Parameter} ]```
 
 -   Example
 ```javascript
@@ -201,9 +194,7 @@ After creating the format, input `RLP encoding` value into` input`.
     sct.getContract("0x0ced1024eed02b234df2")
     sct.getContractAccount("0x0ced1024eed02b234df2", "0x0002A000000000020002”)
 ```
--   Reference
 
-[JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API) 
 
 Type ‘2’ - Deposit transaction
 ==============================
