@@ -84,19 +84,18 @@ Contracts APIs based on SCT Type and Method.
 - `SCT30`: Contract template that implements the interface of ERC721.
 - `SCT40`: SCT30 based coupon contract template.
 
-| [SCT20](#sct20)                                   | [SCT30](#sct30)                             | [SCT40](#sct40)                               |
-| :------------------------------------------------ | :------------------------------------------ | --------------------------------------------- |
-| [SCT20_CREATE](#sct20_create)                     | [SCT30_CREATE](#sct30_create)               | [SCT40_CREATE](#sct40_create)                 |
-| [SCT20_TRANSFER](#sct20_transfer)                 | [SCT30_CREATE_ITEM](#sct30_create_item)     | [SCT40_CREATE_COUPON](#sct40_create_coupon)   |
-| [SCT20_TRANSFER_FROM](#sct20_transfer_from)       | [SCT30_TRANSFER](#sct30_transfer)           | [SCT40_TRANSFER](#sct40_transfer)             |
-| [SCT20_APPROVE](#sct20_approve)                   | [SCT30_TRANSFER_FROM](#sct30_transfer_from) | [SCT40_TRANSFER_FROM](#sct40_transfer_from)   |
-| [SCT20_DECREASE_APPROVE](#sct20_decrease_approve) | [SCT30_APPROVE](#sct30_approve)             | [SCT40_APPROVE](#sct40_approve)               |
-| [SCT20_MINT](#sct20_mint)                         | [SCT30_ITEM_PAUSE](#sct30_item_pause)       | [SCT40_COUPON_USE](#sct40_coupon_use)         |
-| [SCT20_BURN](#sct20_burn)                         | [SCT30_ITEM_UNPAUSE](#sct30_item_unpause)   | [SCT40_COUPON_PAUSE](#sct40_coupon_pause)     |
-| [SCT20_PAUSE](#sct20_pause)                       |                                             | [SCT40_COUPON_UNPAUSE](#sct40_coupon_unpause) |
-| [SCT20_UNPAUSE](#sct20_unpause)                   |                                             |                                               |
-
-| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner)         | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner)                                                                    
+| [SCT20](#sct20)                                   | [SCT30](#sct30)                               | [SCT40](#sct40)                               |
+| :------------------------------------------------ | :------------------------------------------   | --------------------------------------------- |
+| [SCT20_CREATE](#sct20_create)                     | [SCT30_CREATE](#sct30_create)                 | [SCT40_CREATE](#sct40_create)                 |
+| [SCT20_TRANSFER](#sct20_transfer)                 | [SCT30_TRANSFER](#sct30_transfer)             | [SCT40_TRANSFER](#sct40_transfer)             |
+| [SCT20_TRANSFER_FROM](#sct20_transfer_from)       | [SCT30_TRANSFER_FROM](#sct30_transfer_from)   | [SCT40_TRANSFER_FROM](#sct40_transfer_from)   |
+| [SCT20_APPROVE](#sct20_approve)                   | [SCT30_APPROVE](#sct30_approve)               | [SCT40_APPROVE](#sct40_approve)               |
+| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner)     | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner) |
+| [SCT20_MINT](#sct20_mint)                         | [SCT30_CREATE_ITEM](#sct30_create_item)       | [SCT40_CREATE_COUPON](#sct40_create_coupon)   |
+| [SCT20_PAUSE](#sct20_pause)                       | [SCT30_ITEM_PAUSE](#sct30_item_pause)         | [SCT40_COUPON_PAUSE](#sct40_coupon_pause)     |
+| [SCT20_UNPAUSE](#sct20_unpause)                   | [SCT30_ITEM_UNPAUSE](#sct30_item_unpause)     | [SCT40_COUPON_UNPAUSE](#sct40_coupon_unpause) |
+| [SCT20_BURN](#sct20_burn)                         |                                               | [SCT40_COUPON_USE](#sct40_coupon_use)         |
+| [SCT20_DECREASE_APPROVE](#sct20_decrease_approve) |                                               |                                               |
 
 | [SCT21](#sct21)                                      
 | :--------------------------------                    
