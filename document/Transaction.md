@@ -163,8 +163,7 @@ Type ‘1’ - SCT transaction
 
 When ‘type’ is 1, it indicates SCT operation.
 
-If ‘to’ is nil, it is SCT creation. Otherwise it is SCT call. 
-In case of SCT call, ‘to’ should be contract address.
+If ‘to’ is nil, it is SCT creation. Otherwise it is SCT call(‘to’ should be contract address).
 
 ‘input’ is mandatory for SCT creation or SCT call.
 
