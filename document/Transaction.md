@@ -201,7 +201,7 @@ After creating the format, input `RLP encoding` value into` input`.
     sct.getContract("0x0ced1024eed02b234df2")
     sct.getContractAccount("0x0ced1024eed02b234df2", "0x0002A000000000020002”)
 ```
-## Reference
+-   Reference
 
 [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API) 
 
