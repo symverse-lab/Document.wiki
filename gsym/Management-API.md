@@ -77,9 +77,9 @@ Beside the officially exposed official RPC API namespaces (`citizen`, `sym`, `wa
 | [addPeer](#admin_addpeer)    | [importRawKey](#personal_importrawkey)       | [currentPrimary](#pon_currentPrimary) | [content](#txpool_content)  | [logSwitch](#debug_logSwitch)       |
 | [datadir](#datadir)          | [listAccounts](#personal_listaccounts)       | [start](#pon_start)                   | [inspect](#txpool_inspect)  | [flogLife](#debug_flogLife)         |
 | [nodeInfo](#admin_nodeinfo)  | [lockAccount](#personal_lockaccount)         | [stop](#pon_stop)                     | [status](#txpool_status)    | [flogPath](#debug_flogPath)         |
-| [peers](#admin_peers)        | [newAccount](#personal_newaccount)           | [submitBMT](#pon_submitBMT)           |                             | [vflag](#debug_vflag)               |
-| [startRPC](#admin_startrpc)  | [newSymAccount](#personal_newsymaccount)     | [working](#pon_working)               |                             | [verbosity](#debug_verbosity)       |
-| [startWS](#admin_startws)    | [unlockAccount](#personal_unlockaccount)     | [setAutoBMT](#pon_setAutoBMT)         |                             | [vmodule](#debug_vmodule)           |
+| [peers](#admin_peers)        | [newAccount](#personal_newaccount)           | [working](#pon_working)               |                             | [vflag](#debug_vflag)               |
+| [startRPC](#admin_startrpc)  | [newSymAccount](#personal_newsymaccount)     |                                       |                             | [verbosity](#debug_verbosity)       |
+| [startWS](#admin_startws)    | [unlockAccount](#personal_unlockaccount)     |                                       |                             | [vmodule](#debug_vmodule)           |
 | [stopRPC](#admin_stoprpc)    | [sendTransaction](#personal_sendtransaction) |                                       |                             | [vstatus](#debug_vstatus)           |
 | [stopWS](#admin_stopws)      |                                              |                                       |                             |[getTransactionRlp](#debug_getTransactionRlp) |
 |  |  |  |  |[decodeTransactionRlp](#debug_decodeTransactionRlp) |
@@ -503,30 +503,6 @@ Stop pon loop. If it is a warrant or candidate for next warrant, it will not end
 | Console | pon.stop()             |
 | RPC     | {"method": "pon_stop"} |
 
-### pon_submitBMT
-
-Apply for the next Warrant.
-
-The parameters are followed:
-
-- `aKeyPassphrase`:  Account keystore passphrase
-- `cKeyPassphrase`:  Consensus keystore passphrase
-- `extraData`: more information wanted to share (optional)
-- `mode`: if it is true, the application is made automatically. (optional, default : false)
-```js
-params: [{
-    "aKeyPassphrase": "citizenAccountKey",
-    "cKeyPassphrase": "consensusKey",
-    "extraData" : "reserved space",
-    "mode" : true
-}]
-
-```
-| Client  | Method invocation                                  |
-| ------- | -------------------------------------------------- |
-| Console | pon.submitBMT(params)                              |
-| RPC     | {"method": "pon_submitBMT", "params": [see above]} |
-
 ### pon_working
 
 Returns whether the pon loop is running or not.
@@ -535,15 +511,6 @@ Returns whether the pon loop is running or not.
 | ------- | ------------------------- |
 | Console | pon.working()             |
 | RPC     | {"method": "pon_working"} |
-
-### pon_setAutoBMT
-
-Set the BMT Mode whether auto submitting or not.
-
-| Client  | Method invocation                              |
-| ------- | ---------------------------------------------- |
-| Console | pon.setAutoBMT(bool)                           |
-| RPC     | {"method": "pon_setAutoBMT", "params": [bool]} |
 
 ## Txpool
 
