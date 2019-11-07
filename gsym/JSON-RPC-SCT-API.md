@@ -4,7 +4,7 @@
 
 [Transaction](https://github.com/symverse-lab/Document/wiki/Transaction) 
 
-[RPC APIs](https://github.com/ethereum/wiki/wiki/JSON-RPC#)
+[JSON-RPC 2.0](https://www.jsonrpc.org/specification)
 
 ## Enabling the SCT(Symverse Contract Template) APIs
 
