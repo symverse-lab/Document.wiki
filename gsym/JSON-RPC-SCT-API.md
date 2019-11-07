@@ -34,20 +34,21 @@ Please check the contents of each SCT format below.
 
 ` [ ${Type}, ${Method}, ${Parameter} ]`
 
-* **Type** - It means Type to be processed among SCT 20/30/40.
+* **Type** - It means Type to be processed among SCT 20/21/30/40.
 * **Method** - Method corresponding to SCT Type.
 * **Parameter** - Parameter corresponding to SCT Type.
 
 After creating the format, input `RLP encoding` value into` input`.
-* [RLP](https://github.com/ethereum/wiki/wiki/RLP)
 
-``` input = debug.getSCTRlp(${Type}, ${Method}, ${Parameter})```
+- [RLP](https://github.com/ethereum/wiki/wiki/RLP)
+
+``` input = rlp.encode[ ${Type}, ${Method}, ${Parameter} ]```
 
 * SCT call APIs refer to RPC APIs Docs [[RPC APIs] (https://github.com/ethereum/wiki/wiki/JSON-RPC#)]
 
-## SCT RLP API Format
+## SCT RLP API Format [debug API]
 
-The encoded string of SCT data could be gained via using `debug_getSCTRlp` API. It's parameter is configured with following:
+`debug_getSCTRlp` API is debugging api to validate the rlp encoded string. It's parameter is configured with following:
 
 * `sctType` : `Hex(Int)` - Type to be processed among SCT 20/21/30/40.
 * `method` : `Hex(Uint64)` - Method corresponding to SCT Type.
@@ -83,25 +84,44 @@ Contracts APIs based on SCT Type and Method.
 - `SCT30`: Contract template that implements the interface of ERC721.
 - `SCT40`: SCT30 based coupon contract template.
 
-| [SCT20](#sct20)                                       | [SCT21](#sct21)                        | [SCT30](#sct30)                               | [SCT40](#sct40)          |
-| :--------------------------------                     | :-------------------------------------------  | -------------------------- | ---------------------------------                     |
-| [SCT20_CREATE](#sct20_create)                         | [SCT21_CREATE](#sct21_create) | [SCT30_CREATE](#sct30_create)                 | [SCT40_CREATE](#sct40_create) |
-| [SCT20_TRANSFER](#sct20_transfer)                     | [SCT21_TRANSFER](#sct21_transfer) | [SCT30_CREATE_ITEM](#sct30_create_item)       | [SCT40_CREATE_COUPON](#sct40_create_coupon) |
-| [SCT20_TRANSFER_FROM](#sct20_transfer_from)           | [SCT21_TRANSFER_FROM](#sct21_transfer_from) | [SCT30_TRANSFER](#sct30_transfer)             | [SCT40_TRANSFER](#sct40_transfer)   |
-| [SCT20_APPROVE](#sct20_approve)                       | [SCT21_APPROVE](#sct21_approve) | [SCT30_TRANSFER_FROM](#sct30_transfer_from)   | [SCT40_TRANSFER_FROM](#sct40_transfer_from)   |
-| [SCT20_DECREASE_APPROVE](#sct20_decrease_approve) | [SCT21_DECREASE_APPROVE](#sct21_decrease_approve) | [SCT30_APPROVE](#sct30_approve) ||
-| [SCT20_MINT](#sct20_mint)                             | [SCT21_MINT](#sct21_mint)    | [SCT30_ITEM_PAUSE](#sct30_item_pause) | [SCT40_APPROVE](#sct40_approve)   |
-| [SCT20_BURN](#sct20_burn)                             | [SCT21_BURN](#sct21_burn)    | [SCT30_ITEM_UNPAUSE](#sct30_item_unpause) | [SCT40_COUPON_USE](#sct40_coupon_use)   |
-| [SCT20_PAUSE](#sct20_pause)                           | [SCT21_PAUSE](#sct21_pause) | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_COUPON_PAUSE](#sct40_coupon_pause)   |
-| [SCT20_UNPAUSE](#sct20_unpause)                       | [SCT21_UNPAUSE](#sct21_unpause) |  | [SCT40_COUPON_UNPAUSE](#sct40_coupon_unpause)   |
-| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner) | [SCT21_TRANSFER_OWNER](#sct21_transfer_owner) | | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner) |
-|  | [SCT21_LOCK_TRANSFER](#sct21_lock_transfer) | |  |
-|  | [SCT21_UNLOCK_AMOUNT](#sct21_unlock_amount) | |  |
-|  | [SCT21_ADD_LOCK_AMOUNT](#sct21_add_lock_amount) | |  |
-|  | [SCT21_SUB_LOCK_AMOUNT](#sct21_sub_lock_amount) | |  |
-|  | [SCT21_ACCOUNT_LOCK](#sct21_account_lock) | |  |
-|  | [SCT21_ACCOUNT_UNLOCK](#sct21_account_unlock) | |  |
+| [SCT20](#sct20)                                   | [SCT30](#sct30)                             | [SCT40](#sct40)                               |
+| :------------------------------------------------ | :------------------------------------------ | --------------------------------------------- |
+| [SCT20_CREATE](#sct20_create)                     | [SCT30_CREATE](#sct30_create)               | [SCT40_CREATE](#sct40_create)                 |
+| [SCT20_TRANSFER](#sct20_transfer)                 | [SCT30_CREATE_ITEM](#sct30_create_item)     | [SCT40_CREATE_COUPON](#sct40_create_coupon)   |
+| [SCT20_TRANSFER_FROM](#sct20_transfer_from)       | [SCT30_TRANSFER](#sct30_transfer)           | [SCT40_TRANSFER](#sct40_transfer)             |
+| [SCT20_APPROVE](#sct20_approve)                   | [SCT30_TRANSFER_FROM](#sct30_transfer_from) | [SCT40_TRANSFER_FROM](#sct40_transfer_from)   |
+| [SCT20_DECREASE_APPROVE](#sct20_decrease_approve) | [SCT30_APPROVE](#sct30_approve)             | [SCT40_APPROVE](#sct40_approve)               |
+| [SCT20_MINT](#sct20_mint)                         | [SCT30_ITEM_PAUSE](#sct30_item_pause)       | [SCT40_COUPON_USE](#sct40_coupon_use)         |
+| [SCT20_BURN](#sct20_burn)                         | [SCT30_ITEM_UNPAUSE](#sct30_item_unpause)   | [SCT40_COUPON_PAUSE](#sct40_coupon_pause)     |
+| [SCT20_PAUSE](#sct20_pause)                       |                                             | [SCT40_COUPON_UNPAUSE](#sct40_coupon_unpause) |
+| [SCT20_UNPAUSE](#sct20_unpause)                   |                                             |                                               |
+
+| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner)         | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner)                                                                    
+
+| [SCT21](#sct21)                                      
+| :--------------------------------                    
+| [SCT21_CREATE](#sct21_create)                        
+| [SCT21_TRANSFER](#sct21_transfer)                    
+| [SCT21_TRANSFER_FROM](#sct21_transfer_from)          
+| [SCT21_APPROVE](#sct21_approve)                      
+| [SCT21_DECREASE_APPROVE](#sct21_decrease_approve)
+| [SCT21_MINT](#sct21_mint)                            
+| [SCT21_BURN](#sct21_burn)                            
+| [SCT21_PAUSE](#sct21_pause)                          
+| [SCT21_UNPAUSE](#sct21_unpause)                      
+| [SCT21_TRANSFER_OWNER](#sct21_transfer_owner)
+| [SCT21_LOCK_TRANSFER](#sct21_lock_transfer)
+| [SCT21_UNLOCK_AMOUNT](#sct21_unlock_amount)
+| [SCT21_RESTORE_LOCK_AMOUNT](#sct21_restore_lock_amount)
+| [SCT21_ADD_LOCK_AMOUNT](#sct21_add_lock_amount)
+| [SCT21_SUB_LOCK_AMOUNT](#sct21_sub_lock_amount)
+| [SCT21_ACCOUNT_LOCK](#sct21_account_lock)
+| [SCT21_ACCOUNT_UNLOCK](#sct21_account_unlock)
+
+
+
 ## SCT20
+
 ##### SCT20 is a template that implements ERC20 Interface. You can use the same features as Total Supply, Transfer, Balance Of, Transfer From, and Approve.
 
 ### SCT20_CREATE
@@ -143,7 +163,7 @@ sct.getContract("0xeda14153a4cb151daeae")
   owner: "0x00020000000000070002",
   state: "active",
   symbol: "STK",
-  total: 10000000000,
+  total: "0x2540be400",
   type: "sct20"
 }
 ```
@@ -174,11 +194,11 @@ sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151
 // Get token holder's balance
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 {
-  balance: 9999999500
+  balance: "0x2540be20c‬"
 }
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000060002")
 { 
-  balance: 500
+  balance: "0x1f4"
 }
 ```
 
@@ -222,33 +242,33 @@ sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0xeda14153a4cb151
 // Get Approved receiver account's allowance
 > sct.getAllowance("0xeda14153a4cb151daeae","0x00020000000000070002","0x00020000000000060002")
 { 
-  balance: 1500
+  balance: "0x5dc"
 }
 // Get Approved receiver account's balance
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000060002")
 { 
-  balance: 0
+  balance: "0x0"
 }
 // Get token holder's balance
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 { 
-  balance: 10000000000‬
+  balance: "0x2540be400"‬
 }
 // After Transfer From
 // Get Approved receiver account's allowance
 > sct.getAllowance("0xeda14153a4cb151daeae","0x00020000000000070002","0x00020000000000060002")
 { 
-  balance: 0
+  balance: "0x0"
 }
 // Get Approved receiver account's balance
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000060002")
 { 
-  balance: 1500
+  balance: "0x5dc"
 }
 // Get Token holder's balance
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 { 
-  balance: 9999998500
+  balance: "0x2540bde24"
 }
 ```
 
@@ -278,7 +298,7 @@ sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151
 // Get Approved receiver account's allowance
 > sct.getAllowance("0xeda14153a4cb151daeae","0x00020000000000070002","0x00020000000000060002")
 { 
-  balance: 1500
+  balance: "0x5dc"
 }
 ```
 
@@ -308,7 +328,7 @@ sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151
 // Get De-Approved receiver account's allowance
 > sct.getAllowance("0xeda14153a4cb151daeae","0x00020000000000070002","0x00020000000000060002")
 { 
-  balance: 0
+  balance: "0x0"
 }
 ```
 
@@ -338,12 +358,12 @@ sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151
 // Before Mint
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 {
-  balance: 9999998500
+  balance: "0x2540bde24"
 }
 // After Mint
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 {
-  balance: 9999999000
+  balance: "0x2540be018‬"
 }
 ```
 
@@ -373,12 +393,12 @@ sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151
 // Before Burn
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 {
-  balance: 9999999000
+  balance: "0x2540be018‬"
 }
 // After Burn
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 {
-  balance: 9999998500
+  balance: "0x2540bde24"
 }
 ```
 
@@ -493,12 +513,12 @@ sct.getContract("0x32731dbab5dc4134790c")
 // Result: Contract information created with SCT20 create method.
 { 
   creator: "0x00020000000000060002",
-  lock: 5555,
+  lock: "0x15b3",
   name: "SymToken",
   owner: "0x00020000000000060002",
   state: "active",
   symbol: "STK",
-  total: 10000000000,
+  total: "0x2540be400‬",
   type: "sct21"
 }
 ```
@@ -905,7 +925,7 @@ sct.getContract("0x701b171444a16e8b86ca")
   owner: "0x00020000000000060002",
   state: "active",
   symbol: "STK",
-  total: 0,
+  total: "0x0‬",
   type: "sct30"
 }
 ```
@@ -1118,7 +1138,7 @@ sct.getContract("0x152461a4284a938104ec")
   owner: "0x00020000000000050002",
   state: "active",
   symbol: "STK",
-  total: 0,
+  total: "0x0‬",
   type: "sct40"
 }
 ```
