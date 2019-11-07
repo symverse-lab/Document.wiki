@@ -180,22 +180,8 @@ After creating the format, input `RLP encoding` value into` input`.
 
 ``` input = rlp.encode[ ${Type}, ${Method}, ${Parameter} ]```
 
--   Example
-```javascript
-    // SCT creation
-    sym.sendTransaction({from: "0x0002A000000000010002”, type: "0x1",input:"0xf8418080f83d9a30783533373936643736363537323733363534333666363936658830783533353934648b39313834653732613030308c307830303030303030303031", gas: 150000})
-
-    // SCT call
-    sym.sendTransaction({from: "0x0002A000000000010002”, to: "0x0ced1024eed02b234df2", type: "0x1", input:"0xde8001db963078303030303030303030303030303030303030303283316634"})
-
-    // Raw transaction
-    sym.sendRawTransaction("0xf8918a000200000000000100028a123456789abcde000000808a000036564120696a000194e46ab546f699c95a00840871b8085c6a661b571f010101800101840133ed67840134147986125a994a04ba80a0a755891b6693960828814da9b306a6ffe2f7f52495efb684a3ad0780324801e2a07df54bfe808bacc3a8ae1952680418c9f51130b0c407c75ee6f4e0b43b3f2064")
-
-    // Check SCT state
-    sct.getContract("0x0ced1024eed02b234df2")
-    sct.getContractAccount("0x0ced1024eed02b234df2", "0x0002A000000000020002”)
-```
-
+## Example
+[SCT20_CREATE](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#example)
 
 Type ‘2’ - Deposit transaction
 ==============================
@@ -227,7 +213,7 @@ Type ‘2’ - Deposit transaction
 | workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
 | extraData     | data      | []byte                                                                    |
 
--   Example
+##  Example
 ```javascript
     // Deposit set
     sym.sendTransaction({from: "0x0002A000000000010002", type: "0x2", value:web3.toHug(20, "sym")})
