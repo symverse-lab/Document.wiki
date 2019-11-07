@@ -161,10 +161,12 @@ Type ‘1’ - SCT transaction
 | workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3) |
 | extraData     | data      | []byte                                                                    |
 
--   When ‘type’ is 1, it indicates SCT operation.
--   If ‘to’ is nil, it is SCT creation. Otherwise it is SCT call.
--   ‘input’ is mandatory for SCT creation or SCT call.
--   In case of SCT call, ‘to’ should be contract address.
+When ‘type’ is 1, it indicates SCT operation.
+
+If ‘to’ is nil, it is SCT creation. Otherwise it is SCT call. 
+In case of SCT call, ‘to’ should be contract address.
+
+‘input’ is mandatory for SCT creation or SCT call.
 
 In SCT processing, `input` fomart data has the following format. Invokes the [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API) through a set of Type, Method, and Parameter.
 Please check the contents of each SCT format below.
