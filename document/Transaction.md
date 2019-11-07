@@ -176,9 +176,9 @@ Please check the contents of each SCT format below.
 * *Method* - Method corresponding to SCT Type.
 * *Parameter* - Parameter corresponding to SCT Type.
 
-After creating the format, input `RLP encoding` value into` input`.
+After creating the format, input `RLP encoding` value into `input`.
 
-``` input = rlp.encode[ ${Type}, ${Method}, ${Parameter} ]```
+```input = rlp.encode[ ${Type}, ${Method}, ${Parameter} ]```
 
  **Example**
 
