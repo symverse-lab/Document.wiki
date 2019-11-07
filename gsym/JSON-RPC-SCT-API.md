@@ -1,6 +1,8 @@
-## What is a SCT?
+## Reference
 
-[SCT](https://github.com/symverse-lab/Document/wiki/SCT) 
+[SCT Introduction](https://github.com/symverse-lab/Document/wiki/SCT) 
+
+[SCT Transaction](https://github.com/symverse-lab/Document/wiki/Transaction#type-1---sct-transaction) 
 
 ## Enabling the SCT(Symverse Contract Template) APIs
 
@@ -18,7 +20,6 @@ For example: `gsym --ipcapi sct --rpcapi sct --wsapi sct --ws --rpc`
 
 The HTTP RPC interface must be explicitly enabled using the `--rpc` flag.
 
-
 ## SCT APIs Format
 
 The information of the SCT is recorded and operated in the main block and station state through the trans- action.
@@ -32,6 +33,7 @@ In SCT processing, `input` fomart data has the following format. Invokes the SCT
 Please check the contents of each SCT format below.
 
 ` [ ${Type}, ${Method}, ${Parameter} ]`
+
 * **Type** - It means Type to be processed among SCT 20/30/40.
 * **Method** - Method corresponding to SCT Type.
 * **Parameter** - Parameter corresponding to SCT Type.
@@ -39,29 +41,38 @@ Please check the contents of each SCT format below.
 After creating the format, input `RLP encoding` value into` input`.
 * [RLP](https://github.com/ethereum/wiki/wiki/RLP)
 
-``` input = rlp.encode[ ${Type}, ${Method}, ${Parameter} ]```
-
-#### Example
-SCT 20 Create Example
-```javascript
-sctdata = rlp.encode(["0x14", "0x0", ["SymToken", //Name   
-                  "STK",      //Symbol    
-                  "0x5000000000000000", //Total Supply    
-                  "0x00000000000000000001"]]) //Contract Owner"
-// SCT Data rlp encode data
-"0xe00280dd8c53796d7665727365436f696e8353594d0a8a00000000000000000001"
-
-> sym.sendTransaction({
-    type: "0x1"
-    input: sctdata, // SCT format data 
-    from: sym.account[0],
-    to: null
-})
-// Return
-0x55e5413cd051640f16b8a8c9659aef7357af5590ebcd51cdf10d3c866fd2ae3c14d9a9aa083f65e8d9a156f1dbea8e3dda72ee8736a4b810b9910c99875a03061c
-```
+``` input = debug.getSCTRlp(${Type}, ${Method}, ${Parameter})```
 
 * SCT call APIs refer to RPC APIs Docs [[RPC APIs] (https://github.com/ethereum/wiki/wiki/JSON-RPC#)]
+
+## SCT RLP API Format
+
+The encoded string of SCT data could be gained via using `debug_getSCTRlp` API. It's parameter is configured with following:
+
+* `sctType` : `Hex(Int)` - Type to be processed among SCT 20/21/30/40.
+* `method` : `Hex(Uint64)` - Method corresponding to SCT Type.
+* `name` : `string` - Name is about token name to be created.
+* `symbol` : `string` - Symbol is about toke symbol to be created
+* `owner` : `Address` - Owner address(SymID) of the contract.
+* `amount` : `Hex(Uint64)` - Amount is about the value for method.
+* `lockAmount` : `Hex(Uint64)` - LockAmount is about locked amount for sct21 token.
+* `from` : `Address` - From is the address(SymID) of sender of contract methods.
+* `to` : `Address` - To is the address(SymID) of the receiver of contract methods.
+* `index` : `Hex(Uint64)` - index is about item or coupon index for sct30/40.
+* `items`: `Array[Object]` - Items is about array of SCT30 item object.
+  * `type` : `string` - type of item
+  * `name` :  `string` - name of item
+  * `value`: `Hex(Uint64)` -  the unique value of item
+  * `groupID` :  `string` - category of item (search index value)
+  * `itemID` :  `string` -  unique attribute of item
+  * `description` :  `string` -  Additional explanation of `DATA`, item
+* `coupons`: `Array[Object]` - Coupons is about array of SCT40 coupon object.
+  - `type` : `string` - type of item
+  - `name` :  `string` - name of item
+  - `point` : `Hex(Uint64)` -  the unique value of item
+  - `groupID` :  `string` - category of item (search index value)
+  - `couponID` :  `string` -  unique attribute of item
+  - `description` :  `string` -  Additional explanation of `DATA`, item
 
 ## List of SCT(Symverse Contract Template) APIs
 
@@ -72,39 +83,24 @@ Contracts APIs based on SCT Type and Method.
 - `SCT30`: Contract template that implements the interface of ERC721.
 - `SCT40`: SCT30 based coupon contract template.
 
-| [SCT20](#sct20)                                       | [SCT30](#sct30)                               | [SCT40](#sct40)          |
-| :--------------------------------                     | :-------------------------------------------  | -------------------------- |
-| [SCT20_CREATE](#sct20_create)                         | [SCT30_CREATE](#sct30_create)                 | [SCT40_CREATE](#sct40_create) |
-| [SCT20_TRANSFER](#sct20_transfer)                     | [SCT30_CREATE_ITEM](#sct30_create_item)       | [SCT40_CREATE_COUPON](#sct40_create_coupon) |
-| [SCT20_TRANSFER_FROM](#sct20_transfer_from)           | [SCT30_TRANSFER](#sct30_transfer)             | [SCT40_TRANSFER](#sct40_transfer)   |
-| [SCT20_APPROVE](#sct20_approve)                       | [SCT30_TRANSFER_FROM](#sct30_transfer_from)   | [SCT40_TRANSFER_FROM](#sct40_transfer_from)   |
-| [SCT20_DECREASE_APPROVE](#sct20_decrease_approve) |                                               |
-| [SCT20_MINT](#sct20_mint)                             | [SCT30_APPROVE](#sct30_approve)               | [SCT40_APPROVE](#sct40_approve)   |
-| [SCT20_BURN](#sct20_burn)                             | [SCT30_ITEM_PAUSE](#sct30_item_pause)         | [SCT40_COUPON_USE](#sct40_coupon_use)   |
-| [SCT20_PAUSE](#sct20_pause)                           | [SCT30_ITEM_UNPAUSE](#sct30_item_unpause)     | [SCT40_COUPON_PAUSE](#sct40_coupon_pause)   |
-| [SCT20_UNPAUSE](#sct20_unpause)                       |                                               | [SCT40_COUPON_UNPAUSE](#sct40_coupon_unpause)   |             
-| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner)         | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner)                                                                    
-
-| [SCT21](#sct21)                                      
-| :--------------------------------                    
-| [SCT21_CREATE](#sct21_create)                        
-| [SCT21_TRANSFER](#sct21_transfer)                    
-| [SCT21_TRANSFER_FROM](#sct21_transfer_from)          
-| [SCT21_APPROVE](#sct21_approve)                      
-| [SCT21_DECREASE_APPROVE](#sct21_decrease_approve)
-| [SCT21_MINT](#sct21_mint)                            
-| [SCT21_BURN](#sct21_burn)                            
-| [SCT21_PAUSE](#sct21_pause)                          
-| [SCT21_UNPAUSE](#sct21_unpause)                      
-| [SCT21_TRANSFER_OWNER](#sct21_transfer_owner)
-| [SCT21_LOCK_TRANSFER](#sct21_lock_transfer)
-| [SCT21_UNLOCK_AMOUNT](#sct21_unlock_amount)
-| [SCT21_RESTORE_LOCK_AMOUNT](#sct21_restore_lock_amount)
-| [SCT21_ADD_LOCK_AMOUNT](#sct21_add_lock_amount)
-| [SCT21_SUB_LOCK_AMOUNT](#sct21_sub_lock_amount)
-| [SCT21_ACCOUNT_LOCK](#sct21_account_lock)
-| [SCT21_ACCOUNT_UNLOCK](#sct21_account_unlock)
-
+| [SCT20](#sct20)                                       | [SCT21](#sct21)                        | [SCT30](#sct30)                               | [SCT40](#sct40)          |
+| :--------------------------------                     | :-------------------------------------------  | -------------------------- | ---------------------------------                     |
+| [SCT20_CREATE](#sct20_create)                         | [SCT21_CREATE](#sct21_create) | [SCT30_CREATE](#sct30_create)                 | [SCT40_CREATE](#sct40_create) |
+| [SCT20_TRANSFER](#sct20_transfer)                     | [SCT21_TRANSFER](#sct21_transfer) | [SCT30_CREATE_ITEM](#sct30_create_item)       | [SCT40_CREATE_COUPON](#sct40_create_coupon) |
+| [SCT20_TRANSFER_FROM](#sct20_transfer_from)           | [SCT21_TRANSFER_FROM](#sct21_transfer_from) | [SCT30_TRANSFER](#sct30_transfer)             | [SCT40_TRANSFER](#sct40_transfer)   |
+| [SCT20_APPROVE](#sct20_approve)                       | [SCT21_APPROVE](#sct21_approve) | [SCT30_TRANSFER_FROM](#sct30_transfer_from)   | [SCT40_TRANSFER_FROM](#sct40_transfer_from)   |
+| [SCT20_DECREASE_APPROVE](#sct20_decrease_approve) | [SCT21_DECREASE_APPROVE](#sct21_decrease_approve) | [SCT30_APPROVE](#sct30_approve) ||
+| [SCT20_MINT](#sct20_mint)                             | [SCT21_MINT](#sct21_mint)    | [SCT30_ITEM_PAUSE](#sct30_item_pause) | [SCT40_APPROVE](#sct40_approve)   |
+| [SCT20_BURN](#sct20_burn)                             | [SCT21_BURN](#sct21_burn)    | [SCT30_ITEM_UNPAUSE](#sct30_item_unpause) | [SCT40_COUPON_USE](#sct40_coupon_use)   |
+| [SCT20_PAUSE](#sct20_pause)                           | [SCT21_PAUSE](#sct21_pause) | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_COUPON_PAUSE](#sct40_coupon_pause)   |
+| [SCT20_UNPAUSE](#sct20_unpause)                       | [SCT21_UNPAUSE](#sct21_unpause) |  | [SCT40_COUPON_UNPAUSE](#sct40_coupon_unpause)   |
+| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner) | [SCT21_TRANSFER_OWNER](#sct21_transfer_owner) | | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner) |
+|  | [SCT21_LOCK_TRANSFER](#sct21_lock_transfer) | |  |
+|  | [SCT21_UNLOCK_AMOUNT](#sct21_unlock_amount) | |  |
+|  | [SCT21_ADD_LOCK_AMOUNT](#sct21_add_lock_amount) | |  |
+|  | [SCT21_SUB_LOCK_AMOUNT](#sct21_sub_lock_amount) | |  |
+|  | [SCT21_ACCOUNT_LOCK](#sct21_account_lock) | |  |
+|  | [SCT21_ACCOUNT_UNLOCK](#sct21_account_unlock) | |  |
 ## SCT20
 ##### SCT20 is a template that implements ERC20 Interface. You can use the same features as Total Supply, Transfer, Balance Of, Transfer From, and Approve.
 
@@ -116,19 +112,40 @@ Create an SCT20 contract.
 -  Parameters :
     1. `Name`: `STRING` - Contract(Token) Name
     2. `Symbol`: `STRING` - Contract(Token) Symbol
-    3. `TotalSupply`: `QUANTITY` - TotalSupply
-    4. `OwnerSymId`: `DATA`, 10 Bytes - address of the contract owner.
+    3. `Amount`: `QUANTITY` - Total Supply
+    4. `Owner`: `DATA`, 10 Bytes - address of the contract owner.
 
 #### Example
 
 ```javascript
-> rlp.encode([20, 0, [
-    "SymToken", "STK", 10000000000, 0x00000000000000000001
-]])
-0xe18080de8853796d546f6b656e8353544b8502540be4008a00000000000000000001
-sym.sendTransaction({
-    to: null, from: sym.accounts[0], type:"0x1", input: "0xe18080de8853796d546f6b656e8353544b8502540be4008a00000000000000000001"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x14", "method": "0x0", "name": "SymToken", "symbol": "STK", "amount": "0x2540be400", "owner": "0x00020000000000070002"})
+// Result: RLP encoded SCT data
+"0xe11480de8853796d546f6b656e8353544b8502540be4008a00020000000000070002"
+
+// Send SCT Transaction
+sym.sendTransaction({"from": "0x00020000000000070002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xe11480de8853796d546f6b656e8353544b8502540be4008a00020000000000070002"})
+// Result: Transaction Hash
+"0xa90be0a11140b1fb2e5e11f4c3702791dc4467f6e2a3616b261ca45107faadb9"
+
+// <Validate: Create>
+// Get contract address from transaction hash
+sym.getTransactionReceipt("0xa90be0a11140b1fb2e5e11f4c3702791dc4467f6e2a3616b261ca45107faadb9").contractAddress
+// Result: contractAddress.
+"0xeda14153a4cb151daeae"
+
+// Get Contract information from contract address.
+sct.getContract("0xeda14153a4cb151daeae")
+// Result: Contract information created with SCT20 create method.
+{ 
+  creator: "0x00020000000000070002",
+  name: "SymToken",
+  owner: "0x00020000000000070002",
+  state: "active",
+  symbol: "STK",
+  total: 10000000000,
+  type: "sct20"
+}
 ```
 
 ### SCT20_TRANSFER
@@ -137,19 +154,32 @@ Ownership token transfer capability `(Authorization: all)`
 -  Type : 20
 -  Method : 1
 -  Parameters :
-    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
-    2. `Amount`: `QUANTITY` - value transferred in sct20 token.
+    1. `To`: `DATA`, 10 Bytes - address to receive sct20 token.
+    2. `Amount`: `QUANTITY` - value to transfer sct20 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([20, 1, [
-    0x00000000000000000002, 500
-]])
-0xd18001ce8a000000000000000000028201f4
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18001ce8a000000000000000000028201f4"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({ "sctType": "0x14", "method": "0x1",	"to": "0x00020000000000060002", "amount":"0x1f4"})
+// Result
+"0xd11401ce8a000200000000000600028201f4"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xd11401ce8a000200000000000600028201f4"})
+// Result
+"0x39bd90c419da2114fca9b61bdd6287b29545a39f2e53ac3c1e4fae1dc9ac1c32"
+
+// <Validate: Transfer>
+// Get token holder's balance
+> sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
+{
+  balance: 9999999500
+}
+> sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000060002")
+{ 
+  balance: 500
+}
 ```
 
 ### SCT20_TRANSFER_FROM
@@ -158,20 +188,68 @@ Send a delegated token via APPROVE `(Authorization: all)`
 -  Type : 20
 -  Method : 2
 -  Parameters :
-    1. `From`: `DATA`, 10 Bytes - address of the from.
-    2. `To`: `DATA`, 10 Bytes - address of the receiver.
-    3. `Amount`: `QUANTITY` - value transferred in sct20 token.
+    1. `From`: `DATA`, 10 Bytes - address to transfer.
+    2. `To`: `DATA`, 10 Bytes - address to receive sct20 token.
+    3. `Amount`: `QUANTITY` - value to transfer sct20 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([20, 2, [
-    0x00000000000000000001, 0x00000000000000000003, 500
-]])
-0xdc8002d98a000000000000000000018a000000000000000000038201f4
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xdc8002d98a000000000000000000018a000000000000000000038201f4"
-})
+// <Pre-setting: Approve>
+// Get SCT rlp encoded string
+> debug.getSCTRlp({ "sctType": "0x14", "method": "0x3", "to": "0x00020000000000060002", "amount":"0x5dc"})
+// Result
+"0xd11403ce8a000200000000000600028205dc"
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd11403ce8a000200000000000600028205dc"})
+// Result
+"0xafa11d55043ec1c85b100fd52cfe8b4127129224d8171d5a3fe995190480349d"
+
+// <Tranfer From>
+// Get SCT rlp encoded string
+> debug.getSCTRlp({ "sctType": "0x14", "method": "0x2", "from": "0x00020000000000060002", "to": "0x00020000000000070002", "amount":"0x5dc"})
+// Result
+"0xdc1402d98a000200000000000600028a000200000000000700028201f4"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xdc1402d98a000200000000000600028a000200000000000700028205dc"})
+// Result
+"0x6ddb04417211b33776c15e5921a280bf27d1c1c96ffe967988e621d68125c5ee"
+
+
+// <Validate: Transfer From>
+// Before Transfer From
+// Get Approved receiver account's allowance
+> sct.getAllowance("0xeda14153a4cb151daeae","0x00020000000000070002","0x00020000000000060002")
+{ 
+  balance: 1500
+}
+// Get Approved receiver account's balance
+> sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000060002")
+{ 
+  balance: 0
+}
+// Get token holder's balance
+> sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
+{ 
+  balance: 10000000000‬
+}
+// After Transfer From
+// Get Approved receiver account's allowance
+> sct.getAllowance("0xeda14153a4cb151daeae","0x00020000000000070002","0x00020000000000060002")
+{ 
+  balance: 0
+}
+// Get Approved receiver account's balance
+> sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000060002")
+{ 
+  balance: 1500
+}
+// Get Token holder's balance
+> sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
+{ 
+  balance: 9999998500
+}
 ```
 
 ### SCT20_APPROVE
@@ -180,19 +258,28 @@ Delegate some tokens to other users `(Authorization: all)`
 -  Type : 20
 -  Method : 3
 -  Parameters :
-    1. `Spender`: `DATA`, 10 Bytes - address of the spender.
-    2. `Amount`: `QUANTITY` - value transferred in sct20 token.
+    1. `To`: `DATA`, 10 Bytes - address of the spender.
+    2. `Amount`: `QUANTITY` - value to transfer sct20 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([20, 3, [
-    0x00000000000000000002, 1500
-]])
-0xd18003ce8a000000000000000000028205dc
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18003ce8a000000000000000000028205dc"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({ "sctType": "0x14", "method": "0x3", "to": "0x00020000000000060002", "amount":"0x5dc"})
+// Result
+"0xd11403ce8a000200000000000600028205dc"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd11403ce8a000200000000000600028205dc"})
+// Result
+"0xafa11d55043ec1c85b100fd52cfe8b4127129224d8171d5a3fe995190480349d"
+
+// Validate Approve
+// Get Approved receiver account's allowance
+> sct.getAllowance("0xeda14153a4cb151daeae","0x00020000000000070002","0x00020000000000060002")
+{ 
+  balance: 1500
+}
 ```
 
 ### SCT20_DECREASE_APPROVE
@@ -201,19 +288,28 @@ Decrease the amount of tokens that an owner allowed to a spender.  `(Authorizati
 -  Type : 20
 -  Method : 4
 -  Parameters :
-    1. `Spender`: `DATA`, 10 Bytes - address of the spender.
-    2. `Amount`: `QUANTITY` - value transferred in sct20 token.
+    1. `To`: `DATA`, 10 Bytes - address of the spender.
+    2. `Amount`: `QUANTITY` - value to transfer sct20 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([20, 4, [
-    0x00000000000000000002, 1500
-]])
-0xd18004ce8a000000000000000000028205dc
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18004ce8a000000000000000000028205dc"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({ "sctType": "0x14", "method": "0x4", "to": "0x00020000000000060002", "amount":"0x5dc"})
+// Result
+"0xd11404ce8a000200000000000600028205dc"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x4", "type": "0x1", "input": "0xd11404ce8a000200000000000600028205dc"})
+// Result
+"0x8bf97d0a2582fc5bbc7e4fd2ea69d1585cac0fe61d88350c847627f5b06c754a"
+
+// <Validate: Decrease Approve>
+// Get De-Approved receiver account's allowance
+> sct.getAllowance("0xeda14153a4cb151daeae","0x00020000000000070002","0x00020000000000060002")
+{ 
+  balance: 0
+}
 ```
 
 ### SCT20_MINT
@@ -222,19 +318,33 @@ Token amount mint `(Authorization: owner, creator)`
 -  Type : 20
 -  Method : 5
 -  Parameters :
-    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
-    2. `Amount`: `QUANTITY` - amount to issue in sct20 token.
+    1. `To`: `DATA`, 10 Bytes - address to receive sct20 token.
+    2. `Amount`: `QUANTITY` - amount to mint sct20 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([20, 5, [
-    0x00000000000000000002, 500
-]])
-0xd18005ce8a000000000000000000028201f4
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18005ce8a000000000000000000028201f4"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({ "sctType": "0x14", "method": "0x5", "to": "0x00020000000000070002", "amount":"0x1f4"})
+// Result
+"0xd11405ce8a000200000000000700028201f4"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x5", "type": "0x1", "input": "0xd11405ce8a000200000000000700028201f4"})
+// Result
+"0x042bf7bdd76a2a2832429b5904e3f152b35ec55b5368a880a93ebae9ad63e8e6"
+
+// <Validate: Mint>
+// Before Mint
+> sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
+{
+  balance: 9999998500
+}
+// After Mint
+> sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
+{
+  balance: 9999999000
+}
 ```
 
 ### SCT20_BURN
@@ -243,19 +353,33 @@ Token amount burn `(Authorization: owner, creator)`
 - Type : 20
 - Method : 6
 - Parameters :
-    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
-    2. `Amount`: `QUANTITY` - amount to issue in sct20 token.
+    1. `To`: `DATA`, 10 Bytes - address to remove sct20 token.
+    2. `Amount`: `QUANTITY` - amount to remove sct20 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([20, 6, [
-    0x00000000000000000002, 500
-]])
-0xd18006ce8a000000000000000000028201f4
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18006ce8a000000000000000000028201f4"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({ "sctType": "0x14", "method": "0x6", "to": "0x00020000000000070002", "amount":"0x1f4"})
+// Result
+"0xd11406ce8a000200000000000700028201f4"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x6", "type": "0x1", "input": "0xd11406ce8a000200000000000700028201f4"})
+// Result
+"0x29e18e05ffd2a75aba4966542c6088e3128d26b10ea68821b86fb4cca537809b"
+
+// <Validate: Burn>
+// Before Burn
+> sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
+{
+  balance: 9999999000
+}
+// After Burn
+> sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
+{
+  balance: 9999998500
+}
 ```
 
 ### SCT20_PAUSE
@@ -268,11 +392,15 @@ Pause the sct20 transaction `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
-> rlp.encode([20, 7, []])
-0xc38007c0
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38007c0"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({ "sctType": "0x14", "method": "0x7"})
+// Result
+"0xc31407c0"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x7", "type": "0x1", "input": "0xc31407c0"})
+// Result
+"0x02eef9e76f076f557f05dbd40f09d59d293feb47a3b84a162b581c3f4040ad0d"
 ```
 
 ### SCT20_UNPAUSE
@@ -285,11 +413,15 @@ Unpause the sct20 transaction `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
-> rlp.encode([20, 8, []])
-0xc38008c0
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38008c0"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({ "sctType": "0x14", "method": "0x8"})
+// Result
+"0xc31408c0"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x8", "type": "0x1", "input": "0xc31408c0"})
+// Result
+"0xa7c27b6375ed8379d022453ab5305dd27a5b7ad9c8f88e4592b983357654eeb1"
 ```
 
 ### SCT20_TRANSFER_OWNER
@@ -298,16 +430,28 @@ change owner permissions `(Authorization: owner, creator)`
 - Type : 20
 - Method : 9
 - Parameters : 
-    1. `OwnerSymId`: `DATA`, 10 Bytes - address of the contract owner
+    1. `To`: `DATA`, 10 Bytes - address to be contract owner
     
 #### Example
 
 ```javascript
-> rlp.encode([20, 9, []])
-0xc38009c0
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38009c0"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x14", "method": "0x9", "to": "0x00020000000000060002"})
+// Result
+"0xce1409cb8a00020000000000060002"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x9", "type": "0x1", "input": "0xce1409cb8a00020000000000060002"})
+// Result
+"0x2edae8387e79e05d16bb5eb08deeff905a2171a74d5b7ab9cd0da664d82102ff"
+
+// <Validate: Transfer Owner>
+// Before Transfer Owner
+> sct.getContract("0xeda14153a4cb151daeae").owner
+"0x00020000000000070002"
+// After Transfer Owner
+> sct.getContract("0xeda14153a4cb151daeae").owner
+"0x00020000000000060002"
 ```
 
 ## SCT21
@@ -321,20 +465,42 @@ Create an SCT21 contract.
 -  Parameters :
     1. `Name`: `STRING` - Contract(Token) Name
     2. `Symbol`: `STRING` - Contract(Token) Symbol
-    3. `TotalSupply`: `QUANTITY` - Total Supply
-    4. `TotalLockSupply`: `QUANTITY` - Total Lock Supply
-    5. `OwnerSymId`: `DATA`, 10 Bytes - address of the contract owner
+    3. `Amount`: `QUANTITY` - Total Supply
+    4. `LockAmount`: `QUANTITY` - Total Lock Supply
+    5. `Owner`: `DATA`, 10 Bytes - address of the contract owner
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 0, [
-    "SymToken", "STK", 10000000000,  5555, 0x00000000000000000001
-]])
-0xe18080de8853796d546f6b656e8353544b8502540be4008a00000000000000000001
-sym.sendTransaction({
-    to: null, from: sym.accounts[0], type:"0x1", input: "0xe18080de8853796d546f6b656e8353544b8502540be4008a00000000000000000001"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0x0", "name": "SymToken", "symbol": "STK", "amount": "0x2540be400", "lockAmount": "0x15B3", "owner": "0x00020000000000060002"})
+// Result: RLP encoded SCT data
+"0xe41580e18853796d546f6b656e8353544b8502540be4008215b38a00020000000000060002"
+
+// Send SCT Transaction
+sym.sendTransaction({"from": "0x00020000000000060002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xe41580e18853796d546f6b656e8353544b8502540be4008215b38a00020000000000060002"})
+// Result: Transaction Hash
+"0xc821c83439f0000f4dd83f98b2d097c21a108ddf6b2031b918cd7da8c4ddd432"
+
+// Validate Create
+// Get Transaction Recipt from transaction hash
+sym.getTransactionReceipt("0xc821c83439f0000f4dd83f98b2d097c21a108ddf6b2031b918cd7da8c4ddd432").contractAddress
+// Result: Transaction information with contractAddress.
+"0x32731dbab5dc4134790c"
+
+// Get Contract information from contract address.
+sct.getContract("0x32731dbab5dc4134790c")
+// Result: Contract information created with SCT20 create method.
+{ 
+  creator: "0x00020000000000060002",
+  lock: 5555,
+  name: "SymToken",
+  owner: "0x00020000000000060002",
+  state: "active",
+  symbol: "STK",
+  total: 10000000000,
+  type: "sct21"
+}
 ```
 
 ### SCT21_TRANSFER
@@ -343,19 +509,21 @@ Ownership token transfer capability `(Authorization: all)`
 -  Type : 21
 -  Method : 1
 -  Parameters :
-    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
+    1. `To`: `DATA`, 10 Bytes - address to receive sct21 token.
     2. `Amount`: `QUANTITY` - value transferred in sct21 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 1, [
-    0x00000000000000000002, 500
-]])
-0xd18001ce8a000000000000000000028201f4
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18001ce8a000000000000000000028201f4"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0x1", "to": "0x00020000000000050002", "amount": "0x1f4"})
+// Result
+"0xd11501ce8a000200000000000500028201f4"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xd11501ce8a000200000000000500028201f4"})
+// Result
+"0xf4d15813040b80c260dafdd8c1037ad7156dc3cb7349c193bec46ad67c212a57"
 ```
 
 ### SCT21_TRANSFER_FROM
@@ -364,20 +532,22 @@ Send a delegated token via APPROVE `(Authorization: all)`
 -  Type : 21
 -  Method : 2
 -  Parameters :
-    1. `From`: `DATA`, 10 Bytes - address of the from.
-    2. `To`: `DATA`, 10 Bytes - address of the receiver.
-    3. `Amount`: `QUANTITY` - value transferred in sct21 token.
+    1. `From`: `DATA`, 10 Bytes - address to transfer.
+    2. `To`: `DATA`, 10 Bytes - address to receive sct21 token.
+    3. `Amount`: `QUANTITY` - value to transfer sct21 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([20, 2, [
-    0x00000000000000000001, 0x00000000000000000003, 500
-]])
-0xdc8002d98a000000000000000000018a000000000000000000038201f4
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xdc8002d98a000000000000000000018a000000000000000000038201f4"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0x2", "from": "0x00020000000000060002", "to": "0x00020000000000050002", "amount": "0x1f4"})
+// Result
+"0xdc1501d98a000200000000000600028a000200000000000600028201f4"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x2", "type": "0x1", "input": "0xdc1501d98a000200000000000500028a000200000000000400028201f4"})
+// Result
+"0x5c65b7e678423611fa19f13bb333d1c8cd2152ede2fcb94f83da72d3c4a88d1c"
 ```
 
 ### SCT21_APPROVE
@@ -386,19 +556,21 @@ Delegate some tokens to other users `(Authorization: all)`
 -  Type : 21
 -  Method : 3
 -  Parameters :
-    1. `Spender`: `DATA`, 10 Bytes - address of the spender.
-    2. `Amount`: `QUANTITY` - value transferred in sct20 token.
+    1. `To`: `DATA`, 10 Bytes - address of the spender.
+    2. `Amount`: `QUANTITY` - value to transfer sct21 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 3, [
-    0x00000000000000000002, 1500
-]])
-0xd18004ce8a000000000000000000028205dc
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18004ce8a000000000000000000028205dc"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0x3", "to": "0x00020000000000050002", "amount": "0x5dc"})
+// Result
+"0xd11502ce8a000200000000000500028205dc"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd11502ce8a000200000000000500028205dc"})
+// Result
+"0x635fadbec85b1ca7368cb32d48832d0a58935f121900a4d052e032e8e2634b1b"
 ```
 
 ### SCT21_DECREASE_APPROVE
@@ -407,19 +579,21 @@ Decrease the amount of tokens that an owner allowed to a spender. `(Authorizatio
 -  Type : 21
 -  Method : 4
 -  Parameters :
-    1. `Spender`: `DATA`, 10 Bytes - address of the spender.
-    2. `Amount`: `QUANTITY` - value transferred in sct20 token.
+    1. `To`: `DATA`, 10 Bytes - address of the spender.
+    2. `Amount`: `QUANTITY` - value to transfer sct21 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 4, [
-    0x00000000000000000002, 1500
-]])
-0xd18003ce8a000000000000000000028205dc
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18003ce8a000000000000000000028205dc"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0x4", "to": "0x00020000000000050002", "amount": "0x5dc"})
+// Result
+"0xd11504ce8a000200000000000500028205dc"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x4", "type": "0x1", "input": "0xd11504ce8a000200000000000500028205dc"})
+// Result
+"0x24e0ddc8e56060161448e1cceef9a9407ff77ddc25e1dbf3bf7c0c48d70f6b0e"
 ```
 
 ### SCT21_MINT
@@ -428,19 +602,21 @@ Token amount mint  `(Authorization: all)`
 -  Type : 21
 -  Method : 5
 -  Parameters :
-    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
-    2. `Amount`: `QUANTITY` - amount to issue in sct20 token.
+    1. `To`: `DATA`, 10 Bytes - address to receive sct21 token.
+    2. `Amount`: `QUANTITY` - amount to issue in sct21 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 5, [
-    0x00000000000000000002, 500
-]])
-0xd18005ce8a000000000000000000028201f4
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18005ce8a000000000000000000028201f4"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0x5", "from": "0x00020000000000060002", "amount": "0x1f4"})
+// Result
+"0xd11505ce8a000200000000000600028201f4"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x5", "type": "0x1", "input": "0xd11505ce8a000200000000000600028201f4"})
+// Result
+"0xd750609cdc4723d244efd34dea8d129debf10be574ea94d7d084386c092b53ae"
 ```
 
 ### SCT21_BURN
@@ -449,19 +625,21 @@ Token amount burn `(Authorization: owner, creator)`
 - Type : 21
 - Method : 6
 - Parameters :
-    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
-    2. `Amount`: `QUANTITY` - amount to issue in sct20 token.
+    1. `To`: `DATA`, 10 Bytes - address to remove sct21 token.
+    2. `Amount`: `QUANTITY` - amount to remove sct21 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 6, [
-    0x00000000000000000002, 500
-]])
-0xd18006ce8a000000000000000000028201f4
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18006ce8a000000000000000000028201f4"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0x6", "to": "0x00020000000000060002", "amount": "0x1f4"})
+// Result
+"0xd11506ce8a000200000000000600028201f4"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x6", "type": "0x1", "input": "0xd11506ce8a000200000000000600028201f4"})
+// Result
+"0xfde9237efaa328e2ce0a289defd31d1a265e2eb2d4f79859b48611db7cfa25dd"
 ```
 
 ### SCT21_PAUSE
@@ -474,11 +652,15 @@ Pause the sct21 contract `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
-> rlp.encode([21, 7, []])
-0xc38007c0
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38007c0"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0x7"})
+// Result
+"0xc31507c0"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x7", "type": "0x1", "input": "0xc31507c0"})
+// Result
+"0x417915b3b4e6b22c079b0cdceca7372cf7ba3df682507a73d91d685149153ba1"
 ```
 
 ### SCT21_UNPAUSE
@@ -491,11 +673,15 @@ Unpause the sct21 contract `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
-> rlp.encode([21, 8, []])
-0xc38008c0
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38008c0"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0x8"})
+// Result
+"0xc31508c0"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x8", "type": "0x1", "input": "0xc31508c0"})
+// Result
+"0x5b6ffe84611df757659a52f6313b252d021ed75ab88e428009de253117402fdc"
 ```
 
 ### SCT21_TRANSFER_OWNER
@@ -504,16 +690,20 @@ change owner permissions `(Authorization: owner, creator)`
 - Type : 21
 - Method : 9
 - Parameters : 
-    1. `OwnerSymId`: `DATA`, 10 Bytes - address of the contract owner
+    1. `To`: `DATA`, 10 Bytes - address to be the contract owner
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 9, []])
-0xc38009c0
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38009c0"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0x9", "to": "0x00020000000000040002"})
+// Result
+"0xce1509cb8a00020000000000040002"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x9", "type": "0x1", "input": "0xce1509cb8a00020000000000040002"})
+// Result
+"0x785118298e2a32bb08c51cf3d68fdcf1e52b8111cabea94ad042ddba7a5db168"
 ```
 
 ### SCT21_LOCK_TRANSFER
@@ -522,20 +712,22 @@ Send amount of locked token `(Authorization: owner, creator)`
 -  Type : 21
 -  Method : 10
 -  Parameters :
-    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
+    1. `To`: `DATA`, 10 Bytes - address to receive sct21 token.
     2. `Amount`: `QUANTITY` - value transferred in sct21 token.
     3. `LockAmount`: `QUANTITY` - lock value transferred in sct21 token.
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 10, [
-    0x00000000000000000002, 1500
-]])
-0xd18003ce8a000000000000000000028205dc
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18003ce8a000000000000000000028205dc"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0xa", "to": "0x00020000000000040002", "amount": "0x1f4", "lockAmount": "0x5dc"})
+// Result
+"0xd4150ad18a000200000000000400028201f48205dc"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xa", "type": "0x1", "input": "0xd4150ad18a000200000000000400028201f48205dc"})
+// Result
+"0x4f9e170913eae3d05f3fa3354d4b5850a1729d8237e7440884aaf55843083ba5"
 ```
 
 ### SCT21_UNLOCK_AMOUNT
@@ -544,19 +736,21 @@ Unlock transmitted token `(Authorization: owner, creator)`
 -  Type : 21
 -  Method : 11
 -  Parameters :
-    1. `Spender`: `DATA`, 10 Bytes - address of the spender.
+    1. `To`: `DATA`, 10 Bytes - address of the spender.
     2. `Amount`: `QUANTITY` - unlock amount
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 11, [
-    0x00000000000000000002, 1500
-]])
-0xd18003ce8a000000000000000000028205dc
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18003ce8a000000000000000000028205dc"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0xb", "to": "0x00020000000000040002", "amount": "0x5dc"})
+// Result
+"0xd1150bce8a000200000000000400028205dc"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xb", "type": "0x1", "input": "0xd1150bce8a000200000000000400028205dc"})
+// Result
+"0xaf8f8dcfad0d03c0f33ff2084cb356db9d7b47dc228299f0b45298705f2c8949"
 ```
 
 ### SCT21_RESTORE_LOCK_AMOUNT
@@ -565,19 +759,21 @@ Reclaims transmitted lock token `(Authorization: owner, creator)`
 -  Type : 21
 -  Method : 12
 -  Parameters :
-    1. `Spender`: `DATA`, 10 Bytes - address of the spender.
+    1. `To`: `DATA`, 10 Bytes - address of the spender.
     2. `Amount`: `QUANTITY` - amount to reclaims
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 12, [
-    0x00000000000000000002, 1500
-]])
-0xd18003ce8a000000000000000000028205dc
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18003ce8a000000000000000000028205dc"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0xc", "to": "0x00020000000000040002", "amount": "0x5dc"})
+// Result
+"0xd1150cce8a000200000000000400028205dc"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xc", "type": "0x1", "input": "0xd1150cce8a000200000000000400028205dc"})
+// Result
+"0x9fdac71548c4ba1c3b6e23f70ec6c75cbeee3ef435e672826877fa729ce6f39b"
 ```
 
 ### SCT21_ADD_LOCK_AMOUNT
@@ -586,40 +782,42 @@ Add amount to TotalLockSupply `(Authorization: creator)`
 -  Type : 21
 -  Method : 13
 -  Parameters :
-    1. `Spender`: `DATA`, 10 Bytes - address of the spender.
     2. `Amount`: `QUANTITY` - lock amount
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 13, [
-    0x00000000000000000002, 1500
-]])
-0xd18003ce8a000000000000000000028205dc
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18003ce8a000000000000000000028205dc"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0xd", "amount": "0x5dc"})
+// Result
+"0xc6150dc38205dc"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xd", "type": "0x1", "input": "0xd1150dce8a000200000000000600028205dc"})
+// Result
+"0x16097c89a39a2f2f62793c111999f194f351dcb2b9cea87b4807d1fbc5f129f5"
 ```
 
 ### SCT21_SUB_LOCK_AMOUNT
-Remove amount to TotalLockSupply  `(Authorization: creator)`
+Remove amount to Total Supply `(Authorization: creator)`
 
 -  Type : 21
 -  Method : 14
 -  Parameters :
-    1. `Spender`: `DATA`, 10 Bytes - address of the spender.
     2. `Amount`: `QUANTITY` - lock amount
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 14, [
-    0x00000000000000000002, 1500
-]])
-0xd18003ce8a000000000000000000028205dc
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18003ce8a000000000000000000028205dc"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0xe", "amount": "0x5dc"})
+// Result
+"0xc6150ec38205dc"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xe", "type": "0x1", "input": "0xd1150ece8a000200000000000600028205dc"})
+// Result
+"0x08e0a6d730c606c54d0ca7735628fc259b9ea73ad9b6e6651c13f5303ab76ae3"
 ```
 
 ### SCT21_ACCOUNT_LOCK
@@ -628,18 +826,20 @@ Lock account `(Authorization: owner, creator)`
 -  Type : 21
 -  Method : 15
 -  Parameters :
-    1. `Account`: `DATA`, 10 Bytes - lock account
+    1. `To`: `DATA`, 10 Bytes - account to lock
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 15, [
-    0x00000000000000000002, 1500
-]])
-0xd18003ce8a000000000000000000028205dc
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18003ce8a000000000000000000028205dc"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0xf", "to": "0x00020000000000060002"})
+// Result
+"0xce150fcb8a00020000000000060002"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xf", "type": "0x1", "input": "0xce150fcb8a00020000000000060002"})
+// Result
+"0xb7647db0f47e11ec32738d8cc4a77906cd175c3256879e5ca23b2a8c96d17848"
 ```
 
 ### SCT21_ACCOUNT_UNLOCK
@@ -648,18 +848,20 @@ UnLock account `(Authorization: owner, creator)`
 -  Type : 21
 -  Method : 16
 -  Parameters :
-    1. `Account`: `DATA`, 10 Bytes - unlock account
+    1. `To`: `DATA`, 10 Bytes - account to unlock
 
 #### Example
 
 ```javascript
-> rlp.encode([21, 16, [
-    0x00000000000000000002, 1500
-]])
-0xd18003ce8a000000000000000000028205dc
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18003ce8a000000000000000000028205dc"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x15", "method": "0x10", "to": "0x00020000000000060002"})
+// Result
+"0xce1510cb8a00020000000000060002"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x10", "type": "0x1", "input": "0xce1510cb8a00020000000000060002"})
+// Result
+"0x41c5b560eca7c5d2666457f5745df1e1bcfbc746cf991042b51c32b99ff339c0"
 ```
 
 
@@ -674,18 +876,38 @@ Create an SCT30 contract.
 -  Parameters :
     1. `Name`: `STRING` - Contract(Token) Name
     2. `Symbol`: `STRING` - Contract(Token) Symbol
-    3. `OwnerSymId`: `DATA`, 10 Bytes - address of the contract owner.
+    3. `Owner`: `DATA`, 10 Bytes - address of the contract owner.
 
 #### Example
 
 ```javascript
-> rlp.encode([30, 0, [
-    "SymToken", "STK", 0x00000000000000000001
-]])
-0xdb0180d88853796d546f6b656e8353544b8a00000000000000000001
-sym.sendTransaction({
-    to: sym.accounts[0], from: null, type:"0x1", input: "0xdb0180d88853796d546f6b656e8353544b8a00000000000000000001"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x1e", "method": "0x0", "name": "SymToken", "symbol": "STK", "owner": "0x00020000000000060002"})
+// Result: RLP encoded SCT data
+"0xdb1e80d88853796d546f6b656e8353544b8a00020000000000060002"
+
+// Send SCT Transaction
+sym.sendTransaction({"from": "0x00020000000000060002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x12", "type": "0x1", "input": "0xdb1e80d88853796d546f6b656e8353544b8a00020000000000060002"})
+// Result: Transaction Hash
+"0xecec96d8849dc2e289fdf4cd701118995aaa236661ec8e3e2e678d1cf98a820e"
+
+// Get Transaction Recipt from transaction hash
+sym.getTransactionReceipt("0xecec96d8849dc2e289fdf4cd701118995aaa236661ec8e3e2e678d1cf98a820e").contractAddress
+// Result: Transaction information with contractAddress.
+"0x701b171444a16e8b86ca"
+
+// Get Contract information from contract address.
+sct.getContract("0x701b171444a16e8b86ca")
+// Result: Contract information created with SCT20 create method.
+{ 
+  creator: "0x00020000000000060002",
+  name: "SymToken",
+  owner: "0x00020000000000060002",
+  state: "active",
+  symbol: "STK",
+  total: 0,
+  type: "sct30"
+}
 ```
 
 ### SCT30_CREATE_ITEM
@@ -698,34 +920,23 @@ Generates N items of SCT30. It is a bulk-capable function that can generate up t
         - `Type`:` DATA`, type of item
         - `Name`:` STRING`, name of item
         - `Value`:` QUANTITY`, the unique value of item
-        - `Category`:` DATA`, category of item (search index value)
-        - `Property`:` DATA`, unique attribute of item
+        - `GroupID:` DATA`, category of item (search index value)
+        - `ItemID`:` DATA`, unique attribute of item
         - `Description`: Additional explanation of `DATA`, item
 
 #### Example
 
 ```javascript
-sct30itemlist = [
-    [
-        "1",
-        "dog",
-        "500",
-        "animal",
-        "mypet1"
-    ],
-    [
-        "2",
-        "cat",
-        "500",
-        "animal",
-        "mypet2"
-    ],   
-]
-> rlp.encode([30, 1, sct30itemlist])
-0xf30101f0d73183646f678201f486616e696d616c866d797065743180d731836361748201f486616e696d616c866d797065743280
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xf30101f0d73183646f678201f486616e696d616c866d797065743180d731836361748201f486616e696d616c866d797065743280"
-})
+// Get SCT rlp encoded string
+// [items]: Object list of items
+> debug.getSCTRlp({"sctType": "0x1e", "method": "0x1", "items": [{ "type": "1", "name": "dog", "value": "0x1f4", "groupID": "animal", "itemID": "mypet1"}, { "type": "2", "name": "cat", "value": "0x1f4", "groupID": "animal", "itemID": "mypet2"}]})
+// Result
+"0xf31e01f0d73183646f678201f486616e696d616c866d797065743180d732836361748201f486616e696d616c866d797065743280"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x13", "type": "0x1", "input": "0xf31e01f0d73183646f678201f486616e696d616c866d797065743180d732836361748201f486616e696d616c866d797065743280"})
+// Result
+"0x44588543af819fbf78ef97a05ba219568e7b81ecafe7488e9bda339c69d1fd0e"
 ```
 
 ### SCT30_TRANSFER
@@ -734,19 +945,21 @@ SCT30 Item transfer `(Authorization: all)`
 -  Type : 30
 -  Method : 2
 -  Parameters :
-    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
+    1. `To`: `DATA`, 10 Bytes - address to receive sct30 token.
     2. `Index`: `QUANTITY` - index transferred in sct30 item.
 
 #### Example
 
 ```javascript
-> rlp.encode([30, 2, [
-    0x00000000000000000002, 1
-]])
-0xcf0102cc8a0000000000000000000201
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xcf0102cc8a0000000000000000000201"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x1e", "method": "0x2", "to": "0x00020000000000040002", "index": "0x1"})
+// Result
+"0xcf1e02cc8a0002000000000004000201"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x14", "type": "0x1", "input": "0xcf1e02cc8a0002000000000004000201"})
+// Result
+"0x765c060cdc172707fb3143e01bfbab0713fc1562b8643bfedb47047e063ba12c"
 ```
 
 ### SCT30_TRANSFER_FROM
@@ -756,19 +969,21 @@ Send a delegated item via APPROVE `(Authorization: all)`
 -  Method : 3
 -  Parameters :
     1. `From`: `DATA`, 10 Bytes - address of the from.
-    2. `To`: `DATA`, 10 Bytes - address of the receiver.
+    2. `To`: `DATA`, 10 Bytes - address to receive sct30 token.
     3. `Index`: `QUANTITY` - index transferred in sct30 item.
 
 #### Example
 
 ```javascript
-> rlp.encode([30, 3, [
-    0x00000000000000000001, 0x00000000000000000003, 1
-]])
-0xdc8002d98a000000000000000000018a000000000000000000038201
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xdc8002d98a000000000000000000018a000000000000000000038201"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x1e", "method": "0x3", "from": "0x00020000000000060002", "to": "0x00020000000000040002", "index": "0x1"})
+// Result
+"0xda1e03d78a000200000000000600028a0002000000000004000201"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x15", "type": "0x1", "input": "0xda1e03d78a000200000000000400028a0002000000000003000201"})
+// Result
+"0x35cdd7009e4ef8a5357180bfbb5776c7a499654a7423cdc578f75bcc90f74874"
 ```
 
 ### SCT30_APPROVE
@@ -777,19 +992,21 @@ Delegate some item to other users `(Authorization: all)`
 -  Type : 30
 -  Method : 4
 -  Parameters :
-    1. `Spender`: `DATA`, 10 Bytes - address of the spender.
+    1. `To`: `DATA`, 10 Bytes - address of the spender.
     2. `Index`: `QUANTITY` - index transferred in sct30 item.
 
 #### Example
 
 ```javascript
-> rlp.encode([30, 4, [
-    0x00000000000000000002, 1
-]])
-0xd18003ce8a000000000000000000028201
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18003ce8a000000000000000000028201"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x1e", "method": "0x4", "to": "0x00020000000000040002", "index": "0x1"})
+// Result
+"0xcf1e04cc8a0002000000000004000201"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x16", "type": "0x1", "input": "0xcf1e04cc8a0002000000000004000201"})
+// Result
+"0x20ac6e573b515b3e0c6ed2ac79434a681ab08b58e7843066ec116f01551777d1"
 ```
 
 ### SCT30_ITEM_PAUSE
@@ -803,11 +1020,15 @@ SCT30 item pause `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
-> rlp.encode([30, 5, [1]])
-0xc40105c101
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc40105c101"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x1e", "method": "0x5", "index": "0x1"})
+// Result
+"0xc41e05c101"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x17", "type": "0x1", "input": "0xc41e05c101"})
+// Result
+"0x134d4751bc161e88af3f90e698a37ffc00cb2cdd11cdb497d5342d34058dee16"
 ```
 
 ### SCT30_ITEM_UNPAUSE
@@ -821,11 +1042,15 @@ SCT30 item unpause `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
-> rlp.encode([30, 6, [1]])
-0xc40106c101
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x7", input: "0xc40106c101"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x1e", "method": "0x6", "index": "0x1"})
+// Result
+"0xc41e06c101"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x18", "type": "0x1", "input": "0xc41e06c101"})
+// Result
+"0xf374e407c13e01e1bd542c0eeac3f44d02e0eb55946a155e003e1fb0bcccee33"
 ```
 
 ### SCT30_TRANSFER_OWNER
@@ -834,16 +1059,21 @@ change owner permissions `(Authorization: owner, creator)`
 - Type : 30
 - Method : 7
 - Parameters : 
-    1. `OwnerSymId`: `DATA`, 10 Bytes - address of the contract owner
+    1. `To`: `DATA`, 10 Bytes - address to be the contract owner
 
 #### Example
 
 ```javascript
-> rlp.encode([30, 7, []])
-0xc38007c0
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38009c0"
-})
+// Get SCT rlp encoded string
+// [from]: SymID to get ownership
+> debug.getSCTRlp({"sctType": "0x1e", "method": "0x7", "to": "0x00020000000000040002"})
+// Result
+"0xce1e07cb8a00020000000000040002"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x19", "type": "0x1", "input": "0xce1e07cb8a00020000000000040002"})
+// Result
+"0xcdc432cb7975bb8930ac5740948007b686973b5fdc9ae2c7d4e30e898480cb40"
 ```
 
 ## SCT40
@@ -858,18 +1088,39 @@ Create an SCT40 contract.
     1. `Name`: `STRING` - Contract(Token) Name
     2. `Symbol`: `STRING` - Contract(Token) Symbol
     3. `CPoint` : `QUANTITY` - Coupon Point
-    4. `OwnerSymId`: `DATA`, 10 Bytes - address of the contract owner.
+    4. `Owner`: `DATA`, 10 Bytes - address of the contract owner.
 
 #### Example
 
 ```javascript
-> rlp.encode([40, 0, [
-    "SymCoupon", "SYM", 10, 0x00000000000000000001
-]])
-0xdd0280da8953796d436f75706f6e8353594d0a8a00000000000000000001
-sym.sendTransaction({
-    to: sym.accounts[0], from: null, type:"0x1", input: "0xdd0280da8953796d436f75706f6e8353594d0a8a00000000000000000001"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x1e", "method": "0x0", "name": "SymToken", "symbol": "STK", "cpoint": "0xa", "owner": "0x00020000000000050002"})
+// Result: RLP encoded SCT data
+"0xdc2880d98853796d546f6b656e8353544b0a8a00020000000000050002"
+
+// Send SCT Transaction
+sym.sendTransaction({"from": "0x00020000000000050002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xdc2880d98853796d546f6b656e8353544b0a8a00020000000000050002"})
+// Result: Transaction Hash
+"0x6e5ec47d74d64a7f11b9921e610577fe3d958d96e7f50420415947c506355f69"
+
+// Get Transaction Recipt from transaction hash
+sym.getTransactionReceipt("0x6e5ec47d74d64a7f11b9921e610577fe3d958d96e7f50420415947c506355f69").contractAddress
+// Result: Transaction information with contractAddress.
+"0x152461a4284a938104ec"
+
+// Get Contract information from contract address.
+sct.getContract("0x152461a4284a938104ec")
+// Result: Contract information created with SCT20 create method.
+{ 
+  cpoint: 10,
+  creator: "0x00020000000000050002",
+  name: "SymToken",
+  owner: "0x00020000000000050002",
+  state: "active",
+  symbol: "STK",
+  total: 0,
+  type: "sct40"
+}
 ```
 
 ### SCT40_CREATE_COUPON 
@@ -878,39 +1129,26 @@ Generates N coupon items of SCT40. It is a bulk-capable function that can genera
 -  Type : 40
 -  Method : 1
 -  Parameters :
-    1. `Items`: `ARRAY`, SCT40 Coupon items
+    1. `Coupons`: `ARRAY`, SCT40 Coupon items
        - `Type` : `DATA` type of coupon item
        - `Name`: `STRING` name of coupon item
-       - `Point` :`QUANTITY` and cpoint to be deducted when creating a Coupon item 
-       - `GroupNo` : `DATA` and group of couple items (search index value)
-       - `CouponNo` : `DATA`, unique attribute of item
-       - `Etc` : `DATA` and 'coupon item' additional explanation
+       - `CPoint` :`QUANTITY` and cpoint to be deducted when creating a Coupon item 
+       - `GroupID` : `DATA` and group of couple items (search index value)
+       - `CouponID` : `DATA`, unique attribute of item
+       - `Description` : `DATA` and 'coupon item' additional explanation
 #### Example
 
 ```javascript
-couponitemlist = [
-    [
-        "1",
-        "coupon1",
-        "1",
-        "xxx",
-        "123",
-        "etc",
-    ],
-    [
-        "2",
-        "coupon2",
-        "1",
-        "xxx",
-        "456",
-        "etc",
-    ],   
-]
-> rlp.encode([40, 1, couponitemlist])
-0xf10201eed63187636f75706f6e3101833132338365746383657463d63187636f75706f6e3201833435368365746383657463
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xf10101eed63187636f75706f6e3101833132338365746383657463d63187636f75706f6e3201833435368365746383657463"
-})
+// Get SCT rlp encoded string
+// [itmes]: Items
+> debug.getSCTRlp({"sctType": "0x28", "method": "0x1", "items": [{"type": "1", "name": "coupon1", "point": "0x1", "groupID": "xxx", "couponID": "123", "description": "etc"}, {"type": "2", "name": "coupon2", "cpoint": "0x1", "groupID": "xxx", "couponID": "456", "description": "etc"}]})
+// Result
+"0xf12801eed63187636f75706f6e3101837878788331323383657463d63287636f75706f6e3201837878788334353683657463"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x152461a4284a938104ec", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xf12801eed63187636f75706f6e3101837878788331323383657463d63287636f75706f6e3201837878788334353683657463"})
+// Result
+"0xd5a9cbda4ea82c39dbe2c40c620ada6178130e9bc4ba2929645d7f63f8b23001"
 ```
 
 ### SCT40_TRANSFER
@@ -919,19 +1157,21 @@ SCT40 coupon Item transfer. `(Authorization: all)`
 -  Type : 40
 -  Method : 2
 -  Parameters :
-    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
+    1. `To`: `DATA`, 10 Bytes - address to receive sct40 item.
     2. `Index`: `QUANTITY` - index transferred in sct40 item.
 
 #### Example
 
 ```javascript
-> rlp.encode([40, 2, [
-    0x00000000000000000002, 1
-]])
-0xcf0202cc8a0000000000000000000201
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xcf0202cc8a0000000000000000000201"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x28", "method": "0x2", "to": "0x00020000000000040002", "index": "0x1"})
+// Result
+"0xcf2802cc8a0002000000000004000201"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x2", "type": "0x1", "input": "0xcf2802cc8a0002000000000004000201"})
+// Result
+"0xe2fe1d2898431fa45d90db6b6c80dab8f192e3dd302e99466921312bc94cb191"
 ```
 
 ### SCT40_TRANSFER_FROM
@@ -941,19 +1181,21 @@ Send a delegated coupon item via APPROVE `(Authorization: all)`
 -  Method : 3
 -  Parameters :
     1. `From`: `DATA`, 10 Bytes - address of the from.
-    2. `To`: `DATA`, 10 Bytes - address of the receiver.
+    2. `To`: `DATA`, 10 Bytes - address to receive sct40 token.
     3. `Index`: `QUANTITY` - index transferred in sct40 item.
 
 #### Example
 
 ```javascript
-> rlp.encode([40, 3, [
-    0x00000000000000000001, 0x00000000000000000003, 1
-]])
-0xdc8002038a000000000000000000018a000000000000000000038201
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xdc8002038a000000000000000000018a000000000000000000038201"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x28", "method": "0x3", "from": "0x00020000000000050002", "to": "0x00020000000000040002", "index": "0x1"})
+// Result
+"0xda2803d78a000200000000000500028a0002000000000004000201"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xda2803d78a000200000000000400028a0002000000000005000201"})
+// Result
+"0x957e00b8c7807c7482a62cedd9b24fd950c23a4002d97155499b099461f0c0ce"
 ```
 
 ### SCT40_APPROVE
@@ -962,19 +1204,21 @@ Delegate some item to other symid `(Authorization: all)`
 -  Type : 40
 -  Method : 4
 -  Parameters :
-    1. `Spender`: `DATA`, 10 Bytes - address of the spender.
+    1. `To`: `DATA`, 10 Bytes - address of the spender.
     2. `Index`: `QUANTITY` - index transferred in sct40 item.
 
 #### Example
 
 ```javascript
-> rlp.encode([40, 4, [
-    0x00000000000000000002, 1
-]])
-0xd18002048a000000000000000000028201
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18003ce8a000000000000000000028201"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x28", "method": "0x4", "to": "0x00020000000000040002", "index": "0x1"})
+// Result
+"0xcf2804cc8a0002000000000004000201"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x4", "type": "0x1", "input": "0xcf2804cc8a0002000000000004000201"})
+// Result
+"0x64ea37a2061dd97ae26141c618aee47d6d3b86d574ce06ead8b05c4ffa939c24"
 ```
 
 ### SCT40_COUPON_USE
@@ -988,11 +1232,15 @@ SCT40 coupon item use `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
-> rlp.encode([40, 5, [1]])
-0xc40205c101
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc40105c101"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x28", "method": "0x5", "index": "0x1"})
+// Result
+"0xc42805c101"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x5", "type": "0x1", "input": "0xc42805c101"})
+// Result
+"0xedfe1064f63209e87b5a4f96aff1c0b39ab5b28eaa058295a04bd23c6ecd2d5e"
 ```
 
 ### SCT40_COUPON_PAUSE
@@ -1001,16 +1249,20 @@ SCT40 coupon item pause `(Authorization: owner, creator)`
 - Type : 40
 - Method : 6
 - Parameters :
-    1. `Index`: `QUANTITY` - index unpause in sct30 item.
+    1. `Index`: `QUANTITY` - index unpause in sct40 item.
 
 #### Example
 
 ```javascript
-> rlp.encode([40, 6, [1]])
-0xc40206c101
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc40106c101"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x28", "method": "0x6", "index": "0x1"})
+// Result
+"0xc42806c101"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x6", "type": "0x1", "input": "0xc42806c101"})
+// Result
+"0xa67abde6d8892a8769d1177197851fa436650cff9b21b914ec42892723e8dc40"
 ```
 
 ### SCT40_COUPON_UNPAUSE
@@ -1019,16 +1271,20 @@ SCT40 coupon item unpause `(Authorization: owner, creator)`
 - Type : 40
 - Method : 7
 - Parameters :
-    1. `Index`: `QUANTITY` - index unpause in sct30 item.
+    1. `Index`: `QUANTITY` - index unpause in sct40 item.
 
 #### Example
 
 ```javascript
-> rlp.encode([40, 6, [1]])
-0xc40207c101
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc40106c101"
-})
+// Get SCT rlp encoded string
+> debug.getSCTRlp({"sctType": "0x28", "method": "0x7", "index": "0x1"})
+// Result
+"0xc42807c101"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x7", "type": "0x1", "input": "0xc42807c101"})
+// Result
+"0x58734cb968e4becaec3d64ee78b2c659dafd40baeefda0fc1dbedc8f7ae556ac"
 ```
 
 ### SCT40_TRANSFER_OWNER
@@ -1037,14 +1293,19 @@ change owner permissions `(Authorization: owner, creator)`
 - Type : 40
 - Method : 8
 - Parameters : 
-    1. `OwnerSymId`: `DATA`, 10 Bytes - address of the contract owner
+    1. `To`: `DATA`, 10 Bytes - address to be the contract owner
 
 #### Example
 
 ```javascript
-> rlp.encode([40, 8, []])
-0xc38007c0
-sym.sendTransaction({
-   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38009c0"
-})
+// Get SCT rlp encoded string
+// [from]: OwnerSymId
+> debug.getSCTRlp({"sctType": "0x28", "method": "0x8", "to": "0x00020000000000060002"})
+// Result
+"0xce2808cb8a00020000000000060002"
+
+// Send SCT Transaction
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x8", "type": "0x1", "input": "0xce2808cb8a00020000000000060002"})
+// Result
+"0x9c82fbb3f9072241e20782122b6b9113020e4d3c8cea37127371085f4126fca4"
 ```
