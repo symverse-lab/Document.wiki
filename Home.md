@@ -40,12 +40,6 @@ Welcome to the Symverse Official Wiki page!
 
 ## SDK 
 -  SCT20
-   - SCT20 Guide
-      (
-         pdf
-         [eng](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide.pdf),
-         [kor](https://github.com/symverse-lab/Document/wiki/sdk/SCT20_Guide-KOR.pdf) 
-      )
    - [SCT20 Sample Project](https://github.com/symverse-lab/sct20SampleProject)
 
 -  SymWallet
