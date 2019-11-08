@@ -57,8 +57,12 @@ Gas
 ===
 The fixed value of ‘gasPrice’ is 1,000,000,000 (0x‭‭3B9ACA00‬) Hug
 
-gas = base_gas + (number of none-zero-byte)*68 + (number of zero-byte)*4 + contract_operation_gas
-
+```
+gas = base_gas
+    + (number of none-zero-byte)*68 
+    + (number of zero-byte)*4 
+    + contract_operation_gas
+```
 -   base_gas
     - Smart contract or SCT creation('to' is nil): 53000(0xCF08)
     - Otherwise: 21000(0x5208)
