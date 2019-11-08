@@ -59,8 +59,8 @@ fixed value of ‘gasPrice’ is 1,000,000,000 (0x‭‭3B9ACA00‬) Hug
 -   base_gas
     -   Remit transaction: 21000 (0x5208) 
     -   Smart contract transaction: 53000 (0xCF08) 
-    -   SCT (Symverse Contract Template) transaction : 53000 (0xCF08) 
-    -   Deposit transaction : 21000 (0x5208) 
+    -   SCT (Symverse Contract Template) transaction : 21000. [see](https://github.com/symverse-lab/Document/wiki/SCT#sct-function-and-gas)
+    -   Deposit transaction : 21000 
 
 -   gas = base_gas + (number of none-zero-byte)*68 + (number of zero-byte)*4
 
