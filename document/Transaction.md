@@ -49,11 +49,20 @@ Transaction data
 -   ‘workNodes’ should be included in the transaction by wallet before it is signed. If this is not specified, it will be set from symbase of node by default.
 -   ‘nonce’ will be automatically increased ‘1’ from last state of account, when it is not specified.
 -   ‘type’, ‘gas’, ‘gasPrice’, ‘value’, and ‘workNodes’ will be default value, when it is not specified.
--   default value of ‘gas’ is 21000 (0x5208) 
--   fixed value of ‘gasPrice’ is 10,000,000,000 (0x‭02540BE400‬) Hug
 
 ※ Reference
 -    [Ethereum RLP](https://github.com/ethereum/wiki/wiki/RLP)
+
+Gas
+===
+fixed value of ‘gasPrice’ is 1,000,000,000 (0x‭‭3B9ACA00‬) Hug
+-   base_gas
+    -   Remit transaction: 21000 (0x5208) 
+    -   Smart contract transaction: 53000 (0xCF08) 
+    -   SCT (Symverse Contract Template) transaction : 53000 (0xCF08) 
+    -   Deposit transaction : 21000 (0x5208) 
+
+-   gas = base_gas + (number of none-zero-byte)*68 + (number of zero-byte)*4
 
 
 Signing Process
