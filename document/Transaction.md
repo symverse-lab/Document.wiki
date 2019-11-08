@@ -51,19 +51,23 @@ Transaction data
 -   ‘type’, ‘gas’, ‘gasPrice’, ‘value’, and ‘workNodes’ will be default value, when it is not specified.
 
 ※ Reference
--    [Ethereum RLP](https://github.com/ethereum/wiki/wiki/RLP)
+-   [Ethereum RLP](https://github.com/ethereum/wiki/wiki/RLP)
 
 Gas
 ===
 The fixed value of ‘gasPrice’ is 1,000,000,000 (0x‭‭3B9ACA00‬) Hug
+
+gas = base_gas + (number of none-zero-byte)*68 + (number of zero-byte)*4 + contract_operation_gas
+
 -   base_gas
-    -   Remit transaction: 21000 (0x5208) 
-    -   Smart contract transaction: 53000 (0xCF08) 
-    -   SCT (Symverse Contract Template) transaction : 21000. [SCT Function and Gas](https://github.com/symverse-lab/Document/wiki/SCT#sct-function-and-gas)
-    -   Deposit transaction : 21000 
+    - Smart contract or SCT creation('to' is nil): 53000(0xCF08)
+    - Otherwise: 21000(0x5208)
+-   contract_operation_gas
+    - The gas paid for creating or running Smart contract or SCT. This follows gas table.
+    - This is zero when the transaction is not for contract.
 
--   gas = base_gas + (number of none-zero-byte)*68 + (number of zero-byte)*4
-
+※ Reference
+-   [SCT Function and Gas](https://github.com/symverse-lab/Document/wiki/SCT#sct-function-and-gas)
 
 Signing Process
 ===============================
