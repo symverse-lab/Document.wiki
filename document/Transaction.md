@@ -55,7 +55,7 @@ Transaction data
 
 Gas
 ===
-fixed value of ‘gasPrice’ is 1,000,000,000 (0x‭‭3B9ACA00‬) Hug
+The fixed value of ‘gasPrice’ is 1,000,000,000 (0x‭‭3B9ACA00‬) Hug
 -   base_gas
     -   Remit transaction: 21000 (0x5208) 
     -   Smart contract transaction: 53000 (0xCF08) 
