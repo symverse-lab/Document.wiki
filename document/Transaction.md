@@ -98,13 +98,13 @@ value means initial value in given data type. The default value of array such as
 Type ‘0’ - General transaction
 ===============================
 
--   When ‘type’ is zero(0), it indicates remit transaction compatible with Ethereum. If ‘type’ is not specified, the transaction will be general transaction by default.
+When ‘type’ is zero(0), it indicates remit transaction compatible with Ethereum. If ‘type’ is not specified, the transaction will be general transaction by default.
 
--   If ‘to’ is nil, it is a smart contract creation. Otherwise it is general transaction or contract call.
+If ‘to’ is nil, it is a smart contract creation. Otherwise it is general transaction or contract call.
 
--   ‘input’ is mandatory for contract creation or contract call.
+The ‘input’ is mandatory for contract creation or contract call.
 
--   In case of contract call, ‘to’ should be contract address.
+In case of contract call, ‘to’ should be contract address.
 
 -   Remit transaction parameters
 
@@ -197,17 +197,17 @@ After creating the format, input `RLP encoding` value into `input`.
 Type ‘2’ - Deposit transaction
 ==============================
 
--   When ‘type’ is 2, it indicates deposit operation.
+When ‘type’ is 2, it indicates deposit operation.
 
--   If ‘to’ is nil, it is deposit set. Otherwise it is deposit restoration.
+If ‘to’ is nil, it is deposit set. Otherwise it is deposit restoration.
 
--   ‘value’ is amount of deposit for deposit set transaction.
+The ‘value’ is amount of deposit for deposit set transaction.
 
--   ‘from’ and ‘to’ should be same for deposit restoration transaction.
+The ‘from’ and the ‘to’ should be same for deposit restoration transaction.
 
--   In case of deposit set, deposit will be added to amount of the account state.
+In case of deposit set, deposit will be added to amount of the account state.
 
--   In case of deposit restoration, the deposit amount of the account state will be cleared, except for that the account is acting as Warrant node, or the role of account is CA or Oraclizer.
+In case of deposit restoration, the deposit amount of the account state will be cleared, except for that the account is acting as Warrant node, or the role of account is CA or Oraclizer.
 
 -   Parameters
 
