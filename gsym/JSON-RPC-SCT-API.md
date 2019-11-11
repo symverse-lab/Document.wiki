@@ -2,9 +2,7 @@
 
 [SCT Introduction](https://github.com/symverse-lab/Document/wiki/SCT) 
 
-[Transaction](https://github.com/symverse-lab/Document/wiki/Transaction) 
-
-[JSON-RPC 2.0](https://www.jsonrpc.org/specification)
+[SCT Transaction](https://github.com/symverse-lab/Document/wiki/Transaction#type-1---sct-transaction) 
 
 ## Enabling the SCT(Symverse Contract Template) APIs
 
@@ -23,13 +21,36 @@ For example: `gsym --ipcapi sct --rpcapi sct --wsapi sct --ws --rpc`
 The HTTP RPC interface must be explicitly enabled using the `--rpc` flag.
 
 ## SCT APIs Format
-[SCT Transaction](https://github.com/symverse-lab/Document/wiki/Transaction#type-1---sct-transaction) 
+
+The information of the SCT is recorded and operated in the main block and station state through the trans- action.
+If `To = null`, SCT Create, when you execute SCT Method, insert` To = $ {SCT Address} `and call Transaction.
+
+* to - When `To = null` SCT Create, when executing SCT Method ` To = $ {SCT Address} `
+* type - `" 0x1 "` // means SCT processing Transcation
+* input(data) - input (data) - format data for SCT Run or Create
+
+In SCT processing, `input` fomart data has the following format. Invokes the SCT API through a set of Type, method, and Parameter.
+Please check the contents of each SCT format below.
+
+` [ ${Type}, ${Method}, ${Parameter} ]`
+
+* **Type** - It means Type to be processed among SCT 20/21/30/40.
+* **Method** - Method corresponding to SCT Type.
+* **Parameter** - Parameter corresponding to SCT Type.
+
+After creating the format, input `RLP encoding` value into` input`.
+
+- [RLP](https://github.com/ethereum/wiki/wiki/RLP)
+
+``` input = rlp.encode[ ${Type}, ${Method}, ${Parameter} ]```
+
+* SCT call APIs refer to RPC APIs Docs [[RPC APIs] (https://github.com/ethereum/wiki/wiki/JSON-RPC#)]
 
 ## SCT RLP API Format [debug API]
 
 `debug_getSCTRlp` API is debugging api to validate the rlp encoded string. It's parameter is configured with following:
 
-* `sctType` : `Hex(Int)` - Type to be processed among SCT 20/21/30/40.
+* `type` : `Hex(Int)` - Type to be processed among SCT 20/21/30/40.
 * `method` : `Hex(Uint64)` - Method corresponding to SCT Type.
 * `name` : `string` - Name is about token name to be created.
 * `symbol` : `string` - Symbol is about toke symbol to be created
@@ -63,18 +84,19 @@ Contracts APIs based on SCT Type and Method.
 - `SCT30`: Contract template that implements the interface of ERC721.
 - `SCT40`: SCT30 based coupon contract template.
 
-| [SCT20](#sct20)                                   | [SCT30](#sct30)                               | [SCT40](#sct40)                               |
-| :------------------------------------------------ | :------------------------------------------   | --------------------------------------------- |
-| [SCT20_CREATE](#sct20_create)                     | [SCT30_CREATE](#sct30_create)                 | [SCT40_CREATE](#sct40_create)                 |
-| [SCT20_TRANSFER](#sct20_transfer)                 | [SCT30_TRANSFER](#sct30_transfer)             | [SCT40_TRANSFER](#sct40_transfer)             |
-| [SCT20_TRANSFER_FROM](#sct20_transfer_from)       | [SCT30_TRANSFER_FROM](#sct30_transfer_from)   | [SCT40_TRANSFER_FROM](#sct40_transfer_from)   |
-| [SCT20_APPROVE](#sct20_approve)                   | [SCT30_APPROVE](#sct30_approve)               | [SCT40_APPROVE](#sct40_approve)               |
-| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner)     | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner) |
-| [SCT20_MINT](#sct20_mint)                         | [SCT30_CREATE_ITEM](#sct30_create_item)       | [SCT40_CREATE_COUPON](#sct40_create_coupon)   |
-| [SCT20_PAUSE](#sct20_pause)                       | [SCT30_ITEM_PAUSE](#sct30_item_pause)         | [SCT40_COUPON_PAUSE](#sct40_coupon_pause)     |
-| [SCT20_UNPAUSE](#sct20_unpause)                   | [SCT30_ITEM_UNPAUSE](#sct30_item_unpause)     | [SCT40_COUPON_UNPAUSE](#sct40_coupon_unpause) |
-| [SCT20_BURN](#sct20_burn)                         |                                               | [SCT40_COUPON_USE](#sct40_coupon_use)         |
-| [SCT20_DECREASE_APPROVE](#sct20_decrease_approve) |                                               |                                               |
+| [SCT20](#sct20)                                   | [SCT30](#sct30)                             | [SCT40](#sct40)                               |
+| :------------------------------------------------ | :------------------------------------------ | --------------------------------------------- |
+| [SCT20_CREATE](#sct20_create)                     | [SCT30_CREATE](#sct30_create)               | [SCT40_CREATE](#sct40_create)                 |
+| [SCT20_TRANSFER](#sct20_transfer)                 | [SCT30_CREATE_ITEM](#sct30_create_item)     | [SCT40_CREATE_COUPON](#sct40_create_coupon)   |
+| [SCT20_TRANSFER_FROM](#sct20_transfer_from)       | [SCT30_TRANSFER](#sct30_transfer)           | [SCT40_TRANSFER](#sct40_transfer)             |
+| [SCT20_APPROVE](#sct20_approve)                   | [SCT30_TRANSFER_FROM](#sct30_transfer_from) | [SCT40_TRANSFER_FROM](#sct40_transfer_from)   |
+| [SCT20_DECREASE_APPROVE](#sct20_decrease_approve) | [SCT30_APPROVE](#sct30_approve)             | [SCT40_APPROVE](#sct40_approve)               |
+| [SCT20_MINT](#sct20_mint)                         | [SCT30_ITEM_PAUSE](#sct30_item_pause)       | [SCT40_COUPON_USE](#sct40_coupon_use)         |
+| [SCT20_BURN](#sct20_burn)                         | [SCT30_ITEM_UNPAUSE](#sct30_item_unpause)   | [SCT40_COUPON_PAUSE](#sct40_coupon_pause)     |
+| [SCT20_PAUSE](#sct20_pause)                       |                                             | [SCT40_COUPON_UNPAUSE](#sct40_coupon_unpause) |
+| [SCT20_UNPAUSE](#sct20_unpause)                   |                                             |                                               |
+
+| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner)         | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner)                                                                    
 
 | [SCT21](#sct21)                                      
 | :--------------------------------                    
@@ -116,13 +138,17 @@ Create an SCT20 contract.
 #### Example
 
 ```javascript
+// Create SCT20 Token whose name is "SymToken" and 
+// symbol is "STK" and 
+// total supply is 100 * 10^18 STK (="0x56bc75e2d63100000") and 
+// contract owner is "0x00020000000000070002"
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x14", "method": "0x0", "name": "SymToken", "symbol": "STK", "amount": "0x2540be400", "owner": "0x00020000000000070002"})
+> debug.getSCTRlp({"type": "0x14", "method": "0x0", "params": {"name": "SymToken", "symbol": "STK", "amount": "0x56bc75e2d63100000", "owner": "0x00020000000000070002"}})
 // Result: RLP encoded SCT data
-"0xe11480de8853796d546f6b656e8353544b8502540be4008a00020000000000070002"
+"0xe51480e28853796d546f6b656e8353544b89056bc75e2d631000008a00020000000000070002"
 
 // Send SCT Transaction
-sym.sendTransaction({"from": "0x00020000000000070002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xe11480de8853796d546f6b656e8353544b8502540be4008a00020000000000070002"})
+sym.sendTransaction({"from": "0x00020000000000070002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xe51480e28853796d546f6b656e8353544b89056bc75e2d631000008a00020000000000070002"})
 // Result: Transaction Hash
 "0xa90be0a11140b1fb2e5e11f4c3702791dc4467f6e2a3616b261ca45107faadb9"
 
@@ -141,7 +167,7 @@ sct.getContract("0xeda14153a4cb151daeae")
   owner: "0x00020000000000070002",
   state: "active",
   symbol: "STK",
-  total: "0x2540be400",
+  total: "0x56bc75e2d63100000",
   type: "sct20"
 }
 ```
@@ -158,13 +184,14 @@ Ownership token transfer capability `(Authorization: all)`
 #### Example
 
 ```javascript
+// Transfer 50 * 10^18 STK (="0x2b5e3af16b1880000") token created from above example to "0x00020000000000060002"
 // Get SCT rlp encoded string
-> debug.getSCTRlp({ "sctType": "0x14", "method": "0x1",	"to": "0x00020000000000060002", "amount":"0x1f4"})
+> debug.getSCTRlp({"type": "0x14", "method": "0x1", "params": {"to": "0x00020000000000060002", "amount":"0x2b5e3af16b1880000"}})
 // Result
-"0xd11401ce8a000200000000000600028201f4"
+"0xd81401d58a000200000000000600028902b5e3af16b1880000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xd11401ce8a000200000000000600028201f4"})
+sym.sendTransaction({"from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xd81401d58a000200000000000600028902b5e3af16b1880000"})
 // Result
 "0x39bd90c419da2114fca9b61bdd6287b29545a39f2e53ac3c1e4fae1dc9ac1c32"
 
@@ -172,11 +199,11 @@ sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151
 // Get token holder's balance
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 {
-  balance: "0x2540be20c‬"
+  balance: "0x2b5e3af16b1880000‬"
 }
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000060002")
 { 
-  balance: "0x1f4"
+  balance: "0x2b5e3af16b1880000"
 }
 ```
 
@@ -194,23 +221,25 @@ Send a delegated token via APPROVE `(Authorization: all)`
 
 ```javascript
 // <Pre-setting: Approve>
+// Approve 1 * 10^18 STK(="0xde0b6b3a7640000") to "0x00020000000000060002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({ "sctType": "0x14", "method": "0x3", "to": "0x00020000000000060002", "amount":"0x5dc"})
+> debug.getSCTRlp({ "type": "0x14", "method": "0x3", "params": {"to": "0x00020000000000060002", "amount":"0xde0b6b3a7640000"}})
 // Result
-"0xd11403ce8a000200000000000600028205dc"
+"0xd71403d48a00020000000000060002880de0b6b3a7640000"
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd11403ce8a000200000000000600028205dc"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd71403d48a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0xafa11d55043ec1c85b100fd52cfe8b4127129224d8171d5a3fe995190480349d"
 
 // <Tranfer From>
+// Transfer 1 * 10^18 STK(="0xde0b6b3a7640000") from "0x00020000000000070002" to "0x00020000000000060002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({ "sctType": "0x14", "method": "0x2", "from": "0x00020000000000060002", "to": "0x00020000000000070002", "amount":"0x5dc"})
+> debug.getSCTRlp({ "type": "0x14", "method": "0x2", "params": {"from": "0x00020000000000070002", "to": "0x00020000000000060002", "amount":"0xde0b6b3a7640000"}})
 // Result
-"0xdc1402d98a000200000000000600028a000200000000000700028201f4"
+"0xe21402df8a000200000000000700028a00020000000000060002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xdc1402d98a000200000000000600028a000200000000000700028205dc"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xe21402df8a000200000000000700028a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0x6ddb04417211b33776c15e5921a280bf27d1c1c96ffe967988e621d68125c5ee"
 
@@ -220,7 +249,7 @@ sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0xeda14153a4cb151
 // Get Approved receiver account's allowance
 > sct.getAllowance("0xeda14153a4cb151daeae","0x00020000000000070002","0x00020000000000060002")
 { 
-  balance: "0x5dc"
+  balance: "0xde0b6b3a7640000"
 }
 // Get Approved receiver account's balance
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000060002")
@@ -230,7 +259,7 @@ sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0xeda14153a4cb151
 // Get token holder's balance
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 { 
-  balance: "0x2540be400"‬
+  balance: "0x2b5e3af16b1880000"‬
 }
 // After Transfer From
 // Get Approved receiver account's allowance
@@ -241,12 +270,12 @@ sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0xeda14153a4cb151
 // Get Approved receiver account's balance
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000060002")
 { 
-  balance: "0x5dc"
+  balance: "0xde0b6b3a7640000"
 }
 // Get Token holder's balance
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 { 
-  balance: "0x2540bde24"
+  balance: "0x2a802f8630a240000"
 }
 ```
 
@@ -262,13 +291,14 @@ Delegate some tokens to other users `(Authorization: all)`
 #### Example
 
 ```javascript
+// Approve 1 * 10^18 STK(="0xde0b6b3a7640000") to "0x00020000000000060002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({ "sctType": "0x14", "method": "0x3", "to": "0x00020000000000060002", "amount":"0x5dc"})
+> debug.getSCTRlp({ "type": "0x14", "method": "0x3", "params": {"to": "0x00020000000000060002", "amount":"0xde0b6b3a7640000"}})
 // Result
-"0xd11403ce8a000200000000000600028205dc"
+"0xd71403d48a00020000000000060002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd11403ce8a000200000000000600028205dc"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd71403d48a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0xafa11d55043ec1c85b100fd52cfe8b4127129224d8171d5a3fe995190480349d"
 
@@ -276,7 +306,7 @@ sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151
 // Get Approved receiver account's allowance
 > sct.getAllowance("0xeda14153a4cb151daeae","0x00020000000000070002","0x00020000000000060002")
 { 
-  balance: "0x5dc"
+  balance: "0xde0b6b3a7640000"
 }
 ```
 
@@ -292,13 +322,14 @@ Decrease the amount of tokens that an owner allowed to a spender.  `(Authorizati
 #### Example
 
 ```javascript
+// Decrease approve 1 * 10^18 STK(="0xde0b6b3a7640000") to "0x00020000000000060002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({ "sctType": "0x14", "method": "0x4", "to": "0x00020000000000060002", "amount":"0x5dc"})
+> debug.getSCTRlp({ "type": "0x14", "method": "0x4", "params": {"to": "0x00020000000000060002", "amount":"0xde0b6b3a7640000"}})
 // Result
-"0xd11404ce8a000200000000000600028205dc"
+"0xd71404d48a00020000000000060002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x4", "type": "0x1", "input": "0xd11404ce8a000200000000000600028205dc"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x4", "type": "0x1", "input": "0xd71404d48a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0x8bf97d0a2582fc5bbc7e4fd2ea69d1585cac0fe61d88350c847627f5b06c754a"
 
@@ -322,13 +353,14 @@ Token amount mint `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Issue 1 * 10^18 STK (="0xde0b6b3a7640000") to "0x00020000000000070002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({ "sctType": "0x14", "method": "0x5", "to": "0x00020000000000070002", "amount":"0x1f4"})
+> debug.getSCTRlp({ "type": "0x14", "method": "0x5", "params": {"to": "0x00020000000000070002", "amount":"0xde0b6b3a7640000"}})
 // Result
-"0xd11405ce8a000200000000000700028201f4"
+"0xd71405d48a00020000000000070002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x5", "type": "0x1", "input": "0xd11405ce8a000200000000000700028201f4"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x5", "type": "0x1", "input": "0xd71405d48a00020000000000070002880de0b6b3a7640000"})
 // Result
 "0x042bf7bdd76a2a2832429b5904e3f152b35ec55b5368a880a93ebae9ad63e8e6"
 
@@ -336,12 +368,12 @@ sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151
 // Before Mint
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 {
-  balance: "0x2540bde24"
+  balance: "0x2a802f8630a240000"
 }
 // After Mint
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 {
-  balance: "0x2540be018‬"
+  balance: "0x2b5e3af16b1880000"
 }
 ```
 
@@ -351,19 +383,20 @@ Token amount burn `(Authorization: owner, creator)`
 - Type : 20
 - Method : 6
 - Parameters :
-    1. `To`: `DATA`, 10 Bytes - address to remove sct20 token.
+    1. `From`: `DATA`, 10 Bytes - address to remove sct20 token.
     2. `Amount`: `QUANTITY` - amount to remove sct20 token.
 
 #### Example
 
 ```javascript
+// Remove 1 * 10^18 STK (="0xde0b6b3a7640000") from "0x00020000000000070002"'s balance.
 // Get SCT rlp encoded string
-> debug.getSCTRlp({ "sctType": "0x14", "method": "0x6", "to": "0x00020000000000070002", "amount":"0x1f4"})
+> debug.getSCTRlp({ "type": "0x14", "method": "0x6", "params": {"from": "0x00020000000000070002", "amount":"0xde0b6b3a7640000"}})
 // Result
-"0xd11406ce8a000200000000000700028201f4"
+"0xd71406d48a00020000000000070002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x6", "type": "0x1", "input": "0xd11406ce8a000200000000000700028201f4"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x6", "type": "0x1", "input": "0xd71406d48a00020000000000070002880de0b6b3a7640000"})
 // Result
 "0x29e18e05ffd2a75aba4966542c6088e3128d26b10ea68821b86fb4cca537809b"
 
@@ -371,12 +404,12 @@ sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151
 // Before Burn
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 {
-  balance: "0x2540be018‬"
+  balance: "0x2b5e3af16b1880000‬"
 }
 // After Burn
 > sct.getContractAccount("0xeda14153a4cb151daeae","0x00020000000000070002")
 {
-  balance: "0x2540bde24"
+  balance: "0x2a802f8630a240000"
 }
 ```
 
@@ -391,7 +424,7 @@ Pause the sct20 transaction `(Authorization: owner, creator)`
 
 ```javascript
 // Get SCT rlp encoded string
-> debug.getSCTRlp({ "sctType": "0x14", "method": "0x7"})
+> debug.getSCTRlp({ "type": "0x14", "method": "0x7"})
 // Result
 "0xc31407c0"
 
@@ -412,12 +445,12 @@ Unpause the sct20 transaction `(Authorization: owner, creator)`
 
 ```javascript
 // Get SCT rlp encoded string
-> debug.getSCTRlp({ "sctType": "0x14", "method": "0x8"})
+> debug.getSCTRlp({"type": "0x14", "method": "0x8"})
 // Result
 "0xc31408c0"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x8", "type": "0x1", "input": "0xc31408c0"})
+sym.sendTransaction({"from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x8", "type": "0x1", "input": "0xc31408c0"})
 // Result
 "0xa7c27b6375ed8379d022453ab5305dd27a5b7ad9c8f88e4592b983357654eeb1"
 ```
@@ -433,8 +466,9 @@ change owner permissions `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Transfer contract ownership to "0x00020000000000060002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x14", "method": "0x9", "to": "0x00020000000000060002"})
+> debug.getSCTRlp({"type": "0x14", "method": "0x9", "params": {"to": "0x00020000000000060002"}})
 // Result
 "0xce1409cb8a00020000000000060002"
 
@@ -463,20 +497,25 @@ Create an SCT21 contract.
 -  Parameters :
     1. `Name`: `STRING` - Contract(Token) Name
     2. `Symbol`: `STRING` - Contract(Token) Symbol
-    3. `Amount`: `QUANTITY` - Total Supply
-    4. `LockAmount`: `QUANTITY` - Total Lock Supply
+    3. `Amount`: `QUANTITY` - Total supply
+    4. `LockAmount`: `QUANTITY` - Locked amount
     5. `Owner`: `DATA`, 10 Bytes - address of the contract owner
 
 #### Example
 
 ```javascript
+// Create SCT21 Token whose name is "SymToken" and 
+// symbol is "STK" and 
+// total supply is 100 * 10^18 STK (="0x56bc75e2d63100000") and 
+// locked amount is 100 * 10^18 STK (="0x56bc75e2d63100000") and 
+// contract owner is "0x00020000000000060002"
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0x0", "name": "SymToken", "symbol": "STK", "amount": "0x2540be400", "lockAmount": "0x15B3", "owner": "0x00020000000000060002"})
+> debug.getSCTRlp({"type": "0x15", "method": "0x0", "params": {"name": "SymToken", "symbol": "STK", "amount": "0x56bc75e2d63100000", "lockAmount": "0x56bc75e2d63100000", "owner": "0x00020000000000060002"}})
 // Result: RLP encoded SCT data
-"0xe41580e18853796d546f6b656e8353544b8502540be4008215b38a00020000000000060002"
+"0xef1580ec8853796d546f6b656e8353544b89056bc75e2d6310000089056bc75e2d631000008a00020000000000060002"
 
 // Send SCT Transaction
-sym.sendTransaction({"from": "0x00020000000000060002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xe41580e18853796d546f6b656e8353544b8502540be4008215b38a00020000000000060002"})
+sym.sendTransaction({"from": "0x00020000000000060002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xef1580ec8853796d546f6b656e8353544b89056bc75e2d6310000089056bc75e2d631000008a00020000000000060002"})
 // Result: Transaction Hash
 "0xc821c83439f0000f4dd83f98b2d097c21a108ddf6b2031b918cd7da8c4ddd432"
 
@@ -491,12 +530,12 @@ sct.getContract("0x32731dbab5dc4134790c")
 // Result: Contract information created with SCT20 create method.
 { 
   creator: "0x00020000000000060002",
-  lock: "0x15b3",
+  lock: "0x56bc75e2d63100000",
   name: "SymToken",
   owner: "0x00020000000000060002",
   state: "active",
   symbol: "STK",
-  total: "0x2540be400‬",
+  total: "0x56bc75e2d63100000‬",
   type: "sct21"
 }
 ```
@@ -513,13 +552,14 @@ Ownership token transfer capability `(Authorization: all)`
 #### Example
 
 ```javascript
+// Transfer 50 * 10^18 STK (="0x2b5e3af16b1880000") token created from above example to "0x00020000000000050002"
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0x1", "to": "0x00020000000000050002", "amount": "0x1f4"})
+> debug.getSCTRlp({"type": "0x15", "method": "0x1", "params": {"to": "0x00020000000000050002", "amount": "0x2b5e3af16b1880000"}})
 // Result
-"0xd11501ce8a000200000000000500028201f4"
+"0xd81501d58a000200000000000500028902b5e3af16b1880000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xd11501ce8a000200000000000500028201f4"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xd81501d58a000200000000000500028902b5e3af16b1880000"})
 // Result
 "0xf4d15813040b80c260dafdd8c1037ad7156dc3cb7349c193bec46ad67c212a57"
 ```
@@ -537,13 +577,14 @@ Send a delegated token via APPROVE `(Authorization: all)`
 #### Example
 
 ```javascript
+// Transfer 1 * 10^18 STK(="0xde0b6b3a7640000") from "0x00020000000000060002" to "0x00020000000000050002". (from address should be preceded approve. Refer to SCT20 Transfer From example.)
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0x2", "from": "0x00020000000000060002", "to": "0x00020000000000050002", "amount": "0x1f4"})
+> debug.getSCTRlp({"type": "0x15", "method": "0x2", "params": {"from": "0x00020000000000060002", "to": "0x00020000000000050002", "amount": "0xde0b6b3a7640000"}})
 // Result
-"0xdc1501d98a000200000000000600028a000200000000000600028201f4"
+"0xe21502df8a000200000000000600028a00020000000000050002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x2", "type": "0x1", "input": "0xdc1501d98a000200000000000500028a000200000000000400028201f4"})
+sym.sendTransaction({"from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x2", "type": "0x1", "input": "0xe21502df8a000200000000000600028a00020000000000050002880de0b6b3a7640000"})
 // Result
 "0x5c65b7e678423611fa19f13bb333d1c8cd2152ede2fcb94f83da72d3c4a88d1c"
 ```
@@ -560,13 +601,14 @@ Delegate some tokens to other users `(Authorization: all)`
 #### Example
 
 ```javascript
+// Approve 1 * 10^18 STK(="0xde0b6b3a7640000") to "0x00020000000000050002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0x3", "to": "0x00020000000000050002", "amount": "0x5dc"})
+> debug.getSCTRlp({"type": "0x15", "method": "0x3", "params": {"to": "0x00020000000000050002", "amount": "0xde0b6b3a7640000"}})
 // Result
-"0xd11502ce8a000200000000000500028205dc"
+"0xd71503d48a00020000000000050002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd11502ce8a000200000000000500028205dc"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd71503d48a00020000000000050002880de0b6b3a7640000"})
 // Result
 "0x635fadbec85b1ca7368cb32d48832d0a58935f121900a4d052e032e8e2634b1b"
 ```
@@ -583,13 +625,14 @@ Decrease the amount of tokens that an owner allowed to a spender. `(Authorizatio
 #### Example
 
 ```javascript
+// Decrease approve 1 * 10^18 STK(="0xde0b6b3a7640000") to "0x00020000000000050002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0x4", "to": "0x00020000000000050002", "amount": "0x5dc"})
+> debug.getSCTRlp({"type": "0x15", "method": "0x4", "params": {"to": "0x00020000000000050002", "amount": "0xde0b6b3a7640000"}})
 // Result
-"0xd11504ce8a000200000000000500028205dc"
+"0xd71504d48a00020000000000050002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x4", "type": "0x1", "input": "0xd11504ce8a000200000000000500028205dc"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x4", "type": "0x1", "input": "0xd71504d48a00020000000000050002880de0b6b3a7640000"})
 // Result
 "0x24e0ddc8e56060161448e1cceef9a9407ff77ddc25e1dbf3bf7c0c48d70f6b0e"
 ```
@@ -606,13 +649,14 @@ Token amount mint  `(Authorization: all)`
 #### Example
 
 ```javascript
+// Issue 1 * 10^18 STK (="0xde0b6b3a7640000") to "0x00020000000000060002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0x5", "from": "0x00020000000000060002", "amount": "0x1f4"})
+> debug.getSCTRlp({"type": "0x15", "method": "0x5", "params": {"from": "0x00020000000000060002", "amount": "0xde0b6b3a7640000"}})
 // Result
-"0xd11505ce8a000200000000000600028201f4"
+"0xd71505d48a00020000000000060002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x5", "type": "0x1", "input": "0xd11505ce8a000200000000000600028201f4"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x5", "type": "0x1", "input": "0xd71505d48a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0xd750609cdc4723d244efd34dea8d129debf10be574ea94d7d084386c092b53ae"
 ```
@@ -629,13 +673,14 @@ Token amount burn `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Remove 1 * 10^18 STK (="0xde0b6b3a7640000") from "0x00020000000000060002"'s balance.
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0x6", "to": "0x00020000000000060002", "amount": "0x1f4"})
+> debug.getSCTRlp({"type": "0x15", "method": "0x6", "params": {"to": "0x00020000000000060002", "amount": "0xde0b6b3a7640000"}})
 // Result
-"0xd11506ce8a000200000000000600028201f4"
+"0xd71506d48a00020000000000060002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x6", "type": "0x1", "input": "0xd11506ce8a000200000000000600028201f4"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x6", "type": "0x1", "input": "0xd71506d48a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0xfde9237efaa328e2ce0a289defd31d1a265e2eb2d4f79859b48611db7cfa25dd"
 ```
@@ -651,7 +696,7 @@ Pause the sct21 contract `(Authorization: owner, creator)`
 
 ```javascript
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0x7"})
+> debug.getSCTRlp({"type": "0x15", "method": "0x7"})
 // Result
 "0xc31507c0"
 
@@ -672,7 +717,7 @@ Unpause the sct21 contract `(Authorization: owner, creator)`
 
 ```javascript
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0x8"})
+> debug.getSCTRlp({"type": "0x15", "method": "0x8"})
 // Result
 "0xc31508c0"
 
@@ -693,8 +738,9 @@ change owner permissions `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Transfer contract ownership to "0x00020000000000040002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0x9", "to": "0x00020000000000040002"})
+> debug.getSCTRlp({"type": "0x15", "method": "0x9", "params": {"to": "0x00020000000000040002"}})
 // Result
 "0xce1509cb8a00020000000000040002"
 
@@ -717,13 +763,14 @@ Send amount of locked token `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Transfer 1 * 10^18 (="0xde0b6b3a7640000") locked STK and 1 * 10^18 (="0xde0b6b3a7640000") STK to "0x00020000000000040002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0xa", "to": "0x00020000000000040002", "amount": "0x1f4", "lockAmount": "0x5dc"})
+> debug.getSCTRlp({"type": "0x15", "method": "0xa", "params": {"to": "0x00020000000000040002", "amount": "0xde0b6b3a7640000", "lockAmount": "0xde0b6b3a7640000"}})
 // Result
-"0xd4150ad18a000200000000000400028201f48205dc"
+"0xe0150add8a00020000000000040002880de0b6b3a7640000880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xa", "type": "0x1", "input": "0xd4150ad18a000200000000000400028201f48205dc"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xa", "type": "0x1", "input": "0xe0150add8a00020000000000040002880de0b6b3a7640000880de0b6b3a7640000"})
 // Result
 "0x4f9e170913eae3d05f3fa3354d4b5850a1729d8237e7440884aaf55843083ba5"
 ```
@@ -740,13 +787,14 @@ Unlock transmitted token `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Unlock 1 * 10^18 (="0xde0b6b3a7640000") STK to "0x00020000000000040002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0xb", "to": "0x00020000000000040002", "amount": "0x5dc"})
+> debug.getSCTRlp({"type": "0x15", "method": "0xb", "params": {"to": "0x00020000000000040002", "amount": "0xde0b6b3a7640000"}})
 // Result
-"0xd1150bce8a000200000000000400028205dc"
+"0xd7150bd48a00020000000000040002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xb", "type": "0x1", "input": "0xd1150bce8a000200000000000400028205dc"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xb", "type": "0x1", "input": "0xd7150bd48a00020000000000040002880de0b6b3a7640000"})
 // Result
 "0xaf8f8dcfad0d03c0f33ff2084cb356db9d7b47dc228299f0b45298705f2c8949"
 ```
@@ -763,13 +811,14 @@ Reclaims transmitted lock token `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Reclaim 50 * 10^18 (="0x2b5e3af16b1880000") locked STK to "0x00020000000000040002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0xc", "to": "0x00020000000000040002", "amount": "0x5dc"})
+> debug.getSCTRlp({"type": "0x15", "method": "0xc", "params": {"to": "0x00020000000000040002", "amount": "0x2b5e3af16b1880000"}})
 // Result
-"0xd1150cce8a000200000000000400028205dc"
+"0xd8150cd58a000200000000000400028902b5e3af16b1880000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xc", "type": "0x1", "input": "0xd1150cce8a000200000000000400028205dc"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xc", "type": "0x1", "input": "0xd8150cd58a000200000000000400028902b5e3af16b1880000"})
 // Result
 "0x9fdac71548c4ba1c3b6e23f70ec6c75cbeee3ef435e672826877fa729ce6f39b"
 ```
@@ -780,18 +829,19 @@ Add amount to TotalLockSupply `(Authorization: creator)`
 -  Type : 21
 -  Method : 13
 -  Parameters :
-    2. `Amount`: `QUANTITY` - lock amount
+    1. `Amount`: `QUANTITY` - lock amount
 
 #### Example
 
 ```javascript
+// Add 50 * 10^18 (="0x2b5e3af16b1880000") locked STK to creator.
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0xd", "amount": "0x5dc"})
+> debug.getSCTRlp({"type": "0x15", "method": "0xd", "params": {"amount": "0x2b5e3af16b1880000"}})
 // Result
-"0xc6150dc38205dc"
+"0xcd150dca8902b5e3af16b1880000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xd", "type": "0x1", "input": "0xd1150dce8a000200000000000600028205dc"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xd", "type": "0x1", "input": "0xcd150dca8902b5e3af16b1880000"})
 // Result
 "0x16097c89a39a2f2f62793c111999f194f351dcb2b9cea87b4807d1fbc5f129f5"
 ```
@@ -802,18 +852,19 @@ Remove amount to Total Supply `(Authorization: creator)`
 -  Type : 21
 -  Method : 14
 -  Parameters :
-    2. `Amount`: `QUANTITY` - lock amount
+    1. `Amount`: `QUANTITY` - lock amount
 
 #### Example
 
 ```javascript
+// Remove 50 * 10^18 (="0x2b5e3af16b1880000") locked STK from creator.
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0xe", "amount": "0x5dc"})
+> debug.getSCTRlp({"type": "0x15", "method": "0xe", "params": {"amount": "0x2b5e3af16b1880000"}})
 // Result
-"0xc6150ec38205dc"
+"0xcd150eca8902b5e3af16b1880000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xe", "type": "0x1", "input": "0xd1150ece8a000200000000000600028205dc"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xe", "type": "0x1", "input": "0xcd150eca8902b5e3af16b1880000"})
 // Result
 "0x08e0a6d730c606c54d0ca7735628fc259b9ea73ad9b6e6651c13f5303ab76ae3"
 ```
@@ -830,7 +881,7 @@ Lock account `(Authorization: owner, creator)`
 
 ```javascript
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0xf", "to": "0x00020000000000060002"})
+> debug.getSCTRlp({"type": "0x15", "method": "0xf", "params": {"to": "0x00020000000000060002"}})
 // Result
 "0xce150fcb8a00020000000000060002"
 
@@ -852,7 +903,7 @@ UnLock account `(Authorization: owner, creator)`
 
 ```javascript
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x15", "method": "0x10", "to": "0x00020000000000060002"})
+> debug.getSCTRlp({"type": "0x15", "method": "0x10", "params": {"to": "0x00020000000000060002"}})
 // Result
 "0xce1510cb8a00020000000000060002"
 
@@ -879,13 +930,16 @@ Create an SCT30 contract.
 #### Example
 
 ```javascript
+// Create SCT30 contract whose name is "SymContract" and
+// symbol is "SCN" and
+// contract owner is "0x00020000000000060002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x1e", "method": "0x0", "name": "SymToken", "symbol": "STK", "owner": "0x00020000000000060002"})
+> debug.getSCTRlp({"type": "0x1e", "method": "0x0", "params": {"name": "SymContract", "symbol": "SCN", "owner": "0x00020000000000060002"}})
 // Result: RLP encoded SCT data
-"0xdb1e80d88853796d546f6b656e8353544b8a00020000000000060002"
+"0xde1e80db8b53796d436f6e74726163748353434e8a00020000000000060002"
 
 // Send SCT Transaction
-sym.sendTransaction({"from": "0x00020000000000060002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x12", "type": "0x1", "input": "0xdb1e80d88853796d546f6b656e8353544b8a00020000000000060002"})
+sym.sendTransaction({"from": "0x00020000000000060002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x12", "type": "0x1", "input": "0xde1e80db8b53796d436f6e74726163748353434e8a00020000000000060002"})
 // Result: Transaction Hash
 "0xecec96d8849dc2e289fdf4cd701118995aaa236661ec8e3e2e678d1cf98a820e"
 
@@ -899,10 +953,10 @@ sct.getContract("0x701b171444a16e8b86ca")
 // Result: Contract information created with SCT20 create method.
 { 
   creator: "0x00020000000000060002",
-  name: "SymToken",
+  name: "SymContract",
   owner: "0x00020000000000060002",
   state: "active",
-  symbol: "STK",
+  symbol: "SCN",
   total: "0x0‬",
   type: "sct30"
 }
@@ -918,16 +972,20 @@ Generates N items of SCT30. It is a bulk-capable function that can generate up t
         - `Type`:` DATA`, type of item
         - `Name`:` STRING`, name of item
         - `Value`:` QUANTITY`, the unique value of item
-        - `GroupID:` DATA`, category of item (search index value)
-        - `ItemID`:` DATA`, unique attribute of item
+        - `Category`:`DATA`, category of item (search index value)
+        - `Property`:` DATA`, unique attribute of item
         - `Description`: Additional explanation of `DATA`, item
 
 #### Example
 
 ```javascript
+// Create two SCT30 items. Each item has following informations:
+// [first item]: type is "A" and name is "dog" and value is "500(0x1f4)" 
+// and category is "animal" and property is "myFistPet"
+// [second item]: type is "B" and name is "cat" and value is "500(0x1f4)" 
+// and category is "animal" and property is "myFirstCat"
 // Get SCT rlp encoded string
-// [items]: Object list of items
-> debug.getSCTRlp({"sctType": "0x1e", "method": "0x1", "items": [{ "type": "1", "name": "dog", "value": "0x1f4", "groupID": "animal", "itemID": "mypet1"}, { "type": "2", "name": "cat", "value": "0x1f4", "groupID": "animal", "itemID": "mypet2"}]})
+> debug.getSCTRlp({"type": "0x1e", "method": "0x1", "params": {"items": [{ "type": "A", "name": "dog", "value": "0x1f4", "category": "animal", "property": "myFistPet"}, { "type": "B", "name": "cat", "value": "0x1f4", "category": "animal", "property": "myFirstCat"}]}})
 // Result
 "0xf31e01f0d73183646f678201f486616e696d616c866d797065743180d732836361748201f486616e696d616c866d797065743280"
 
@@ -949,8 +1007,9 @@ SCT30 Item transfer `(Authorization: all)`
 #### Example
 
 ```javascript
+// Transfer SCT30 item via index (0x1) to "0x00020000000000040002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x1e", "method": "0x2", "to": "0x00020000000000040002", "index": "0x1"})
+> debug.getSCTRlp({"type": "0x1e", "method": "0x2", "params": {"to": "0x00020000000000040002", "index": "0x1"}})
 // Result
 "0xcf1e02cc8a0002000000000004000201"
 
@@ -973,8 +1032,11 @@ Send a delegated item via APPROVE `(Authorization: all)`
 #### Example
 
 ```javascript
+// Transfer SCT30 item via index (0x1) to "0x00020000000000040002".
+// Before execute SCT30 Transfer From method, 
+// it is needed to be approved an index to transfer.
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x1e", "method": "0x3", "from": "0x00020000000000060002", "to": "0x00020000000000040002", "index": "0x1"})
+> debug.getSCTRlp({"type": "0x1e", "method": "0x3", "params": {"from": "0x00020000000000060002", "to": "0x00020000000000040002", "index": "0x1"}})
 // Result
 "0xda1e03d78a000200000000000600028a0002000000000004000201"
 
@@ -996,8 +1058,9 @@ Delegate some item to other users `(Authorization: all)`
 #### Example
 
 ```javascript
+// Approve item whose index is "0x1" to "0x00020000000000040002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x1e", "method": "0x4", "to": "0x00020000000000040002", "index": "0x1"})
+> debug.getSCTRlp({"type": "0x1e", "method": "0x4", "params": {"to": "0x00020000000000040002", "index": "0x1"}})
 // Result
 "0xcf1e04cc8a0002000000000004000201"
 
@@ -1018,8 +1081,9 @@ SCT30 item pause `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Pause item whose index is "0x1".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x1e", "method": "0x5", "index": "0x1"})
+> debug.getSCTRlp({"type": "0x1e", "method": "0x5", "params": {"index": "0x1"}})
 // Result
 "0xc41e05c101"
 
@@ -1040,8 +1104,9 @@ SCT30 item unpause `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
-// Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x1e", "method": "0x6", "index": "0x1"})
+// Unpause item whose index is "0x1".
+// Get SCT rlp encoded string.
+> debug.getSCTRlp({"type": "0x1e", "method": "0x6", "params": {"index": "0x1"}})
 // Result
 "0xc41e06c101"
 
@@ -1062,9 +1127,9 @@ change owner permissions `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Transfer contract ownership to "0x00020000000000040002".
 // Get SCT rlp encoded string
-// [from]: SymID to get ownership
-> debug.getSCTRlp({"sctType": "0x1e", "method": "0x7", "to": "0x00020000000000040002"})
+> debug.getSCTRlp({"type": "0x1e", "method": "0x7", "params": {"to": "0x00020000000000040002"}})
 // Result
 "0xce1e07cb8a00020000000000040002"
 
@@ -1091,13 +1156,16 @@ Create an SCT40 contract.
 #### Example
 
 ```javascript
-// Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x1e", "method": "0x0", "name": "SymToken", "symbol": "STK", "cpoint": "0xa", "owner": "0x00020000000000050002"})
+// Create SCT40 contract whose name is "SymContract" and
+// symbol is "SCN" and
+// contract owner is "0x00020000000000050002".
+// Get SCT rlp encoded string.
+> debug.getSCTRlp({"type": "0x1e", "method": "0x0", "params": {"name": "SymContract", "symbol": "SCN", "cpoint": "0xa", "owner": "0x00020000000000050002"}})
 // Result: RLP encoded SCT data
-"0xdc2880d98853796d546f6b656e8353544b0a8a00020000000000050002"
+"0xde1e80db8b53796d436f6e74726163748353434e8a00020000000000050002"
 
 // Send SCT Transaction
-sym.sendTransaction({"from": "0x00020000000000050002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xdc2880d98853796d546f6b656e8353544b0a8a00020000000000050002"})
+sym.sendTransaction({"from": "0x00020000000000050002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xde1e80db8b53796d436f6e74726163748353434e8a00020000000000050002"})
 // Result: Transaction Hash
 "0x6e5ec47d74d64a7f11b9921e610577fe3d958d96e7f50420415947c506355f69"
 
@@ -1112,10 +1180,10 @@ sct.getContract("0x152461a4284a938104ec")
 { 
   cpoint: 10,
   creator: "0x00020000000000050002",
-  name: "SymToken",
+  name: "SymContract",
   owner: "0x00020000000000050002",
   state: "active",
-  symbol: "STK",
+  symbol: "SCN",
   total: "0x0‬",
   type: "sct40"
 }
@@ -1130,21 +1198,26 @@ Generates N coupon items of SCT40. It is a bulk-capable function that can genera
     1. `Coupons`: `ARRAY`, SCT40 Coupon items
        - `Type` : `DATA` type of coupon item
        - `Name`: `STRING` name of coupon item
-       - `CPoint` :`QUANTITY` and cpoint to be deducted when creating a Coupon item 
-       - `GroupID` : `DATA` and group of couple items (search index value)
-       - `CouponID` : `DATA`, unique attribute of item
-       - `Description` : `DATA` and 'coupon item' additional explanation
+       - `Point` :`QUANTITY` point to be deducted when creating a Coupon item 
+       - `GroupNo` : `DATA` and group of couple items (search index value)
+       - `CouponNo` : `DATA`, unique attribute of item
+       - `Etc` : `DATA` and 'coupon item' additional explanation
 #### Example
 
 ```javascript
+// Create two SCT40 coupons. Each coupon has following informations:
+// [first coupon]: type is "A" and name is "hotdog" and point is "1(0x1)" 
+// and groupNo is "fastfood1" and couponNo is "discount1" and etc is "happybirthday"
+// [second coupon]: type is "B" and name is "spaghetti" and value is "500(0x1f4)" 
+// and groupNo is "restaurant1" and couponNo is "discount1" and etc is "happybirthday"
 // Get SCT rlp encoded string
 // [itmes]: Items
-> debug.getSCTRlp({"sctType": "0x28", "method": "0x1", "items": [{"type": "1", "name": "coupon1", "point": "0x1", "groupID": "xxx", "couponID": "123", "description": "etc"}, {"type": "2", "name": "coupon2", "cpoint": "0x1", "groupID": "xxx", "couponID": "456", "description": "etc"}]})
+> debug.getSCTRlp({"type": "0x28", "method": "0x1", "params": {"coupons": [{"type": "A", "name": "hotdog", "point": "0x1", "groupNo": "fastfood1", "couponNo": "discount1", "description": "happybirthday"}, {"type": "B", "name": "coupon2", "point": "0x1f4", "groupNo": "restaurant1", "couponNo": "discount1", "etc": "happybirthday"}]}})
 // Result
-"0xf12801eed63187636f75706f6e3101837878788331323383657463d63287636f75706f6e3201837878788334353683657463"
+"0xf8542801f850de4186686f74646f67018966617374666f6f643189646973636f756e743180f04287636f75706f6e328201f48b72657374617572616e743189646973636f756e74318d68617070796269727468646179"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x152461a4284a938104ec", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xf12801eed63187636f75706f6e3101837878788331323383657463d63287636f75706f6e3201837878788334353683657463"})
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x152461a4284a938104ec", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xf8542801f850de4186686f74646f67018966617374666f6f643189646973636f756e743180f04287636f75706f6e328201f48b72657374617572616e743189646973636f756e74318d68617070796269727468646179"})
 // Result
 "0xd5a9cbda4ea82c39dbe2c40c620ada6178130e9bc4ba2929645d7f63f8b23001"
 ```
@@ -1161,8 +1234,9 @@ SCT40 coupon Item transfer. `(Authorization: all)`
 #### Example
 
 ```javascript
+// Transfer SCT40 coupon via index (0x1) to "0x00020000000000040002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x28", "method": "0x2", "to": "0x00020000000000040002", "index": "0x1"})
+> debug.getSCTRlp({"type": "0x28", "method": "0x2", "params": {"to": "0x00020000000000040002", "index": "0x1"}})
 // Result
 "0xcf2802cc8a0002000000000004000201"
 
@@ -1185,8 +1259,11 @@ Send a delegated coupon item via APPROVE `(Authorization: all)`
 #### Example
 
 ```javascript
+// Transfer SCT40 coupon via index (0x1) to "0x00020000000000040002".
+// Before execute SCT40 Transfer From method, 
+// it is needed to be approved an index to transfer.
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x28", "method": "0x3", "from": "0x00020000000000050002", "to": "0x00020000000000040002", "index": "0x1"})
+> debug.getSCTRlp({"type": "0x28", "method": "0x3", "params": {"from": "0x00020000000000050002", "to": "0x00020000000000040002", "index": "0x1"}})
 // Result
 "0xda2803d78a000200000000000500028a0002000000000004000201"
 
@@ -1208,8 +1285,9 @@ Delegate some item to other symid `(Authorization: all)`
 #### Example
 
 ```javascript
+// Approve coupon whose index is "0x1" to "0x00020000000000040002".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x28", "method": "0x4", "to": "0x00020000000000040002", "index": "0x1"})
+> debug.getSCTRlp({"type": "0x28", "method": "0x4", "params": {"to": "0x00020000000000040002", "index": "0x1"}})
 // Result
 "0xcf2804cc8a0002000000000004000201"
 
@@ -1230,8 +1308,9 @@ SCT40 coupon item use `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Use coupon whose index is "0x1".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x28", "method": "0x5", "index": "0x1"})
+> debug.getSCTRlp({"type": "0x28", "method": "0x5", "params": {"index": "0x1"}})
 // Result
 "0xc42805c101"
 
@@ -1252,8 +1331,9 @@ SCT40 coupon item pause `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Pause coupon whose index is "0x1".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x28", "method": "0x6", "index": "0x1"})
+> debug.getSCTRlp({"type": "0x28", "method": "0x6", "params": {"index": "0x1"}})
 // Result
 "0xc42806c101"
 
@@ -1274,8 +1354,9 @@ SCT40 coupon item unpause `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Unpause coupon whose index is "0x1".
 // Get SCT rlp encoded string
-> debug.getSCTRlp({"sctType": "0x28", "method": "0x7", "index": "0x1"})
+> debug.getSCTRlp({"type": "0x28", "method": "0x7", "params": {"index": "0x1"}})
 // Result
 "0xc42807c101"
 
@@ -1296,9 +1377,9 @@ change owner permissions `(Authorization: owner, creator)`
 #### Example
 
 ```javascript
+// Transfer contract ownership to "0x00020000000000060002".
 // Get SCT rlp encoded string
-// [from]: OwnerSymId
-> debug.getSCTRlp({"sctType": "0x28", "method": "0x8", "to": "0x00020000000000060002"})
+> debug.getSCTRlp({"type": "0x28", "method": "0x8", "params": {"to": "0x00020000000000060002"}})
 // Result
 "0xce2808cb8a00020000000000060002"
 
