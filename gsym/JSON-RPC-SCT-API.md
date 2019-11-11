@@ -4,6 +4,8 @@
 
 [SCT Transaction](https://github.com/symverse-lab/Document/wiki/Transaction#type-1---sct-transaction) 
 
+[JSON-RPC 2.0](https://www.jsonrpc.org/specification)
+
 ## Enabling the SCT(Symverse Contract Template) APIs
 
 SCT uses write and get methods differently. In the case of recording, a generic transaction is generated to process the SCT and the stored contract can be confirmed via the next (# JSON-RPC SCT). 
@@ -22,31 +24,9 @@ The HTTP RPC interface must be explicitly enabled using the `--rpc` flag.
 
 ## SCT APIs Format
 
-The information of the SCT is recorded and operated in the main block and station state through the trans- action.
-If `To = null`, SCT Create, when you execute SCT Method, insert` To = $ {SCT Address} `and call Transaction.
+[SCT Transaction](https://github.com/symverse-lab/Document/wiki/Transaction#type-1---sct-transaction) 
 
-* to - When `To = null` SCT Create, when executing SCT Method ` To = $ {SCT Address} `
-* type - `" 0x1 "` // means SCT processing Transcation
-* input(data) - input (data) - format data for SCT Run or Create
-
-In SCT processing, `input` fomart data has the following format. Invokes the SCT API through a set of Type, method, and Parameter.
-Please check the contents of each SCT format below.
-
-` [ ${Type}, ${Method}, ${Parameter} ]`
-
-* **Type** - It means Type to be processed among SCT 20/21/30/40.
-* **Method** - Method corresponding to SCT Type.
-* **Parameter** - Parameter corresponding to SCT Type.
-
-After creating the format, input `RLP encoding` value into` input`.
-
-- [RLP](https://github.com/ethereum/wiki/wiki/RLP)
-
-``` input = rlp.encode[ ${Type}, ${Method}, ${Parameter} ]```
-
-* SCT call APIs refer to RPC APIs Docs [[RPC APIs] (https://github.com/ethereum/wiki/wiki/JSON-RPC#)]
-
-## SCT RLP API Format [debug API]
+## SCT RLP API Format [for debug]
 
 `debug_getSCTRlp` API is debugging api to validate the rlp encoded string. It's parameter is configured with following:
 
