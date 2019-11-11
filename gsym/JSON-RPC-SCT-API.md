@@ -28,6 +28,7 @@ The HTTP RPC interface must be explicitly enabled using the `--rpc` flag.
 
 ## SCT APIs Format [for debug]
 
+[debug_getsctrlp](https://github.com/symverse-lab/Document/wiki/Management-API#debug_getsctrlp)
 
 ## List of SCT(Symverse Contract Template) APIs
 
