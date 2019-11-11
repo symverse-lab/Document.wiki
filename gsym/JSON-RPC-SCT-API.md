@@ -50,8 +50,7 @@ Contracts APIs based on SCT Type and Method.
 | [SCT20_BURN](#sct20_burn)                         | [SCT30_ITEM_UNPAUSE](#sct30_item_unpause)   | [SCT40_COUPON_PAUSE](#sct40_coupon_pause)     |
 | [SCT20_PAUSE](#sct20_pause)                       |                                             | [SCT40_COUPON_UNPAUSE](#sct40_coupon_unpause) |
 | [SCT20_UNPAUSE](#sct20_unpause)                   |                                             |                                               |
-
-| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner)         | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner)                                                                    
+| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner)         | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner) |
 
 | [SCT21](#sct21)                                      
 | :--------------------------------                    
