@@ -28,32 +28,6 @@ The HTTP RPC interface must be explicitly enabled using the `--rpc` flag.
 
 ## SCT APIs Format [for debug]
 
-`debug_getSCTRlp` API is debugging api to validate the rlp encoded string. It's parameter is configured with following:
-
-* `type` : `Hex(Int)` - Type to be processed among SCT 20/21/30/40.
-* `method` : `Hex(Uint64)` - Method corresponding to SCT Type.
-* `name` : `string` - Name is about token name to be created.
-* `symbol` : `string` - Symbol is about toke symbol to be created
-* `owner` : `Address` - Owner address(SymID) of the contract.
-* `amount` : `Hex(Uint64)` - Amount is about the value for method.
-* `lockAmount` : `Hex(Uint64)` - LockAmount is about locked amount for sct21 token.
-* `from` : `Address` - From is the address(SymID) of sender of contract methods.
-* `to` : `Address` - To is the address(SymID) of the receiver of contract methods.
-* `index` : `Hex(Uint64)` - index is about item or coupon index for sct30/40.
-* `items`: `Array[Object]` - Items is about array of SCT30 item object.
-  * `type` : `string` - type of item
-  * `name` :  `string` - name of item
-  * `value`: `Hex(Uint64)` -  the unique value of item
-  * `groupID` :  `string` - category of item (search index value)
-  * `itemID` :  `string` -  unique attribute of item
-  * `description` :  `string` -  Additional explanation of `DATA`, item
-* `coupons`: `Array[Object]` - Coupons is about array of SCT40 coupon object.
-  - `type` : `string` - type of item
-  - `name` :  `string` - name of item
-  - `point` : `Hex(Uint64)` -  the unique value of item
-  - `groupID` :  `string` - category of item (search index value)
-  - `couponID` :  `string` -  unique attribute of item
-  - `description` :  `string` -  Additional explanation of `DATA`, item
 
 ## List of SCT(Symverse Contract Template) APIs
 
