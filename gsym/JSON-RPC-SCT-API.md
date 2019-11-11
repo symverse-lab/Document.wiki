@@ -26,7 +26,7 @@ The HTTP RPC interface must be explicitly enabled using the `--rpc` flag.
 
 [SCT Transaction](https://github.com/symverse-lab/Document/wiki/Transaction#type-1---sct-transaction) 
 
-## SCT RLP API Format [for debug]
+## SCT APIs Format [for debug]
 
 `debug_getSCTRlp` API is debugging api to validate the rlp encoded string. It's parameter is configured with following:
 
