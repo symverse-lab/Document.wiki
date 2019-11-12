@@ -210,7 +210,7 @@ N2N provides the following functions.
     -   Next: Next Warrant Node to be active
     -   Candidate: Warrant Node in BMT
 
-Warrant Node Election (BMT)
+Warrant Node Election (BMT) (Not available in the current version)
 ===========================
 
 Group B of the Warrant Node works for a term. Group B is elected from the

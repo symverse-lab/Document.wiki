@@ -192,7 +192,7 @@ N2N은 다음의 기능을 제공한다.
     -   Next : 다음에 활동할 Warrant Node
     -   Candidate : BMT 중인 Warrant Node
 
-Warrant Node 선출 BMT
+Warrant Node 선출 BMT (Not available in the current version)
 =====================
 
  Warrant Node의 B그룹은 임기를 가지고 활동한다. B그룹은 Work Node중 Warrant
