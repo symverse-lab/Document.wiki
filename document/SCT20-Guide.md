@@ -1,14 +1,6 @@
 # SCT20 Guide
 
 
-
-## Synchronize with network
-
-It is needed to synchronize with specific network such as main-network, test-network.
-[Quick Guide](https://github.com/symverse-lab/Document/wiki/QuickGuide) 
-
----
-
 ![sct-rawtransaction](https://github.com/symverse-lab/Document/wiki/document/image/sct-rawtransaction.png)
 
 ---
