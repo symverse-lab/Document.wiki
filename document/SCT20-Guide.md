@@ -223,40 +223,6 @@ undefined
 
 ---
 
-#### 7. SCT20 Methods
+#### 7. SCT Methods
 
-##### 1. Transfer
-
-* [SCT20_TRANSFER](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#sct20_transfer>)
-
-##### 2. Transfer from
-
-* [SCT20_TRANSFER_FROM](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#sct20_transfer_from>)
-
-##### 3. Approve
-
-* [SCT20_APPROVE](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#sct20_approve>)
-
-##### 4. Decrease approve
-
-* [SCT20_DECREASE_APPROVE](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#sct20_decrease_approve>)
-
-##### 5. Mint
-
-* [SCT20_MINT](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#sct20_mint>)
-
-##### 6. Burn
-
-* [SCT20_BURN](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#sct20_burn>)
-
-##### 7. Pause
-
-* [SCT20_PAUSE](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#sct20_pause>)
-
-##### 8. Unpause
-
-* [SCT20_UNPAUSE](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#sct20_unpause>)
-
-##### 9. Transfer owner
-
-* [SCT20_TRANSFER_OWNER](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#sct20_transfer_owner>)
+[List of SCT](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#list-of-sctsymverse-contract-template-apis)
