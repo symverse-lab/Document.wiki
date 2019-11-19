@@ -1,6 +1,3 @@
-# SCT20 Guide
-
-
 ![sct-rawtransaction](https://github.com/symverse-lab/Document/wiki/document/image/sct-rawtransaction.png)
 
 ---
