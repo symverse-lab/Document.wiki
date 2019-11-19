@@ -18,6 +18,7 @@
 # SDK
 - [symverse-php](https://github.com/symverse-lab/symverse-php)
 - [symjs](https://github.com/symverse-lab/symjs)
+- [SCT Guide](https://github.com/symverse-lab/Document/wiki/SCT-Guide)
 - [SCT20 Sample Project](https://github.com/symverse-lab/sct20SampleProject)
 - [SCT21 Sample Project](https://github.com/symverse-lab/sct21SampleProject)
 - [SymWallet Android SDK](https://github.com/symverse-lab/WalletSDK-Android) 
