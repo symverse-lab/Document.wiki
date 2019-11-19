@@ -18,7 +18,6 @@
 # SDK
 - [symverse-php](https://github.com/symverse-lab/symverse-php)
 - [symjs](https://github.com/symverse-lab/symjs)
-- [SCT Guide](https://github.com/symverse-lab/Document/wiki/SCT-Guide)
 - [SCT20 Sample Project](https://github.com/symverse-lab/sct20SampleProject)
 - [SCT21 Sample Project](https://github.com/symverse-lab/sct21SampleProject)
 - [SymWallet Android SDK](https://github.com/symverse-lab/WalletSDK-Android) 
@@ -27,6 +26,7 @@
 
 # Gsym
 - [Quick Guide](https://github.com/symverse-lab/Document/wiki/QuickGuide)
+- [SCT Guide](https://github.com/symverse-lab/Document/wiki/SCT-Guide)
 - [Bootnode API](https://github.com/symverse-lab/Document/wiki/Bootnode-API)
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
 - [JavaScript Console](https://github.com/symverse-lab/Document/wiki/JavaScriptConsole)
