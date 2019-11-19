@@ -1,8 +1,11 @@
+## Reference
+
 [SCT Introduction](https://github.com/symverse-lab/Document/wiki/SCT) 
 
 [SCT Transaction](https://github.com/symverse-lab/Document/wiki/Transaction#type-1---sct-transaction) 
 
 ---
+## SCT Transaction Processing Flow
 
 ![sct-rawtransaction](https://github.com/symverse-lab/Document/wiki/document/image/sct-rawtransaction.png)
 
