@@ -95,9 +95,6 @@ sct_data = [
 
 * [Signing Process](<https://github.com/symverse-lab/Document/wiki/Transaction#signing-process>)
 
-- After getting a hash from the encoded_Tx, the signing process signs for that hash, and makes signed transaction with the sign. The algorithm is SHA3-256 for hash, and ECDSA Sign Algorithm for signing.
-- The signature value V, R, S are returned from sign function after signing. The V value is used as recovery identifier, it should be 0 or 1. The R value indicates lower 32bytes of Sign, and the S value indicates upper 32bytes of Sign. These sign values should be attached to the transaction before sending it to blockchain.
-
 ##### f. Add signature
 
 * tx data:
