@@ -22,16 +22,16 @@
 ```js
 // request
 {
-	"method": "sym_getTransactionCount",
-	"id": "2",
-	"jsonrpc": "2.0",
-	"params":["0x00020000000000070002", "latest"]
+    "method": "sym_getTransactionCount",
+    "id": "2",
+    "jsonrpc": "2.0",
+    "params":["0x00020000000000070002", "latest"]
 }
 // return
 {
     "jsonrpc": "2.0",
     "id": "2",
-	"result": "0x16" // Transaction Nonce
+    "result": "0x16" // Transaction Nonce
 }
 ```
 
