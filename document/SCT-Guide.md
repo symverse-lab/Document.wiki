@@ -1,3 +1,9 @@
+[SCT Introduction](https://github.com/symverse-lab/Document/wiki/SCT) 
+
+[SCT Transaction](https://github.com/symverse-lab/Document/wiki/Transaction#type-1---sct-transaction) 
+
+---
+
 ![sct-rawtransaction](https://github.com/symverse-lab/Document/wiki/document/image/sct-rawtransaction.png)
 
 ---
