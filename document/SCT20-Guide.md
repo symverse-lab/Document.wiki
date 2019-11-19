@@ -19,7 +19,7 @@
 
  요청 시 header값은 content-type: application/json으로 설정한다.
 
-```json
+```js
 // request
 {
 	"method": "sym_getTransactionCount",
