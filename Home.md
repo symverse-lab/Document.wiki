@@ -32,7 +32,7 @@ Welcome to the Symverse Official Wiki page!
 ## SDK 
 - [symverse-php](https://github.com/symverse-lab/symverse-php)
 - [symjs](https://github.com/symverse-lab/symjs)
-- [SCT20-Guide](https://github.com/symverse-lab/Document/wiki/SCT20-Guide)
+- [SCT20 Guide](https://github.com/symverse-lab/Document/wiki/SCT20-Guide)
 - [SCT20 Sample Project](https://github.com/symverse-lab/sct20SampleProject)
 - [SCT21 Sample Project](https://github.com/symverse-lab/sct21SampleProject)
 - [SymWallet Android SDK Guide](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK)
