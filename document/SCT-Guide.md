@@ -48,7 +48,7 @@
   * `Name`: `STRING` - Contract(Token) Name. (≤ 10 bytes)
   * `Symbol` : Contract(Token) Symbol (≤ 3 bytes)
   * `Amount` : Total Supply (1 token = 1 * 10^18 hug)
-  * `Owner` : address of the contract owner.
+  * `Owner` : address(SymID) of the contract owner. (다른계정에 Owner권한을 지정하지 않을경우 Creator의 SymID를 입력한다.)
 
 ```js
 sct_data = [
@@ -63,12 +63,13 @@ sct_data = [
 ]
 ```
 
-##### c. RLP encode (SCT-Data)
+
+##### c. RLP encode (sct_data)
 
 * [SCT RLP Encoding](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#sct20>)
 
 ```json
-// Result: RLP encoded SCT data
+// Result: RLP encoded sct_data
 "eb1400e8845445535483545354930a0000000000000000000000000000000000008a00020000000000070002"
 ```
 
@@ -202,6 +203,6 @@ undefined
 
 ---
 
-#### 7. SCT Methods
+## SCT Methods
 
 [List of SCT](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API#list-of-sctsymverse-contract-template-apis)
