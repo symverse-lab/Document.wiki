@@ -76,21 +76,6 @@ sct_data = [
 
 * [Transaction data](<https://github.com/symverse-lab/Document/wiki/Transaction#transaction-data>)
 
-* Parameters:
-  * `from`: `Hex(Byte[10])` - the address the transaction is send from.
-  * `to`: `Hex(Byte[10])` - the address the transaction is directed to.
-  * `gas`: `Hex(Uint64) `- integer of the gas provided for the transaction execution. It will return unused gas.
-  * `gasPrice`: `Hex(Int)`- integer of the gasPrice used for each paid gas.
-  * `value`: `Hex(Int)` - integer of the value sent with this transaction.
-  * `nonce`: `Hex(Uint64)`- integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
-  * `type`:`Hex(Uint)` - type of the transaction(0: original, 1: sct, 2: deposit)
-  * `workNodes`: `Array(Address)` - selected work node's SymID to send this transaction. (min: 1, max: 3)
-  * `data`: `Hex(Byte)` - the compiled code of a contract OR the hash of the invoked method signature and encoded Parameters.
-  * `extraData`: `Hex(Byte)` - the "extra data" field of this block.
-  * `v`: `Hex(Int)` - ECDSA recovery id
-  * `r`: `Hex(Int)` - ECDSA signature r
-  * `s`: `Hex(Int)` - ECDSA signature s
-
 ```js
 > var txdata =
 {
