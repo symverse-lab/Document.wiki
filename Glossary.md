@@ -1,7 +1,4 @@
 
-
-# Glossary
-
 -	**CA (Citizen Alliance) Node** operates as Client / Server Model and manages SymID and Account of blockchain participants. The operation of a CA operates within the legal framework of the national government and is selected by the SymVerse Foundation.
 -	**Wallet Node** can be installed and used on any mobile phone or PC by anyone who wants to trade using the blockchain. It mainly plays the role of issuing SymID by communicating with CA and creating the transaction and delivering it to Work Node.
 -	**Work(light) Node** is used when small groups are formed at home or in groups and want to participate in the blockchain. By registering and using an individual wallet node in a work (light) node operated by a group, the contribution of the work node can be rewarded.
