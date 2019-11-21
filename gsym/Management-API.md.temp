@@ -583,7 +583,7 @@ transactions).
         blockNumber: null,
         from: "0x00000000000000000401",
         gas: "0x15f90",
-        gasPrice: "0x430e23400",
+        gasPrice: "0x5d21dba00",
         hash: "0x7db76e4b4e342c940e2de044a61704e2df8c3b3f3f29f3a45094c5c62c90e889",
         input: "0x",
         nonce: "0x0",
@@ -602,7 +602,7 @@ transactions).
         blockNumber: null,
         from: "0x00000000000000000501",
         gas: "0x15f90",
-        gasPrice: "0x430e23400",
+        gasPrice: "0x5d21dba00",
         hash: "0x4c661f9a520b3675da93e9c7b8027cb60ccd31be2f50555ed76dd439b7972a5f",
         input: "0x",
         nonce: "0x9",
@@ -624,7 +624,7 @@ transactions).
         blockNumber: null,
         from: "0x00000000000000000201",
         gas: "0x15f90",
-        gasPrice: "0x430e23400",
+        gasPrice: "0x5d21dba00",
         hash: "0xa7e10ad03086957049f9583d6d2b3f4e72476bb1362918aa1326601ab1c8880a",
         input: "0x",
         nonce: "0xc355",
@@ -641,7 +641,7 @@ transactions).
         blockNumber: null,
         from: "0x00000000000000000201",
         gas: "0x15f90",
-        gasPrice: "0x430e23400",
+        gasPrice: "0x5d21dba00",
         hash: "0x7960f26a2b360e158f9bd39611cd86ddb44d8df67c8015a66fb78b69dd463542",
         input: "0x",
         nonce: "0xc355",
@@ -900,7 +900,7 @@ We are currently offering 3 cases of rlp encoding/decoding APIs. Each cases are 
 	    "from": "0x00020000000000030002",
 	    "to": "0x00020000000000040002",
 	    "gas": "0x76c0", 
-	    "gasPrice": "0x9184e72a000", 
+	    "gasPrice": "0x5d21dba00", 
 	    "nonce": "0x0",
 	    "type": "0x0",
 	    "value": "0x9182a",
@@ -977,7 +977,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 
 ```js
 // Get RLP Encoded Transaction
-> debug.getTransactionRlp({"from": "0x00020000000000030002", "to": "0x00020000000000040002", "gas": "0x76c0",  "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x0", "value": "0x9182a", "workNodes": ["0x00020000000000030002"], "data": "", "extraData": "", "v": "0x0", "r": "0xe3271aec693dea032e589f02f77042876809437562dd1cfdac6eebd8ed74b0ad", "s": "0x5c1b7deac74a2c9a918147195621566565115ad77b2d91b11b826c966a04e133"}, passphrase)
+> debug.getTransactionRlp({"from": "0x00020000000000030002", "to": "0x00020000000000040002", "gas": "0x76c0",  "gasPrice": "0x5d21dba00", "nonce": "0x0", "type": "0x0", "value": "0x9182a", "workNodes": ["0x00020000000000030002"], "data": "", "extraData": "", "v": "0x0", "r": "0xe3271aec693dea032e589f02f77042876809437562dd1cfdac6eebd8ed74b0ad", "s": "0x5c1b7deac74a2c9a918147195621566565115ad77b2d91b11b826c966a04e133"}, passphrase)
 
 // Result
 { 
@@ -1047,7 +1047,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
     "result": {
         "from": "0x00020000000000030002",
         "nonce": "0x0",
-        "gasPrice": "0x9184e72a000",
+        "gasPrice": "0x5d21dba00",
         "gas": "0x76c0",
         "to": "0x00020000000000040002",
         "value": "0x9182a",
@@ -1076,7 +1076,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
   extraData: "0x",
   from: "0x00020000000000030002",
   gas: "0x76c0",
-  gasPrice: "0x9184e72a000",
+  gasPrice: "0x5d21dba00",
   hash: "0xb61068dd779875993d6e95ad95659f1c5bc9772b7d502955d574427716fa3047",
   input: "0x",
   nonce: "0x0",

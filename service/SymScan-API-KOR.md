@@ -109,7 +109,7 @@
                 "value": "0x1a675944a9a107b9",
                 "seq": 1114366,
                 "hash": "0x0",
-                "gasPrice": "0x0"
+                "gasPrice": "0x5d21dba00"
             },
              ...
         ]

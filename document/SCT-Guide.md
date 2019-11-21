@@ -91,7 +91,7 @@ sct_data = [
 {
     "from": "0x00020000000000070002",
     "gas": "0x76c0", 
-    "gasPrice": "0x9184e72a000", 
+    "gasPrice": "0x5d21dba00", 
     "nonce": "0x17",
     "type": "0x1",
     "value": "0x9182a",
@@ -114,7 +114,7 @@ sct_data = [
 {
     "from": "0x00020000000000070002",
     "gas": "0x76c0", 
-    "gasPrice": "0x9184e72a000", 
+    "gasPrice": "0x5d21dba00", 
     "nonce": "0x17",
     "type": "0x1",
     "value": "0x9182a",

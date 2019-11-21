@@ -671,7 +671,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_gasPrice","params":[],"id":7
 {
   "id":73,
   "jsonrpc": "2.0",
-  "result": "0x430e23400" // 18000000000
+  "result": "0x5d21dba00" // 25000000000
 }
 ```
 
@@ -1292,7 +1292,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getTransactionByHash","param
         "blockNumber": "0x1a",
         "from": "0x00000000000000000301",
         "gas": "0x15f90",
-        "gasPrice": "0x3b9aca00",
+        "gasPrice": "0x5d21dba00",
         "hash": "0x623ecfee09d2614630966768df9403806ac566f5d2c1bfb809123cd688e0f580",
         "input": "0x",
         "nonce": "0x0",

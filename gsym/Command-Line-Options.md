@@ -116,7 +116,6 @@ BLCOKCREATER OPTIONS:
   --symbase value           Public address for block warrantor rewards (default = first account created) (default: "0")
   --symbase_password value  Password of symbase account (default: "0")
   --targetgaslimit value    Target gas limit sets the artificial target gas floor for the blocks to mine (default: 4712388)
-  --gasprice "18000000000"  Minimal gas price to accept for validating a transactions
   --extradata value         Block extra data set by the dminer (default = client version)
 
 GAS PRICE ORACLE OPTIONS:

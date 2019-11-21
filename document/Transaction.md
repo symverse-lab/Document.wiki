@@ -55,7 +55,7 @@ Transaction data
 
 Gas
 ===
-The fixed value of ‘gasPrice’ is 1,000,000,000 (0x‭‭3B9ACA00‬) Hug
+The fixed value of ‘gasPrice’ is 25 GHug (0x5d21dba00)
 
 ```
 gas = base_gas

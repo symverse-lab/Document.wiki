@@ -102,7 +102,7 @@ Create an SCT20 contract.
 "0xe51480e28853796d546f6b656e8353544b89056bc75e2d631000008a00020000000000070002"
 
 // Send SCT Transaction
-sym.sendTransaction({"from": "0x00020000000000070002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xe51480e28853796d546f6b656e8353544b89056bc75e2d631000008a00020000000000070002"})
+sym.sendTransaction({"from": "0x00020000000000070002", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x0", "type": "0x1", "input": "0xe51480e28853796d546f6b656e8353544b89056bc75e2d631000008a00020000000000070002"})
 // Result: Transaction Hash
 "0xa90be0a11140b1fb2e5e11f4c3702791dc4467f6e2a3616b261ca45107faadb9"
 
@@ -145,7 +145,7 @@ Ownership token transfer capability `(Authorization: all)`
 "0xd81401d58a000200000000000600028902b5e3af16b1880000"
 
 // Send SCT Transaction
-sym.sendTransaction({"from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xd81401d58a000200000000000600028902b5e3af16b1880000"})
+sym.sendTransaction({"from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x1", "type": "0x1", "input": "0xd81401d58a000200000000000600028902b5e3af16b1880000"})
 // Result
 "0x39bd90c419da2114fca9b61bdd6287b29545a39f2e53ac3c1e4fae1dc9ac1c32"
 
@@ -181,7 +181,7 @@ Send a delegated token via APPROVE `(Authorization: all)`
 // Result
 "0xd71403d48a00020000000000060002880de0b6b3a7640000"
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd71403d48a00020000000000060002880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x3", "type": "0x1", "input": "0xd71403d48a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0xafa11d55043ec1c85b100fd52cfe8b4127129224d8171d5a3fe995190480349d"
 
@@ -193,7 +193,7 @@ sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151
 "0xe21402df8a000200000000000700028a00020000000000060002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xe21402df8a000200000000000700028a00020000000000060002880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x0", "type": "0x1", "input": "0xe21402df8a000200000000000700028a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0x6ddb04417211b33776c15e5921a280bf27d1c1c96ffe967988e621d68125c5ee"
 
@@ -252,7 +252,7 @@ Delegate some tokens to other users `(Authorization: all)`
 "0xd71403d48a00020000000000060002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd71403d48a00020000000000060002880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x3", "type": "0x1", "input": "0xd71403d48a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0xafa11d55043ec1c85b100fd52cfe8b4127129224d8171d5a3fe995190480349d"
 
@@ -283,7 +283,7 @@ Decrease the amount of tokens that an owner allowed to a spender.  `(Authorizati
 "0xd71404d48a00020000000000060002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x4", "type": "0x1", "input": "0xd71404d48a00020000000000060002880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x4", "type": "0x1", "input": "0xd71404d48a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0x8bf97d0a2582fc5bbc7e4fd2ea69d1585cac0fe61d88350c847627f5b06c754a"
 
@@ -314,7 +314,7 @@ Token amount mint `(Authorization: owner, creator)`
 "0xd71405d48a00020000000000070002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x5", "type": "0x1", "input": "0xd71405d48a00020000000000070002880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x5", "type": "0x1", "input": "0xd71405d48a00020000000000070002880de0b6b3a7640000"})
 // Result
 "0x042bf7bdd76a2a2832429b5904e3f152b35ec55b5368a880a93ebae9ad63e8e6"
 
@@ -350,7 +350,7 @@ Token amount burn `(Authorization: owner, creator)`
 "0xd71406d48a00020000000000070002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x6", "type": "0x1", "input": "0xd71406d48a00020000000000070002880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x6", "type": "0x1", "input": "0xd71406d48a00020000000000070002880de0b6b3a7640000"})
 // Result
 "0x29e18e05ffd2a75aba4966542c6088e3128d26b10ea68821b86fb4cca537809b"
 
@@ -383,7 +383,7 @@ Pause the sct20 transaction `(Authorization: owner, creator)`
 "0xc31407c0"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x7", "type": "0x1", "input": "0xc31407c0"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x7", "type": "0x1", "input": "0xc31407c0"})
 // Result
 "0x02eef9e76f076f557f05dbd40f09d59d293feb47a3b84a162b581c3f4040ad0d"
 ```
@@ -404,7 +404,7 @@ Unpause the sct20 transaction `(Authorization: owner, creator)`
 "0xc31408c0"
 
 // Send SCT Transaction
-sym.sendTransaction({"from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x8", "type": "0x1", "input": "0xc31408c0"})
+sym.sendTransaction({"from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x8", "type": "0x1", "input": "0xc31408c0"})
 // Result
 "0xa7c27b6375ed8379d022453ab5305dd27a5b7ad9c8f88e4592b983357654eeb1"
 ```
@@ -427,7 +427,7 @@ change owner permissions `(Authorization: owner, creator)`
 "0xce1409cb8a00020000000000060002"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x9", "type": "0x1", "input": "0xce1409cb8a00020000000000060002"})
+sym.sendTransaction({ "from": "0x00020000000000070002", "to": "0xeda14153a4cb151daeae", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x9", "type": "0x1", "input": "0xce1409cb8a00020000000000060002"})
 // Result
 "0x2edae8387e79e05d16bb5eb08deeff905a2171a74d5b7ab9cd0da664d82102ff"
 
@@ -469,7 +469,7 @@ Create an SCT21 contract.
 "0xef1580ec8853796d546f6b656e8353544b89056bc75e2d6310000089056bc75e2d631000008a00020000000000060002"
 
 // Send SCT Transaction
-sym.sendTransaction({"from": "0x00020000000000060002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xef1580ec8853796d546f6b656e8353544b89056bc75e2d6310000089056bc75e2d631000008a00020000000000060002"})
+sym.sendTransaction({"from": "0x00020000000000060002", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x0", "type": "0x1", "input": "0xef1580ec8853796d546f6b656e8353544b89056bc75e2d6310000089056bc75e2d631000008a00020000000000060002"})
 // Result: Transaction Hash
 "0xc821c83439f0000f4dd83f98b2d097c21a108ddf6b2031b918cd7da8c4ddd432"
 
@@ -513,7 +513,7 @@ Ownership token transfer capability `(Authorization: all)`
 "0xd81501d58a000200000000000500028902b5e3af16b1880000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xd81501d58a000200000000000500028902b5e3af16b1880000"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x1", "type": "0x1", "input": "0xd81501d58a000200000000000500028902b5e3af16b1880000"})
 // Result
 "0xf4d15813040b80c260dafdd8c1037ad7156dc3cb7349c193bec46ad67c212a57"
 ```
@@ -538,7 +538,7 @@ Send a delegated token via APPROVE `(Authorization: all)`
 "0xe21502df8a000200000000000600028a00020000000000050002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({"from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x2", "type": "0x1", "input": "0xe21502df8a000200000000000600028a00020000000000050002880de0b6b3a7640000"})
+sym.sendTransaction({"from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x2", "type": "0x1", "input": "0xe21502df8a000200000000000600028a00020000000000050002880de0b6b3a7640000"})
 // Result
 "0x5c65b7e678423611fa19f13bb333d1c8cd2152ede2fcb94f83da72d3c4a88d1c"
 ```
@@ -562,7 +562,7 @@ Delegate some tokens to other users `(Authorization: all)`
 "0xd71503d48a00020000000000050002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xd71503d48a00020000000000050002880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x3", "type": "0x1", "input": "0xd71503d48a00020000000000050002880de0b6b3a7640000"})
 // Result
 "0x635fadbec85b1ca7368cb32d48832d0a58935f121900a4d052e032e8e2634b1b"
 ```
@@ -586,7 +586,7 @@ Decrease the amount of tokens that an owner allowed to a spender. `(Authorizatio
 "0xd71504d48a00020000000000050002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x4", "type": "0x1", "input": "0xd71504d48a00020000000000050002880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x4", "type": "0x1", "input": "0xd71504d48a00020000000000050002880de0b6b3a7640000"})
 // Result
 "0x24e0ddc8e56060161448e1cceef9a9407ff77ddc25e1dbf3bf7c0c48d70f6b0e"
 ```
@@ -610,7 +610,7 @@ Token amount mint  `(Authorization: all)`
 "0xd71505d48a00020000000000060002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x5", "type": "0x1", "input": "0xd71505d48a00020000000000060002880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x5", "type": "0x1", "input": "0xd71505d48a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0xd750609cdc4723d244efd34dea8d129debf10be574ea94d7d084386c092b53ae"
 ```
@@ -634,7 +634,7 @@ Token amount burn `(Authorization: owner, creator)`
 "0xd71506d48a00020000000000060002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x6", "type": "0x1", "input": "0xd71506d48a00020000000000060002880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x6", "type": "0x1", "input": "0xd71506d48a00020000000000060002880de0b6b3a7640000"})
 // Result
 "0xfde9237efaa328e2ce0a289defd31d1a265e2eb2d4f79859b48611db7cfa25dd"
 ```
@@ -655,7 +655,7 @@ Pause the sct21 contract `(Authorization: owner, creator)`
 "0xc31507c0"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x7", "type": "0x1", "input": "0xc31507c0"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x7", "type": "0x1", "input": "0xc31507c0"})
 // Result
 "0x417915b3b4e6b22c079b0cdceca7372cf7ba3df682507a73d91d685149153ba1"
 ```
@@ -676,7 +676,7 @@ Unpause the sct21 contract `(Authorization: owner, creator)`
 "0xc31508c0"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x8", "type": "0x1", "input": "0xc31508c0"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x8", "type": "0x1", "input": "0xc31508c0"})
 // Result
 "0x5b6ffe84611df757659a52f6313b252d021ed75ab88e428009de253117402fdc"
 ```
@@ -699,7 +699,7 @@ change owner permissions `(Authorization: owner, creator)`
 "0xce1509cb8a00020000000000040002"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x9", "type": "0x1", "input": "0xce1509cb8a00020000000000040002"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x9", "type": "0x1", "input": "0xce1509cb8a00020000000000040002"})
 // Result
 "0x785118298e2a32bb08c51cf3d68fdcf1e52b8111cabea94ad042ddba7a5db168"
 ```
@@ -724,7 +724,7 @@ Send amount of locked token `(Authorization: owner, creator)`
 "0xe0150add8a00020000000000040002880de0b6b3a7640000880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xa", "type": "0x1", "input": "0xe0150add8a00020000000000040002880de0b6b3a7640000880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0xa", "type": "0x1", "input": "0xe0150add8a00020000000000040002880de0b6b3a7640000880de0b6b3a7640000"})
 // Result
 "0x4f9e170913eae3d05f3fa3354d4b5850a1729d8237e7440884aaf55843083ba5"
 ```
@@ -748,7 +748,7 @@ Unlock transmitted token `(Authorization: owner, creator)`
 "0xd7150bd48a00020000000000040002880de0b6b3a7640000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xb", "type": "0x1", "input": "0xd7150bd48a00020000000000040002880de0b6b3a7640000"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0xb", "type": "0x1", "input": "0xd7150bd48a00020000000000040002880de0b6b3a7640000"})
 // Result
 "0xaf8f8dcfad0d03c0f33ff2084cb356db9d7b47dc228299f0b45298705f2c8949"
 ```
@@ -772,7 +772,7 @@ Reclaims transmitted lock token `(Authorization: owner, creator)`
 "0xd8150cd58a000200000000000400028902b5e3af16b1880000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xc", "type": "0x1", "input": "0xd8150cd58a000200000000000400028902b5e3af16b1880000"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0xc", "type": "0x1", "input": "0xd8150cd58a000200000000000400028902b5e3af16b1880000"})
 // Result
 "0x9fdac71548c4ba1c3b6e23f70ec6c75cbeee3ef435e672826877fa729ce6f39b"
 ```
@@ -795,7 +795,7 @@ Add amount to TotalLockSupply `(Authorization: creator)`
 "0xcd150dca8902b5e3af16b1880000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xd", "type": "0x1", "input": "0xcd150dca8902b5e3af16b1880000"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0xd", "type": "0x1", "input": "0xcd150dca8902b5e3af16b1880000"})
 // Result
 "0x16097c89a39a2f2f62793c111999f194f351dcb2b9cea87b4807d1fbc5f129f5"
 ```
@@ -818,7 +818,7 @@ Remove amount to Total Supply `(Authorization: creator)`
 "0xcd150eca8902b5e3af16b1880000"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xe", "type": "0x1", "input": "0xcd150eca8902b5e3af16b1880000"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0xe", "type": "0x1", "input": "0xcd150eca8902b5e3af16b1880000"})
 // Result
 "0x08e0a6d730c606c54d0ca7735628fc259b9ea73ad9b6e6651c13f5303ab76ae3"
 ```
@@ -840,7 +840,7 @@ Lock account `(Authorization: owner, creator)`
 "0xce150fcb8a00020000000000060002"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0xf", "type": "0x1", "input": "0xce150fcb8a00020000000000060002"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0xf", "type": "0x1", "input": "0xce150fcb8a00020000000000060002"})
 // Result
 "0xb7647db0f47e11ec32738d8cc4a77906cd175c3256879e5ca23b2a8c96d17848"
 ```
@@ -862,7 +862,7 @@ UnLock account `(Authorization: owner, creator)`
 "0xce1510cb8a00020000000000060002"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x10", "type": "0x1", "input": "0xce1510cb8a00020000000000060002"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc4134790c", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x10", "type": "0x1", "input": "0xce1510cb8a00020000000000060002"})
 // Result
 "0x41c5b560eca7c5d2666457f5745df1e1bcfbc746cf991042b51c32b99ff339c0"
 ```
@@ -893,7 +893,7 @@ Create an SCT30 contract.
 "0xde1e80db8b53796d436f6e74726163748353434e8a00020000000000060002"
 
 // Send SCT Transaction
-sym.sendTransaction({"from": "0x00020000000000060002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x12", "type": "0x1", "input": "0xde1e80db8b53796d436f6e74726163748353434e8a00020000000000060002"})
+sym.sendTransaction({"from": "0x00020000000000060002", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x12", "type": "0x1", "input": "0xde1e80db8b53796d436f6e74726163748353434e8a00020000000000060002"})
 // Result: Transaction Hash
 "0xecec96d8849dc2e289fdf4cd701118995aaa236661ec8e3e2e678d1cf98a820e"
 
@@ -944,7 +944,7 @@ Generates N items of SCT30. It is a bulk-capable function that can generate up t
 "0xf31e01f0d73183646f678201f486616e696d616c866d797065743180d732836361748201f486616e696d616c866d797065743280"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x13", "type": "0x1", "input": "0xf31e01f0d73183646f678201f486616e696d616c866d797065743180d732836361748201f486616e696d616c866d797065743280"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x13", "type": "0x1", "input": "0xf31e01f0d73183646f678201f486616e696d616c866d797065743180d732836361748201f486616e696d616c866d797065743280"})
 // Result
 "0x44588543af819fbf78ef97a05ba219568e7b81ecafe7488e9bda339c69d1fd0e"
 ```
@@ -968,7 +968,7 @@ SCT30 Item transfer `(Authorization: all)`
 "0xcf1e02cc8a0002000000000004000201"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x14", "type": "0x1", "input": "0xcf1e02cc8a0002000000000004000201"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x14", "type": "0x1", "input": "0xcf1e02cc8a0002000000000004000201"})
 // Result
 "0x765c060cdc172707fb3143e01bfbab0713fc1562b8643bfedb47047e063ba12c"
 ```
@@ -995,7 +995,7 @@ Send a delegated item via APPROVE `(Authorization: all)`
 "0xda1e03d78a000200000000000600028a0002000000000004000201"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x15", "type": "0x1", "input": "0xda1e03d78a000200000000000400028a0002000000000003000201"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x15", "type": "0x1", "input": "0xda1e03d78a000200000000000400028a0002000000000003000201"})
 // Result
 "0x35cdd7009e4ef8a5357180bfbb5776c7a499654a7423cdc578f75bcc90f74874"
 ```
@@ -1019,7 +1019,7 @@ Delegate some item to other users `(Authorization: all)`
 "0xcf1e04cc8a0002000000000004000201"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x16", "type": "0x1", "input": "0xcf1e04cc8a0002000000000004000201"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x16", "type": "0x1", "input": "0xcf1e04cc8a0002000000000004000201"})
 // Result
 "0x20ac6e573b515b3e0c6ed2ac79434a681ab08b58e7843066ec116f01551777d1"
 ```
@@ -1042,7 +1042,7 @@ SCT30 item pause `(Authorization: owner, creator)`
 "0xc41e05c101"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x17", "type": "0x1", "input": "0xc41e05c101"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x17", "type": "0x1", "input": "0xc41e05c101"})
 // Result
 "0x134d4751bc161e88af3f90e698a37ffc00cb2cdd11cdb497d5342d34058dee16"
 ```
@@ -1065,7 +1065,7 @@ SCT30 item unpause `(Authorization: owner, creator)`
 "0xc41e06c101"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x18", "type": "0x1", "input": "0xc41e06c101"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x18", "type": "0x1", "input": "0xc41e06c101"})
 // Result
 "0xf374e407c13e01e1bd542c0eeac3f44d02e0eb55946a155e003e1fb0bcccee33"
 ```
@@ -1088,7 +1088,7 @@ change owner permissions `(Authorization: owner, creator)`
 "0xce1e07cb8a00020000000000040002"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x19", "type": "0x1", "input": "0xce1e07cb8a00020000000000040002"})
+sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x19", "type": "0x1", "input": "0xce1e07cb8a00020000000000040002"})
 // Result
 "0xcdc432cb7975bb8930ac5740948007b686973b5fdc9ae2c7d4e30e898480cb40"
 ```
@@ -1119,7 +1119,7 @@ Create an SCT40 contract.
 "0xde1e80db8b53796d436f6e74726163748353434e8a00020000000000050002"
 
 // Send SCT Transaction
-sym.sendTransaction({"from": "0x00020000000000050002", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x0", "type": "0x1", "input": "0xde1e80db8b53796d436f6e74726163748353434e8a00020000000000050002"})
+sym.sendTransaction({"from": "0x00020000000000050002", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x0", "type": "0x1", "input": "0xde1e80db8b53796d436f6e74726163748353434e8a00020000000000050002"})
 // Result: Transaction Hash
 "0x6e5ec47d74d64a7f11b9921e610577fe3d958d96e7f50420415947c506355f69"
 
@@ -1171,7 +1171,7 @@ Generates N coupon items of SCT40. It is a bulk-capable function that can genera
 "0xf8542801f850de4186686f74646f67018966617374666f6f643189646973636f756e743180f04287636f75706f6e328201f48b72657374617572616e743189646973636f756e74318d68617070796269727468646179"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x152461a4284a938104ec", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x1", "type": "0x1", "input": "0xf8542801f850de4186686f74646f67018966617374666f6f643189646973636f756e743180f04287636f75706f6e328201f48b72657374617572616e743189646973636f756e74318d68617070796269727468646179"})
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x152461a4284a938104ec", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x1", "type": "0x1", "input": "0xf8542801f850de4186686f74646f67018966617374666f6f643189646973636f756e743180f04287636f75706f6e328201f48b72657374617572616e743189646973636f756e74318d68617070796269727468646179"})
 // Result
 "0xd5a9cbda4ea82c39dbe2c40c620ada6178130e9bc4ba2929645d7f63f8b23001"
 ```
@@ -1195,7 +1195,7 @@ SCT40 coupon Item transfer. `(Authorization: all)`
 "0xcf2802cc8a0002000000000004000201"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x2", "type": "0x1", "input": "0xcf2802cc8a0002000000000004000201"})
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x2", "type": "0x1", "input": "0xcf2802cc8a0002000000000004000201"})
 // Result
 "0xe2fe1d2898431fa45d90db6b6c80dab8f192e3dd302e99466921312bc94cb191"
 ```
@@ -1222,7 +1222,7 @@ Send a delegated coupon item via APPROVE `(Authorization: all)`
 "0xda2803d78a000200000000000500028a0002000000000004000201"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x3", "type": "0x1", "input": "0xda2803d78a000200000000000400028a0002000000000005000201"})
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x3", "type": "0x1", "input": "0xda2803d78a000200000000000400028a0002000000000005000201"})
 // Result
 "0x957e00b8c7807c7482a62cedd9b24fd950c23a4002d97155499b099461f0c0ce"
 ```
@@ -1246,7 +1246,7 @@ Delegate some item to other symid `(Authorization: all)`
 "0xcf2804cc8a0002000000000004000201"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x4", "type": "0x1", "input": "0xcf2804cc8a0002000000000004000201"})
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x4", "type": "0x1", "input": "0xcf2804cc8a0002000000000004000201"})
 // Result
 "0x64ea37a2061dd97ae26141c618aee47d6d3b86d574ce06ead8b05c4ffa939c24"
 ```
@@ -1269,7 +1269,7 @@ SCT40 coupon item use `(Authorization: owner, creator)`
 "0xc42805c101"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x5", "type": "0x1", "input": "0xc42805c101"})
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x5", "type": "0x1", "input": "0xc42805c101"})
 // Result
 "0xedfe1064f63209e87b5a4f96aff1c0b39ab5b28eaa058295a04bd23c6ecd2d5e"
 ```
@@ -1292,7 +1292,7 @@ SCT40 coupon item pause `(Authorization: owner, creator)`
 "0xc42806c101"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x6", "type": "0x1", "input": "0xc42806c101"})
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x6", "type": "0x1", "input": "0xc42806c101"})
 // Result
 "0xa67abde6d8892a8769d1177197851fa436650cff9b21b914ec42892723e8dc40"
 ```
@@ -1315,7 +1315,7 @@ SCT40 coupon item unpause `(Authorization: owner, creator)`
 "0xc42807c101"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x7", "type": "0x1", "input": "0xc42807c101"})
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x7", "type": "0x1", "input": "0xc42807c101"})
 // Result
 "0x58734cb968e4becaec3d64ee78b2c659dafd40baeefda0fc1dbedc8f7ae556ac"
 ```
@@ -1338,7 +1338,7 @@ change owner permissions `(Authorization: owner, creator)`
 "0xce2808cb8a00020000000000060002"
 
 // Send SCT Transaction
-sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x9184e72a000", "nonce": "0x8", "type": "0x1", "input": "0xce2808cb8a00020000000000060002"})
+sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8b86ca", "gas": "0x76cff0", "gasPrice": "0x5d21dba00", "nonce": "0x8", "type": "0x1", "input": "0xce2808cb8a00020000000000060002"})
 // Result
 "0x9c82fbb3f9072241e20782122b6b9113020e4d3c8cea37127371085f4126fca4"
 ```
