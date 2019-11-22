@@ -167,9 +167,9 @@ sct_data = [
   * `DATA`: Transaction hash
 
 ```js
-> var tx = {"0x6ec660ed4848fab13441cc9012532299465c1596e49187e1d44abfe8e50cd55a"}
+> var tx_hash = {"0x6ec660ed4848fab13441cc9012532299465c1596e49187e1d44abfe8e50cd55a"}
 
-> sym.getTransactionReceipt(tx)
+> sym.getTransactionReceipt(tx_hash)
 "result": {
     "blockHash": "0xf1333ee87332883e4a7e79489e5db9ef6b25d418211a2ff4cac1cff20c6fb379",
     "blockNumber": "0x541e",
