@@ -162,7 +162,7 @@ sct_data = [
 
 * [Get Transaction Receipt](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#sym_gettransactionreceipt>)
 * Parameters:
-  * `DATA`: Transaction hash
+* `DATA`: Transaction hash
 
 ```js
 > var tx_hash = {"0x6ec660ed4848fab13441cc9012532299465c1596e49187e1d44abfe8e50cd55a"}
