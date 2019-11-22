@@ -171,7 +171,7 @@ sct_data = [
 "result": {
     "blockHash": "0xf1333ee87332883e4a7e79489e5db9ef6b25d418211a2ff4cac1cff20c6fb379",
     "blockNumber": "0x541e",
-    "contractAddress": "0x34111b879e15e016eeb4",
+    "contractAddress": "0x34111b879e15e016eeb4", //sct_addr
     "cumulativeGasUsed": "0x19648",
     "from": "0x00020000000000020002",
     "gasUsed": "0x19648",
