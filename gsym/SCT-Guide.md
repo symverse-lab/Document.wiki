@@ -11,13 +11,13 @@
 
 ---
 
-#### 1. **Prepare KeyPair**
+### 1. **Prepare KeyPair**
 
  Transaction을 전송하기 위해서는 ECDSA secp256k1 Key 가 필요. SymID 발급 절차를 참조해서 SymID와 Key Store를 준비한다.
 
 ---
 
-#### 2. **Retrieve Transaction Nonce**
+### 2. **Retrieve Transaction Nonce**
 
 * [Get Transaction Count](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#sym_gettransactioncount>)
 
@@ -43,7 +43,7 @@
 
 ---
 
-#### 3. **Prepare Raw Transaction Data**
+### 3. **Prepare Raw Transaction Data**
 
 ##### a. Calculate Nonce
 
@@ -143,7 +143,7 @@ sct_data = [
 
 ---
 
-#### 4. Send Raw Transaction
+### 4. Send Raw Transaction
 
 * [Send Raw Transaction](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#sym_sendrawtransaction>)
 * Parameters:
@@ -158,7 +158,7 @@ sct_data = [
 
 ---
 
-#### 5. Retrieve Transaction Receipt
+### 5. Retrieve Transaction Receipt
 
 * [Get Transaction Receipt](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#sym_gettransactionreceipt>)
 * Parameters:
@@ -186,7 +186,7 @@ sct_data = [
 
 ---
 
-#### 6. Retrieve SCT Information
+### 6. Retrieve SCT Information
 
 * [getContract]()
 * Parameters:
