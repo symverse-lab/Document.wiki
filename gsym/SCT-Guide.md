@@ -194,7 +194,7 @@ sct_data = [
 
 ```js
 > var sct_addr = {"0x34111b879e15e016eeb4"}
-undefined
+
 > sct.getContract(sct_addr)
 "result": {
     "creator": "0x00020000000000020002",
