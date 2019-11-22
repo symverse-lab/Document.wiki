@@ -193,9 +193,9 @@ sct_data = [
   * `DATA`: Contract address
 
 ```js
-> var sct = {"0x34111b879e15e016eeb4"}
+> var sct_addr = {"0x34111b879e15e016eeb4"}
 undefined
-> sct.getContract(sct)
+> sct.getContract(sct_addr)
 "result": {
     "creator": "0x00020000000000020002",
     "name": "SymToken",
