@@ -101,6 +101,14 @@
     경우 Application Server가 해킹 등의 이유로 개인키를 분실 혹은 유출되었을 시
     Owner은 새로운 Spender를 지정하여 대응할 수 있다.
 
+**SCT 정밀도**
+=======================
+
+SCT 계약을 생성시 정밀도를 위하여 10^18 hug 단위로생성하기를 권장한다. 이는 SymScan등의 
+서비스에서 10^18 hug 를 정밀도로 하여 표시 하기 때문이다.
+
+See also [Prepare SCT-Data](https://github.com/symverse-lab/Document/wiki/SCT-Guide#b-prepare-sct-data)
+
 **SCT API**
 ===========
 [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API)
