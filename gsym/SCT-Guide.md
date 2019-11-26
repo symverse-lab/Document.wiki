@@ -95,7 +95,7 @@ sct_data = [
     "nonce": "0x17",
     "type": "0x1",
     "value": "0x9182a",
-    "workNodes": ["0x00020000000000030002"],
+    "workNodes": ["0x00020000000000030002"], // Transaction 을 전송할 Node의 base SymID를 입력한다. (3개까지 가능)
     "data": "eb1400e8845445535483545354930a0000000000000000000000000000000000008a00020000000000070002", //RLP encoded SCT data
     "extraData": ""
 }
