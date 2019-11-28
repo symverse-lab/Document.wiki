@@ -15,7 +15,7 @@
 - [SymReward](https://github.com/symverse-lab/Document/wiki/SymReward)
 
 
-# SDK
+# Resources
 - [symverse-php](https://github.com/symverse-lab/symverse-php)
 - [symjs](https://github.com/symverse-lab/symjs)
 - [SCT20 Sample Project](https://github.com/symverse-lab/sct20SampleProject)
