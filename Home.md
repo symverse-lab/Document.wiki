@@ -29,7 +29,7 @@ Welcome to the Symverse Official Wiki page!
    )
 
 
-## Developer Resources 
+## Resources for dApp Developer
 - [symverse-php](https://github.com/symverse-lab/symverse-php)
 - [symjs](https://github.com/symverse-lab/symjs)
 - [SCT20 Sample Project](https://github.com/symverse-lab/sct20SampleProject)
