@@ -120,7 +120,7 @@ See also [Prepare SCT-Data](https://github.com/symverse-lab/Document/wiki/SCT-Gu
 **SCT 계약을 생성하고 사용하기 위해서는 SYM Coin이 필요하다. Gas Fee는 해당
 SCT 함수 호출시 필요한 SYM Coin의 수이다.**
 
-*Total Gas = SCT Gas + Transaction Gas (단위: Hug)**
+*Total Gas = SCT Gas + Transaction Gas*
 
 | 종류  | 함수                       | 설명                  | SCT Gas    | Total Gas |
 |-------|---------------------------|-----------------------|-------:|----------:|
