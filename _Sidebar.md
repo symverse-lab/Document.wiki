@@ -26,6 +26,7 @@
 
 # Gsym
 - [Quick Guide](https://github.com/symverse-lab/Document/wiki/QuickGuide)
+- [GettingStart](https://github.com/symverse-lab/Document/wiki/GettingStart)
 - [SCT Guide](https://github.com/symverse-lab/Document/wiki/SCT-Guide)
 - [Bootnode API](https://github.com/symverse-lab/Document/wiki/Bootnode-API)
 - [Command Line Options](https://github.com/symverse-lab/Document/wiki/Command-Line-Options)
