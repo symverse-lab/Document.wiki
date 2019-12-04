@@ -38,14 +38,14 @@ For running as a test-net node, run Gsym with "--testnet" or "--networkid 2"
 option as follow.
 
 ```sh
-gsym --testnet
+$ gsym --testnet
 ```
 
 If you want to customize some environment such as data directory, ip, port, and
 so on, you can run Gsym with adding some options. An example is as follow.
 
 ```sh
-gsym --testnet --datadir ./node1 --port 3333  
+$ gsym --testnet --datadir ./node1 --port 3333  
 --rpc --rpcaddr "0.0.0.0" --rpcport 8545  
 --rpcapi "admin,sym,debug,net,personal,web3,pon,warrant,citizen,oracle,sct"  
 --verbosity 3 console
@@ -73,14 +73,14 @@ You can enter the console directly when a node is started with "console"
 command.
 
 ```sh
-gsym console
+$ gsym console
 ```
 
 The other way is to use "attach" command out of a node after the node is
 started.
 
 ```sh
-gsym attach rpc:http//127.0.0.1:8545
+$ gsym attach rpc:http//127.0.0.1:8545
 ```
 
 #### HTTP
@@ -163,7 +163,7 @@ account.
     -   Duration:int64 - Duration time to unlock account.
 
 ```sh
-curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0", "method":"personal_unlockAccount", "params":["0x000234aa518635e80002","passphrase",0], "id":1}' http://127.0.0.1:8545
+$ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0", "method":"personal_unlockAccount", "params":["0x000234aa518635e80002","passphrase",0], "id":1}' http://127.0.0.1:8545
 ```
 
 ## Send Transaction
@@ -179,7 +179,7 @@ transaction and signing it. You should manage your own keystore and signing proc
 -   sendTransaction
 
 ```sh
-curl -X POST -H "Content-Type: application/json; charset=utf-8" --data
+$ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data
 '{"jsonrpc":"2.0", "method":"sym_sendTransaction",
 "params":[{"from":"0x000234aa518635e80002","to":"0x00023627694a7abf0002","value":"0x9184e72a"}],
 "id":1}' http://127.0.0.1:8545
@@ -187,7 +187,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data
 -   sendRawTransaction
 
 ```sh
-curl -X POST -H "Content-Type: application/json; charset=utf-8" --data
+$ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data
 '{"jsonrpc":"2.0", "method":"sym_sendRawTransaction",
 "params":"0xf8738a0000000000000000000901850430e2340083015f908a00000000000000000009808002cb8a0000000000000000000901a068c19c97383288faa6373c8b058ed386753c767a3e4976937b2afca1515df875a0142de5cf2687167da8d13f51a4767536ea1473b6d46f76edfa644b04aa428901"],
 "id":1}' http://127.0.0.1:8545
