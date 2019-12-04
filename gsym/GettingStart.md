@@ -197,4 +197,4 @@ $ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data
 
 ### Registration of Account Flow
 
-![GettingStart](https://github.com/symverse-lab/Document/wiki/gsym/image/GettingStart.png)
+![GettingStart](https://github.com/symverse-lab/Document/wiki/gsym/image/GettingStart1.png)
