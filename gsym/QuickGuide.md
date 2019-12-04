@@ -1,14 +1,4 @@
 
-
-#  How to create new SymID?
-
-SymID is required to use SymVerse Blockchain. 
--   SymID can be issued using SymWallet(an app for Mobile).
--   Alternatively, you can directly link with the CA to issue SymID.
-
-Once completed normally, you can check the registered information by  
-[citizen_getCitizenBySymID](https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#citizen_getcitizenbysymid) method.
-
 # How to run Gsym
 
 ```sh
