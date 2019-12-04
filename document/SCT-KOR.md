@@ -68,9 +68,7 @@
 
 -   Owner
 
-    Owner는 Creator의 모든 권한을 가진다. 단, SCT21의 다음 두 기능 제외된다.<br>
-    -   SCT21_SUB_LOCK_AMOUNT<br>
-    -   SCT21_ADD_LOCK_AMOUNT
+    Owner는 Creator의 일부 권한을 가진다.
 
 -   Spender (Delegator)
 
