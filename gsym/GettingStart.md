@@ -90,9 +90,11 @@ client program. In detail, please check the manual of that program.
 
 The example of using "Curl" is as follow. You can also use your own program.
 
+```sh
 curl -X POST -H "Content-Type: application/json; charset=utf-8" --data
 '{"jsonrpc":"2.0", "method":"sym_getBalance",
 "params":["0x000234aa518635e80002","latest"], "id":1}' https://127.0.0.1:8545
+```
 
 #### Web Socket
 
