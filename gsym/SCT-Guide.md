@@ -21,7 +21,7 @@
 
 * [Get Transaction Count](<https://github.com/symverse-lab/Document/wiki/JSON-RPC-API#sym_gettransactioncount>)
 
- 동일한 SymID로 발행하는 Transaction은 매번 Transaction Nonce가 달라야 한다. 따라서 Blockchain Node에서 최종 Transaction Nonce를 조회하고 여기에 1을 더 하여 다음 Transaction Nonce로 사용한다.
+ 동일한 SymID로 발행하는 Transaction Nonce는 0부터 시작하는 일련번호이다. 따라서 Blockchain Node에서 최종 Transaction Count를 조회하여 다음 Transaction Nonce로 사용한다.
 
  요청 시 header값은 content-type: application/json으로 설정한다.
 
@@ -31,13 +31,13 @@
     "method": "sym_getTransactionCount",
     "id": "2",
     "jsonrpc": "2.0",
-    "params":["0x00020000000000070002", "latest"]
+    "params":["0x00020000000000070002", "pending"]
 }
 // return
 {
     "jsonrpc": "2.0",
     "id": "2",
-    "result": "0x16" // Transaction Nonce
+    "result": "0x16" // Transaction Count
 }
 ```
 
@@ -48,7 +48,7 @@
 ##### a. Calculate Nonce
 
 ```
- The Next Nonce = 0x16 + 1 = 0x17
+ The Next Nonce = 0x16 
 ```
 
 ##### b. Prepare SCT-Data
