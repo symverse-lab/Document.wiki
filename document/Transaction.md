@@ -126,7 +126,7 @@ In case of contract call, ‘to’ should be contract address.
 | value         | int       | the value sent with this transaction        |
 | input         | data      | []byte, rlp encoded data                    |
 | type          | int       | transaction type (`0: general(default)`, 1: sct, 2: deposit) |
-| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
+| workNodes     | []address | array, list of work nodes what deliver the transaction (count == 1)  |
 | extraData     | data      | []byte                                                                    |
 
 -   Contract transaction parameters
@@ -141,7 +141,7 @@ In case of contract call, ‘to’ should be contract address.
 | value         | int       | the value sent with this transaction        |
 | input         | data      | []byte, rlp encoded data (contract)         |
 | type          | int       | transaction type (`0: general(default)`, 1: sct, 2: deposit) |
-| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
+| workNodes     | []address | array, list of work nodes what deliver the transaction (count == 1)  |
 | extraData     | data      | []byte                                                                    |
 
 
@@ -181,7 +181,7 @@ If ‘to’ is nil, it is SCT creation. Otherwise it is SCT call(‘to’ should
 | value         | int       | not used                                                                 |
 | input         | data      | []byte, `rlp encoded data (sct)`                                         |
 | type          | int       | transaction type (0: general(default), `1: sct`, 2: deposit)             |
-| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3) |
+| workNodes     | []address | array, list of work nodes what deliver the transaction (count == 1) |
 | extraData     | data      | []byte                                                                    |
 
 In SCT processing, `input` fomart data has the following format. Invokes the [JSON RPC SCT API](https://github.com/symverse-lab/Document/wiki/JSON-RPC-SCT-API) through a set of Type, Method, and Parameter.
@@ -229,7 +229,7 @@ In case of deposit restoration, the deposit amount of the account state will be 
 | value         | int       | `amount of deposit`                                                       |
 | input         | data      | not used |
 | type          | int       | transaction type (0: general(default), 1: sct, `2: deposit`)              |
-| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
+| workNodes     | []address | array, list of work nodes what deliver the transaction (count == 1)  |
 | extraData     | data      | []byte                                                                    |
 
 ##  Example
