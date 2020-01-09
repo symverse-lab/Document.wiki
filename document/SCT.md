@@ -111,7 +111,7 @@ Gas Fee is the number of SYM Coins needed to call the SCT function.**
 
 | Type  | Function                  | Explanation                | SCT Gas | Total Gas |
 |-------|---------------------------|----------------------------|--------:|----------:|
-| SCT20 | SCT20_CREATE              | Create SCT20 contract      | 49,000  | 70,000    |
+| SCT20 | SCT20_CREATE              | Create SCT20 contract      | 49,000  | 8,049,000    |
 |       | SCT20_TRANSFER            | Transfer token             | 7,000   | 28,000    |
 |       | SCT20_TRANSFER_FROM       | Token delegation transfer  | 9,000   | 30,000    |
 |       | SCT20_APPROVE             | Token delegation           | 7,000   | 28,000    |
@@ -121,7 +121,7 @@ Gas Fee is the number of SYM Coins needed to call the SCT function.**
 |       | SCT20_PAUSE               | Contract suspension        | 4,000   | 23,000    |
 |       | SCT20_UNPAUSE             | Resume suspended contract  | 4,000   | 23,000    |
 |       | SCT20_TRANSFER_OWNER      | change owner               | 4,000   | 25,000    |
-| SCT21 | SCT21_CREATE              | Create SCT21 contract      | 50,000  | 71,000    |
+| SCT21 | SCT21_CREATE              | Create SCT21 contract      | 50,000  | 8,050,000    |
 |       | SCT21_TRANSFER            | Token transfer             | 8,000   | 29,000    |
 |       | SCT21_TRANSFER_FROM       | Token delegation transfer  | 10,000  | 31,000    |
 |       | SCT21_APPROVE             | Token delegation           | 8,000   | 29,000    |
@@ -138,7 +138,7 @@ Gas Fee is the number of SYM Coins needed to call the SCT function.**
 |       | SCT21_SUB_LOCK_AMOUNT     | Recall locked amount       | 6,000   | 27,000    |
 |       | SCT21_ACCOUNT_LOCK        | Account lockout            | 7,000   | 28,000    |
 |       | SCT21_ACCOUNT_UNLOCK      | Account unlock             | 7,000   | 28,000    |
-| SCT30 | SCT30_CREATE              | Create SCT30 contract      | 79,000  | 100,000   |
+| SCT30 | SCT30_CREATE              | Create SCT30 contract      | 79,000  | 8,079,000   |
 |       | SCT30_CREATE_ITEM         | Create SCT30 item          | 30,000  | 51,000    |
 |       | SCT30_TRANSFER            | Item transfer              | 14,000  | 35,000    |
 |       | SCT30_TRANSFER_FROM       | Transfer delegated item    | 16,000  | 37,000    |
@@ -146,7 +146,7 @@ Gas Fee is the number of SYM Coins needed to call the SCT function.**
 |       | SCT30_ITEM_PAUSE          | Pause item                 | 9,000   | 30,000    |
 |       | SCT30_ITEM_UNPAUSE        | Resume paused item         | 9,000   | 30,000    |
 |       | SCT30_TRANSFER_OWNER      | change owner               | 4,000   | 25,000    |
-| SCT40 | SCT40_CREATE              | Create SCT40 Contract      | 79,000  | 100,000   |
+| SCT40 | SCT40_CREATE              | Create SCT40 Contract      | 79,000  | 8,079,000   |
 |       | SCT40_CREATE_COUPON       | Create SCT40 Item          | 30,000  | 51,000    |
 |       | SCT40_TRANSFER            | Item transfer              | 14,000  | 35,000    |
 |       | SCT40_TRANSFER_FROM       | Transfer delegated item    | 16,000  | 37,000    |
