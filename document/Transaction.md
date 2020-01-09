@@ -36,7 +36,7 @@ Transaction data
 | value         | int       | the value sent with this transaction or amount of deposit                 |
 | input         | data      | []byte, rlp encoded data (contract or sct)                                |
 | type          | int       | transaction type (0: general(default), 1: sct, 2: deposit)                |
-| workNodes     | []address | array, list of work nodes what deliver the transaction (1 <= count <= 3)  |
+| workNodes     | []address | array, list of work nodes what deliver the transaction (count == 1)  |
 | extraData     | data      | []byte                                                                    |
 
 ※ Note
@@ -55,17 +55,17 @@ Transaction data
 
 Gas
 ===
-The fixed value of ‘gasPrice’ is 25 GHug (0x5d21dba00)
+The fixed value of ‘gasPrice’ is 100 GHug (0x174876e800)
 
 ```
 gas = base_gas
-    + (number of none-zero-byte)*68 
-    + (number of zero-byte)*4 
+    + (number of none-zero-byte)*680 
+    + (number of zero-byte)*40 
     + contract_operation_gas
 ```
 -   base_gas
-    - Smart contract or SCT creation('to' is nil): 53000(0xCF08)
-    - Otherwise: 21000(0x5208)
+    - Smart contract or SCT creation('to' is nil): 8000000(0x7a1200)
+    - Otherwise: 49000(0xbf68)
 -   contract_operation_gas
     - The gas paid for creating or running Smart contract or SCT. This follows gas table.
     - This is zero when the transaction is not for contract.
