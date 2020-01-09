@@ -112,15 +112,15 @@ Gas Fee is the number of SYM Coins needed to call the SCT function.**
 | Type  | Function                  | Explanation                | SCT Gas | Total Gas |
 |-------|---------------------------|----------------------------|--------:|----------:|
 | SCT20 | SCT20_CREATE              | Create SCT20 contract      | 49,000  | 8,049,000    |
-|       | SCT20_TRANSFER            | Transfer token             | 7,000   | 28,000    |
-|       | SCT20_TRANSFER_FROM       | Token delegation transfer  | 9,000   | 30,000    |
-|       | SCT20_APPROVE             | Token delegation           | 7,000   | 28,000    |
-|       | SCT20_DECREASE_ALLOWANCE  | Revoke token delegation    | 7,000   | 28,000    |
-|       | SCT20_MINT                | Issue additional token     | 7,000   | 28,000    |
-|       | SCT20_BURN                | Token burn                 | 7,000   | 28,000    |
-|       | SCT20_PAUSE               | Contract suspension        | 4,000   | 23,000    |
-|       | SCT20_UNPAUSE             | Resume suspended contract  | 4,000   | 23,000    |
-|       | SCT20_TRANSFER_OWNER      | change owner               | 4,000   | 25,000    |
+|       | SCT20_TRANSFER            | Transfer token             | 7,000   | 56,000    |
+|       | SCT20_TRANSFER_FROM       | Token delegation transfer  | 9,000   | 58,000    |
+|       | SCT20_APPROVE             | Token delegation           | 7,000   | 56,000    |
+|       | SCT20_DECREASE_ALLOWANCE  | Revoke token delegation    | 7,000   | 56,000    |
+|       | SCT20_MINT                | Issue additional token     | 7,000   | 56,000    |
+|       | SCT20_BURN                | Token burn                 | 7,000   | 56,000    |
+|       | SCT20_PAUSE               | Contract suspension        | 4,000   | 53,000    |
+|       | SCT20_UNPAUSE             | Resume suspended contract  | 4,000   | 53,000    |
+|       | SCT20_TRANSFER_OWNER      | change owner               | 4,000   | 53,000    |
 | SCT21 | SCT21_CREATE              | Create SCT21 contract      | 50,000  | 8,050,000    |
 |       | SCT21_TRANSFER            | Token transfer             | 8,000   | 29,000    |
 |       | SCT21_TRANSFER_FROM       | Token delegation transfer  | 10,000  | 31,000    |
