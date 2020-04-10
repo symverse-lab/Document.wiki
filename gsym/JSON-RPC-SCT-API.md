@@ -85,7 +85,7 @@ Create an SCT20 contract.
 -  Method : 0
 -  Parameters :
     1. `Name`: `STRING` - Contract(Token) Name
-    2. `Symbol`: `STRING` - Contract(Token) Symbol
+    2. `Symbol`: `STRING` - Contract(Token) Symbol. The length should be from 3 to 10.
     3. `Amount`: `QUANTITY` - Total Supply
     4. `Owner`: `DATA`, 10 Bytes - address of the contract owner.
 
@@ -450,7 +450,7 @@ Create an SCT21 contract.
 -  Method : 0
 -  Parameters :
     1. `Name`: `STRING` - Contract(Token) Name
-    2. `Symbol`: `STRING` - Contract(Token) Symbol
+    2. `Symbol`: `STRING` - Contract(Token) Symbol. The length should be from 3 to 10.
     3. `Amount`: `QUANTITY` - Total supply
     4. `LockAmount`: `QUANTITY` - Locked amount
     5. `Owner`: `DATA`, 10 Bytes - address of the contract owner
@@ -878,7 +878,7 @@ Create an SCT30 contract.
 -  Method : 0
 -  Parameters :
     1. `Name`: `STRING` - Contract(Token) Name
-    2. `Symbol`: `STRING` - Contract(Token) Symbol
+    2. `Symbol`: `STRING` - Contract(Token) Symbol. The length should be from 3 to 10.
     3. `Owner`: `DATA`, 10 Bytes - address of the contract owner.
 
 #### Example
@@ -1103,7 +1103,7 @@ Create an SCT40 contract.
 -  Method : 0
 -  Parameters :
     1. `Name`: `STRING` - Contract(Token) Name
-    2. `Symbol`: `STRING` - Contract(Token) Symbol
+    2. `Symbol`: `STRING` - Contract(Token) Symbol. The length should be from 3 to 10.
     3. `CPoint` : `QUANTITY` - Coupon Point
     4. `Owner`: `DATA`, 10 Bytes - address of the contract owner.
 
