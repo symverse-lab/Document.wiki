@@ -34,7 +34,7 @@ Welcome to the Symverse Official Wiki page!
 - [symjs](https://github.com/symverse-lab/symjs)
 - [SCT20(Token) Sample Project](https://github.com/symverse-lab/sct20SampleProject)
 - [SCT21(Token with lock feature) Sample Project](https://github.com/symverse-lab/sct21SampleProject)
-- [SymVote Example](https://github.com/symverse-lab/symvote)
+- [SymVote Library Example](https://github.com/symverse-lab/symvote)
 - [SymWallet Android SDK Guide](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK)
    (
       [kor](https://github.com/symverse-lab/Document/wiki/SymWallet_Android_SDK-KOR)
