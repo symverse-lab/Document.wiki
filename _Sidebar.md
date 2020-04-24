@@ -18,8 +18,9 @@
 # Resources
 - [symverse-php](https://github.com/symverse-lab/symverse-php)
 - [symjs](https://github.com/symverse-lab/symjs)
-- [SCT20 Sample Project](https://github.com/symverse-lab/sct20SampleProject)
-- [SCT21 Sample Project](https://github.com/symverse-lab/sct21SampleProject)
+- [SCT20(Token) Sample Project](https://github.com/symverse-lab/sct20SampleProject)
+- [SCT21(Token with lock feature) Sample Project](https://github.com/symverse-lab/sct21SampleProject)
+- [Vote C Library and Example (SCT50/51)](https://github.com/symverse-lab/symvote)
 - [SymWallet Android SDK](https://github.com/symverse-lab/WalletSDK-Android) 
 - [symgw](https://github.com/symverse-lab/symgw)
 - [sym-netstats](https://github.com/symverse-lab/sym-netstats)
