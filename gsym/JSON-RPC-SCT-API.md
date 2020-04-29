@@ -36,41 +36,56 @@ Contracts APIs based on SCT Type and Method.
 
 - `SCT20`: Contract template that implements the interface of ERC20.
 - `SCT21`: Contract added lock function to sct20.
+- `SCT22`: Contract template that implements the authorized transfer.
 - `SCT30`: Contract template that implements the interface of ERC721.
 - `SCT40`: SCT30 based coupon contract template.
+- `SCT51`: Contract template that implements the management of Vote service.
+- `SCT52`: Contract template that implements the Voting service.
 
-| [SCT20](#sct20)                                   | [SCT30](#sct30)                             | [SCT40](#sct40)                               |
-| :------------------------------------------------ | :------------------------------------------ | --------------------------------------------- |
-| [SCT20_CREATE](#sct20_create)                     | [SCT30_CREATE](#sct30_create)               | [SCT40_CREATE](#sct40_create)                 |
-| [SCT20_TRANSFER](#sct20_transfer)                 | [SCT30_CREATE_ITEM](#sct30_create_item)     | [SCT40_CREATE_COUPON](#sct40_create_coupon)   |
-| [SCT20_TRANSFER_FROM](#sct20_transfer_from)       | [SCT30_TRANSFER](#sct30_transfer)           | [SCT40_TRANSFER](#sct40_transfer)             |
-| [SCT20_APPROVE](#sct20_approve)                   | [SCT30_TRANSFER_FROM](#sct30_transfer_from) | [SCT40_TRANSFER_FROM](#sct40_transfer_from)   |
-| [SCT20_DECREASE_APPROVE](#sct20_decrease_approve) | [SCT30_APPROVE](#sct30_approve)             | [SCT40_APPROVE](#sct40_approve)               |
-| [SCT20_MINT](#sct20_mint)                         | [SCT30_ITEM_PAUSE](#sct30_item_pause)       | [SCT40_COUPON_USE](#sct40_coupon_use)         |
-| [SCT20_BURN](#sct20_burn)                         | [SCT30_ITEM_UNPAUSE](#sct30_item_unpause)   | [SCT40_COUPON_PAUSE](#sct40_coupon_pause)     |
-| [SCT20_PAUSE](#sct20_pause)                       |                                             | [SCT40_COUPON_UNPAUSE](#sct40_coupon_unpause) |
-| [SCT20_UNPAUSE](#sct20_unpause)                   |                                             |                                               |
-| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner)         | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner) |
+| [SCT20](#sct20)                                       | [SCT30](#sct30)                               | [SCT40](#sct40)                               |
+| :--------------------------------                     | :-------------------------------------------  | --------------------------                    |
+| [SCT20_CREATE](#sct20_create)                         | [SCT30_CREATE](#sct30_create)                 | [SCT40_CREATE](#sct40_create)                 |
+| [SCT20_TRANSFER](#sct20_transfer)                     | [SCT30_CREATE_ITEM](#sct30_create_item)       | [SCT40_CREATE_COUPON](#sct40_create_coupon)   |
+| [SCT20_TRANSFER_FROM](#sct20_transfer_from)           | [SCT30_TRANSFER](#sct30_transfer)             | [SCT40_TRANSFER](#sct40_transfer)             |
+| [SCT20_APPROVE](#sct20_approve)                       | [SCT30_TRANSFER_FROM](#sct30_transfer_from)   | [SCT40_TRANSFER_FROM](#sct40_transfer_from)   |
+| [SCT20_DECREASE_APPROVE](#sct20_decrease_approve) |                                               |
+| [SCT20_MINT](#sct20_mint)                             | [SCT30_APPROVE](#sct30_approve)               | [SCT40_APPROVE](#sct40_approve)               |
+| [SCT20_BURN](#sct20_burn)                             | [SCT30_ITEM_PAUSE](#sct30_item_pause)         | [SCT40_COUPON_USE](#sct40_coupon_use)         |
+| [SCT20_PAUSE](#sct20_pause)                           | [SCT30_ITEM_UNPAUSE](#sct30_item_unpause)     | [SCT40_COUPON_PAUSE](#sct40_coupon_pause)     |
+| [SCT20_UNPAUSE](#sct20_unpause)                       |                                               | [SCT40_COUPON_UNPAUSE](#sct40_coupon_unpause) |             
+| [SCT20_TRANSFER_OWNER](#sct20_transfer_owner)         | [SCT30_TRANSFER_OWNER](#sct30_transfer_owner) | [SCT40_TRANSFER_OWNER](#sct40_transfer_owner) |                                                                    
 
-| [SCT21](#sct21)                                      
-| :--------------------------------                    
-| [SCT21_CREATE](#sct21_create)                        
-| [SCT21_TRANSFER](#sct21_transfer)                    
-| [SCT21_TRANSFER_FROM](#sct21_transfer_from)          
-| [SCT21_APPROVE](#sct21_approve)                      
-| [SCT21_DECREASE_APPROVE](#sct21_decrease_approve)
-| [SCT21_MINT](#sct21_mint)                            
-| [SCT21_BURN](#sct21_burn)                            
-| [SCT21_PAUSE](#sct21_pause)                          
-| [SCT21_UNPAUSE](#sct21_unpause)                      
-| [SCT21_TRANSFER_OWNER](#sct21_transfer_owner)
-| [SCT21_LOCK_TRANSFER](#sct21_lock_transfer)
-| [SCT21_UNLOCK_AMOUNT](#sct21_unlock_amount)
-| [SCT21_RESTORE_LOCK_AMOUNT](#sct21_restore_lock_amount)
-| [SCT21_ADD_LOCK_AMOUNT](#sct21_add_lock_amount)
-| [SCT21_SUB_LOCK_AMOUNT](#sct21_sub_lock_amount)
-| [SCT21_ACCOUNT_LOCK](#sct21_account_lock)
-| [SCT21_ACCOUNT_UNLOCK](#sct21_account_unlock)
+| [SCT21](#sct21)                                           |  [SCT22](#sct22)                                           |
+| :-----------------------------------------------------    |  :-----------------------------------------------------    |
+| [SCT21_CREATE](#sct21_create)                             |  [SCT22_CREATE](#sct21_create)                             |
+| [SCT21_TRANSFER](#sct21_transfer)                         |  [SCT22_TRANSFER](#sct21_transfer)                         |
+| [SCT21_TRANSFER_FROM](#sct21_transfer_from)               |                                                            |
+| [SCT21_APPROVE](#sct21_approve)                           |                                                            |
+| [SCT21_DECREASE_APPROVE](#sct21_decrease_approve)         |                                                            |
+| [SCT21_MINT](#sct21_mint)                                 |  [SCT22_MINT](#sct21_mint)                                 |
+| [SCT21_BURN](#sct21_burn)                                 |  [SCT22_BURN](#sct21_burn)                                 |
+| [SCT21_PAUSE](#sct21_pause)                               |  [SCT22_PAUSE](#sct21_pause)                               |
+| [SCT21_UNPAUSE](#sct21_unpause)                           |  [SCT22_UNPAUSE](#sct21_unpause)                           |
+| [SCT21_TRANSFER_OWNER](#sct21_transfer_owner)             |  [SCT22_TRANSFER_OWNER](#sct21_transfer_owner)             |
+| [SCT21_LOCK_TRANSFER](#sct21_lock_transfer)               |  [SCT22_SET_AUTHORITY](#sct22_set_authority)               |
+| [SCT21_UNLOCK_AMOUNT](#sct21_unlock_amount)               |                                                            |
+| [SCT21_RESTORE_LOCK_AMOUNT](#sct21_restore_lock_amount)   |                                                            |
+| [SCT21_ADD_LOCK_AMOUNT](#sct21_add_lock_amount)           |                                                            |
+| [SCT21_SUB_LOCK_AMOUNT](#sct21_sub_lock_amount)           |                                                            |
+| [SCT21_ACCOUNT_LOCK](#sct21_account_lock)                 |                                                            |
+| [SCT21_ACCOUNT_UNLOCK](#sct21_account_unlock)             |                                                            |
+
+  
+
+| [SCT50](#sct50)                                           | [SCT51](#sct51)                                           |
+| :-------------------------------------------------------- | :-------------------------------------------------------- |
+| [SCT50_CREATE](#sct50_create)                             | [SCT51_CREATE_POLL](#sct51_create_poll)                   |
+| [SCT50_ADD_POLL_CREATORS](#sct50_add_poll_creators)       | [SCT51_VOTE_IN_POLL](#sct51_vote_in_poll)                 |
+| [SCT50_ROMOVE_POLL_CREATORS](#sct50_remove_poll_cretors)  | [SCT51_UNSTAKE_TOKENS](#sct51_unstake_tokens)             |
+|                                                           | [SCT51_EMERGENCY_STOP_POLL](#sct51_emergency_stop_poll)   |
+|                                                           | [SCT51_FINISH_POLL](#sct51_finish_poll)                   |
+|                                                           | [SCT51_WRITE_POLL_RESULTS](#sct51_write_poll_results)     |
+
 
 
 
