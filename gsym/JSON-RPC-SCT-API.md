@@ -57,16 +57,16 @@ Contracts APIs based on SCT Type and Method.
 
 | [SCT21](#sct21)                                           |  [SCT22](#sct22)                                           |
 | :-----------------------------------------------------    |  :-----------------------------------------------------    |
-| [SCT21_CREATE](#sct21_create)                             |  [SCT22_CREATE](#sct21_create)                             |
-| [SCT21_TRANSFER](#sct21_transfer)                         |  [SCT22_TRANSFER](#sct21_transfer)                         |
+| [SCT21_CREATE](#sct21_create)                             |  [SCT22_CREATE](#sct22_create)                             |
+| [SCT21_TRANSFER](#sct21_transfer)                         |  [SCT22_TRANSFER](#sct22_transfer)                         |
 | [SCT21_TRANSFER_FROM](#sct21_transfer_from)               |                                                            |
 | [SCT21_APPROVE](#sct21_approve)                           |                                                            |
 | [SCT21_DECREASE_APPROVE](#sct21_decrease_approve)         |                                                            |
-| [SCT21_MINT](#sct21_mint)                                 |  [SCT22_MINT](#sct21_mint)                                 |
-| [SCT21_BURN](#sct21_burn)                                 |  [SCT22_BURN](#sct21_burn)                                 |
-| [SCT21_PAUSE](#sct21_pause)                               |  [SCT22_PAUSE](#sct21_pause)                               |
-| [SCT21_UNPAUSE](#sct21_unpause)                           |  [SCT22_UNPAUSE](#sct21_unpause)                           |
-| [SCT21_TRANSFER_OWNER](#sct21_transfer_owner)             |  [SCT22_TRANSFER_OWNER](#sct21_transfer_owner)             |
+| [SCT21_MINT](#sct21_mint)                                 |  [SCT22_MINT](#sct22_mint)                                 |
+| [SCT21_BURN](#sct21_burn)                                 |  [SCT22_BURN](#sct22_burn)                                 |
+| [SCT21_PAUSE](#sct21_pause)                               |  [SCT22_PAUSE](#sct22_pause)                               |
+| [SCT21_UNPAUSE](#sct21_unpause)                           |  [SCT22_UNPAUSE](#sct22_unpause)                           |
+| [SCT21_TRANSFER_OWNER](#sct21_transfer_owner)             |  [SCT22_TRANSFER_OWNER](#sct22_transfer_owner)             |
 | [SCT21_LOCK_TRANSFER](#sct21_lock_transfer)               |  [SCT22_SET_AUTHORITY](#sct22_set_authority)               |
 | [SCT21_UNLOCK_AMOUNT](#sct21_unlock_amount)               |                                                            |
 | [SCT21_RESTORE_LOCK_AMOUNT](#sct21_restore_lock_amount)   |                                                            |
