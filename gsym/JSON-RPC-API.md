@@ -1,6 +1,7 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Contents** 
+
+**Contents**
 
 - [JSON RPC API](#json-rpc-api)
   - [JavaScript API](#javascript-api)
@@ -10,242 +11,274 @@
   - [Oracle parameters](#oracle-parameters)
   - [Curl Examples Explained](#curl-examples-explained)
   - [JSON RPC API Reference](#json-rpc-api-reference)
-      - [web3_clientVersion](#web3_clientversion)
-        - [Parameters](#parameters)
-        - [Returns](#returns)
-        - [Example](#example)
-      - [web3_sha3](#web3_sha3)
-        - [Parameters](#parameters-1)
-        - [Returns](#returns-1)
-        - [Example](#example-1)
-      - [net_version](#net_version)
-        - [Parameters](#parameters-2)
-        - [Returns](#returns-2)
-        - [Example](#example-2)
-      - [net_listening](#net_listening)
-        - [Parameters](#parameters-3)
-        - [Returns](#returns-3)
-        - [Example](#example-3)
-      - [net_peerCount](#net_peercount)
-        - [Parameters](#parameters-4)
-        - [Returns](#returns-4)
-        - [Example](#example-4)
-      - [sym_protocolVersion](#sym_protocolversion)
-        - [Parameters](#parameters-5)
-        - [Returns](#returns-5)
-        - [Example](#example-5)
-      - [sym_syncing](#sym_syncing)
-        - [Parameters](#parameters-6)
-        - [Returns](#returns-6)
-        - [Example](#example-6)
-      - [sym_symbase](#sym_symbase)
-        - [Parameters](#parameters-7)
-        - [Returns](#returns-7)
-        - [Example](#example-7)
-      - [sym_gasPrice](#sym_gasprice)
-        - [Parameters](#parameters-8)
-        - [Returns](#returns-8)
-        - [Example](#example-8)
-      - [sym_accounts](#sym_accounts)
-        - [Parameters](#parameters-9)
-        - [Returns](#returns-9)
-        - [Example](#example-9)
-      - [sym_blockNumber](#sym_blocknumber)
-        - [Parameters](#parameters-10)
-        - [Returns](#returns-10)
-        - [Example](#example-10)
-      - [sym_getBalance](#sym_getbalance)
-        - [Parameters](#parameters-11)
-        - [Returns](#returns-11)
-        - [Example](#example-11)
-      - [sym_getTransactionCount](#sym_gettransactioncount)
-        - [Parameters](#parameters-12)
-        - [Returns](#returns-12)
-        - [Example](#example-12)
-      - [sym_getBlockTransactionCountByHash](#sym_getblocktransactioncountbyhash)
-        - [Parameters](#parameters-13)
-        - [Returns](#returns-13)
-        - [Example](#example-13)
-      - [sym_getBlockTransactionCountByNumber](#sym_getblocktransactioncountbynumber)
-        - [Parameters](#parameters-14)
-        - [Returns](#returns-14)
-        - [Example](#example-14)
-      - [sym_getCode](#sym_getcode)
-        - [Parameters](#parameters-15)
-        - [Returns](#returns-15)
-        - [Example](#example-15)
-      - [sym_sign](#sym_sign)
-        - [Parameters](#parameters-16)
-        - [Returns](#returns-16)
-        - [Example](#example-16)
-      - [sym_sendTransaction](#sym_sendtransaction)
-        - [Parameters](#parameters-17)
-        - [Returns](#returns-17)
-        - [Example](#example-17)
-      - [sym_sendRawTransaction](#sym_sendrawtransaction)
-        - [Parameters](#parameters-18)
-        - [Returns](#returns-18)
-        - [Example](#example-18)
-      - [sym_call](#sym_call)
-        - [Parameters](#parameters-19)
-        - [Returns](#returns-19)
-        - [Example](#example-19)
-      - [sym_estimateGas](#sym_estimategas)
-        - [Parameters](#parameters-20)
-        - [Returns](#returns-20)
-        - [Example](#example-20)
-      - [sym_getBlockByHash](#sym_getblockbyhash)
-        - [Parameters](#parameters-21)
-        - [Returns](#returns-21)
-        - [Example](#example-21)
-      - [sym_getBlockByNumber](#sym_getblockbynumber)
-        - [Parameters](#parameters-22)
-        - [Returns](#returns-22)
-        - [Example](#example-22)
-      - [sym_getTransactionByHash](#sym_gettransactionbyhash)
-        - [Parameters](#parameters-23)
-        - [Returns](#returns-23)
-        - [Example](#example-23)
-      - [sym_getTransactionByBlockHashAndIndex](#sym_gettransactionbyblockhashandindex)
-        - [Parameters](#parameters-24)
-        - [Returns](#returns-24)
-        - [Example](#example-24)
-      - [sym_getTransactionByBlockNumberAndIndex](#sym_gettransactionbyblocknumberandindex)
-        - [Parameters](#parameters-25)
-        - [Returns](#returns-25)
-        - [Example](#example-25)
-      - [sym_getTransactionReceipt](#sym_gettransactionreceipt)
-        - [Parameters](#parameters-26)
-        - [Returns](#returns-26)
-        - [Example](#example-26)
-      - [sym_getDeposit](#sym_getdeposit)
-        - [Parameters](#parameters-27)
-        - [Returns](#returns-27)
-        - [Example](#example-27)
-      - [sym_setDeposit](#sym_setdeposit)
-        - [Parameters](#parameters-28)
-        - [Returns](#returns-28)
-        - [Example](#example-28)
-      - [sym_restoreDeposit](#sym_restoredeposit)
-        - [Parameters](#parameters-29)
-        - [Returns](#returns-29)
-        - [Example](#example-29)
-      - [warrant_blockNumber](#warrant_blocknumber)
-        - [Parameters](#parameters-30)
-        - [Returns](#returns-30)
-        - [Example](#example-30)
-      - [warrant_getWarrantsByBlockHash](#warrant_getwarrantsbyblockhash)
-        - [Parameters](#parameters-31)
-        - [Returns](#returns-31)
-        - [Example](#example-31)
-      - [warrant_getWarrantsByBlockNumber](#warrant_getwarrantsbyblocknumber)
-        - [Parameters](#parameters-32)
-        - [Returns](#returns-32)
-        - [Example](#example-32)
-      - [warrant_getBlockByHash](#warrant_getblockbyhash)
-        - [Parameters](#parameters-33)
-        - [Returns](#returns-33)
-        - [Example](#example-33)
-      - [warrant_getBlockByNumber](#warrant_getblockbynumber)
-        - [Parameters](#parameters-34)
-        - [Returns](#returns-34)
-        - [Example](#example-34)
-      - [citizen_sendCitizen](#citizen_sendcitizen)
-        - [Parameters](#parameters-35)
-        - [Returns](#returns-35)
-        - [Example](#example-35)
-      - [citizen_sendRawCitizen](#citizen_sendrawcitizen)
-        - [Parameters](#parameters-36)
-        - [Returns](#returns-36)
-        - [Example](#example-36)
-      - [citizen_getCitizenByHash](#citizen_getcitizenbyhash)
-        - [Parameters](#parameters-37)
-        - [Returns](#returns-37)
-        - [Example](#example-37)
-      - [citizen_getRawCitizenByHash](#citizen_getrawcitizenbyhash)
-        - [Parameters](#parameters-38)
-        - [Returns](#returns-38)
-        - [Example](#example-38)
-      - [citizen_getCitizenBySymID](#citizen_getcitizenbysymid)
-        - [Parameters](#parameters-39)
-        - [Returns](#returns-39)
-        - [Example](#example-39)
-      - [citizen_getRawCitizenBySymID](#citizen_getrawcitizenbysymid)
-        - [Parameters](#parameters-40)
-        - [Returns](#returns-40)
-        - [Example](#example-40)
-      - [citizen_getCitizensByBlockNumber](#citizen_getcitizensbyblocknumber)
-        - [Parameters](#parameters-41)
-        - [Returns](#returns-41)
-        - [Example](#example-41)
-      - [citizen_getCitizenCount](#citizen_getcitizencount)
-        - [Parameters](#parameters-42)
-        - [Returns](#returns-42)
-        - [Example](#example-42)
-      - [citizen_pendingCitizens](#citizen_pendingcitizens)
-        - [Parameters](#parameters-43)
-        - [Returns](#returns-43)
-        - [Example](#example-43)
-      - [citizen_blockNumber](#citizen_blocknumber)
-        - [Parameters](#parameters-44)
-        - [Returns](#returns-44)
-        - [Example](#example-44)
-      - [citizen_getBlockByHash](#citizen_getblockbyhash)
-        - [Parameters](#parameters-45)
-        - [Returns](#returns-45)
-        - [Example](#example-45)
-      - [citizen_getBlockByNumber](#citizen_getblockbynumber)
-        - [Parameters](#parameters-46)
-        - [Returns](#returns-46)
-        - [Example](#example-46)
-      - [citizen_getBlockCitizenCountByHash](#citizen_getblockcitizencountbyhash)
-        - [Parameters](#parameters-47)
-        - [Returns](#returns-47)
-        - [Example](#example-47)
-      - [citizen_getBlockCitizenCountByNumber](#citizen_getblockcitizencountbynumber)
-        - [Parameters](#parameters-48)
-        - [Returns](#returns-48)
-        - [Example](#example-48)
-      - [oracle_sendOracle](#oracle_sendoracle)
-        - [Parameters](#parameters-49)
-        - [Returns](#returns-49)
-        - [Example](#example-49)
-      - [oracle_sendRawOracle](#oracle_sendraworacle)
-        - [Parameters](#parameters-50)
-        - [Returns](#returns-50)
-        - [Example](#example-50)
-      - [oracle_sendOracleJSON](#oracle_sendoraclejson)
-        - [Parameters](#parameters-51)
-        - [Returns](#returns-51)
-        - [Example](#example-51)
-      - [oracle_getOracleByHash](#oracle_getoraclebyhash)
-        - [Parameters](#parameters-52)
-        - [Returns](#returns-52)
-        - [Example](#example-52)
-      - [oracle_getRawOracleByHash](#oracle_getraworaclebyhash)
-        - [Parameters](#parameters-53)
-        - [Returns](#returns-53)
-        - [Example](#example-53)
-      - [oracle_getOracleCount](#oracle_getoraclecount)
-        - [Parameters](#parameters-54)
-        - [Returns](#returns-54)
-        - [Example](#example-54)
-      - [oracle_pendingOracles](#oracle_pendingoracles)
-        - [Parameters](#parameters-55)
-        - [Returns](#returns-55)
-        - [Example](#example-55)
-      - [oracle_blockNumber](#oracle_blocknumber)
-        - [Parameters](#parameters-56)
-        - [Returns](#returns-56)
-        - [Example](#example-56)
-      - [oracle_getBlockByHash](#oracle_getblockbyhash)
-        - [Parameters](#parameters-57)
-        - [Returns](#returns-57)
-        - [Example](#example-57)
-      - [oracle_getBlockByNumber](#oracle_getblockbynumber)
-        - [Parameters](#parameters-58)
-        - [Returns](#returns-58)
-        - [Example](#example-58)
+    - [web3_clientVersion](#web3_clientversion)
+      - [Parameters](#parameters)
+      - [Returns](#returns)
+      - [Example](#example)
+    - [web3_sha3](#web3_sha3)
+      - [Parameters](#parameters-1)
+      - [Returns](#returns-1)
+      - [Example](#example-1)
+    - [net_version](#net_version)
+      - [Parameters](#parameters-2)
+      - [Returns](#returns-2)
+      - [Example](#example-2)
+    - [net_listening](#net_listening)
+      - [Parameters](#parameters-3)
+      - [Returns](#returns-3)
+      - [Example](#example-3)
+    - [net_peerCount](#net_peercount)
+      - [Parameters](#parameters-4)
+      - [Returns](#returns-4)
+      - [Example](#example-4)
+    - [sym_protocolVersion](#sym_protocolversion)
+      - [Parameters](#parameters-5)
+      - [Returns](#returns-5)
+      - [Example](#example-5)
+    - [sym_syncing](#sym_syncing)
+      - [Parameters](#parameters-6)
+      - [Returns](#returns-6)
+      - [Example](#example-6)
+    - [sym_symbase](#sym_symbase)
+      - [Parameters](#parameters-7)
+      - [Returns](#returns-7)
+      - [Example](#example-7)
+    - [sym_gasPrice](#sym_gasprice)
+      - [Parameters](#parameters-8)
+      - [Returns](#returns-8)
+      - [Example](#example-8)
+    - [sym_accounts](#sym_accounts)
+      - [Parameters](#parameters-9)
+      - [Returns](#returns-9)
+      - [Example](#example-9)
+    - [sym_blockNumber](#sym_blocknumber)
+      - [Parameters](#parameters-10)
+      - [Returns](#returns-10)
+      - [Example](#example-10)
+    - [sym_getBalance](#sym_getbalance)
+      - [Parameters](#parameters-11)
+      - [Returns](#returns-11)
+      - [Example](#example-11)
+    - [sym_getTransactionCount](#sym_gettransactioncount)
+      - [Parameters](#parameters-12)
+      - [Returns](#returns-12)
+      - [Example](#example-12)
+    - [sym_getBlockTransactionCountByHash](#sym_getblocktransactioncountbyhash)
+      - [Parameters](#parameters-13)
+      - [Returns](#returns-13)
+      - [Example](#example-13)
+    - [sym_getBlockTransactionCountByNumber](#sym_getblocktransactioncountbynumber)
+      - [Parameters](#parameters-14)
+      - [Returns](#returns-14)
+      - [Example](#example-14)
+    - [sym_getCode](#sym_getcode)
+      - [Parameters](#parameters-15)
+      - [Returns](#returns-15)
+      - [Example](#example-15)
+    - [sym_sign](#sym_sign)
+      - [Parameters](#parameters-16)
+      - [Returns](#returns-16)
+      - [Example](#example-16)
+    - [sym_sendTransaction](#sym_sendtransaction)
+      - [Parameters](#parameters-17)
+      - [Returns](#returns-17)
+      - [Example](#example-17)
+    - [sym_sendRawTransaction](#sym_sendrawtransaction)
+      - [Parameters](#parameters-18)
+      - [Returns](#returns-18)
+      - [Example](#example-18)
+    - [sym_call](#sym_call)
+      - [Parameters](#parameters-19)
+      - [Returns](#returns-19)
+      - [Example](#example-19)
+    - [sym_estimateGas](#sym_estimategas)
+      - [Parameters](#parameters-20)
+      - [Returns](#returns-20)
+      - [Example](#example-20)
+    - [sym_getBlockByHash](#sym_getblockbyhash)
+      - [Parameters](#parameters-21)
+      - [Returns](#returns-21)
+      - [Example](#example-21)
+    - [sym_getBlockByNumber](#sym_getblockbynumber)
+      - [Parameters](#parameters-22)
+      - [Returns](#returns-22)
+      - [Example](#example-22)
+    - [sym_getTransactionByHash](#sym_gettransactionbyhash)
+      - [Parameters](#parameters-23)
+      - [Returns](#returns-23)
+      - [Example](#example-23)
+    - [sym_getTransactionByBlockHashAndIndex](#sym_gettransactionbyblockhashandindex)
+      - [Parameters](#parameters-24)
+      - [Returns](#returns-24)
+      - [Example](#example-24)
+    - [sym_getTransactionByBlockNumberAndIndex](#sym_gettransactionbyblocknumberandindex)
+      - [Parameters](#parameters-25)
+      - [Returns](#returns-25)
+      - [Example](#example-25)
+    - [sym_getTransactionReceipt](#sym_gettransactionreceipt)
+      - [Parameters](#parameters-26)
+      - [Returns](#returns-26)
+      - [Example](#example-26)
+    - [sym_getDeposit](#sym_getdeposit)
+      - [Parameters](#parameters-27)
+      - [Returns](#returns-27)
+      - [Example](#example-27)
+    - [sym_setDeposit](#sym_setdeposit)
+      - [Parameters](#parameters-28)
+      - [Returns](#returns-28)
+      - [Example](#example-28)
+    - [sym_restoreDeposit](#sym_restoredeposit)
+      - [Parameters](#parameters-29)
+      - [Returns](#returns-29)
+      - [Example](#example-29)
+    - [warrant_blockNumber](#warrant_blocknumber)
+      - [Parameters](#parameters-30)
+      - [Returns](#returns-30)
+      - [Example](#example-30)
+    - [warrant_getWarrantsByBlockHash](#warrant_getwarrantsbyblockhash)
+      - [Parameters](#parameters-31)
+      - [Returns](#returns-31)
+      - [Example](#example-31)
+    - [warrant_getWarrantsByBlockNumber](#warrant_getwarrantsbyblocknumber)
+      - [Parameters](#parameters-32)
+      - [Returns](#returns-32)
+      - [Example](#example-32)
+    - [warrant_getBlockByHash](#warrant_getblockbyhash)
+      - [Parameters](#parameters-33)
+      - [Returns](#returns-33)
+      - [Example](#example-33)
+    - [warrant_getBlockByNumber](#warrant_getblockbynumber)
+      - [Parameters](#parameters-34)
+      - [Returns](#returns-34)
+      - [Example](#example-34)
+    - [citizen_sendCitizen](#citizen_sendcitizen)
+      - [Parameters](#parameters-35)
+      - [Returns](#returns-35)
+      - [Example](#example-35)
+    - [citizen_sendRawCitizen](#citizen_sendrawcitizen)
+      - [Parameters](#parameters-36)
+      - [Returns](#returns-36)
+      - [Example](#example-36)
+    - [citizen_getCitizenByHash](#citizen_getcitizenbyhash)
+      - [Parameters](#parameters-37)
+      - [Returns](#returns-37)
+      - [Example](#example-37)
+    - [citizen_getRawCitizenByHash](#citizen_getrawcitizenbyhash)
+      - [Parameters](#parameters-38)
+      - [Returns](#returns-38)
+      - [Example](#example-38)
+    - [citizen_getCitizenBySymID](#citizen_getcitizenbysymid)
+      - [Parameters](#parameters-39)
+      - [Returns](#returns-39)
+      - [Example](#example-39)
+    - [citizen_getRawCitizenBySymID](#citizen_getrawcitizenbysymid)
+      - [Parameters](#parameters-40)
+      - [Returns](#returns-40)
+      - [Example](#example-40)
+    - [citizen_getCitizensByBlockNumber](#citizen_getcitizensbyblocknumber)
+      - [Parameters](#parameters-41)
+      - [Returns](#returns-41)
+      - [Example](#example-41)
+    - [citizen_getCitizenCount](#citizen_getcitizencount)
+      - [Parameters](#parameters-42)
+      - [Returns](#returns-42)
+      - [Example](#example-42)
+    - [citizen_pendingCitizens](#citizen_pendingcitizens)
+      - [Parameters](#parameters-43)
+      - [Returns](#returns-43)
+      - [Example](#example-43)
+    - [citizen_blockNumber](#citizen_blocknumber)
+      - [Parameters](#parameters-44)
+      - [Returns](#returns-44)
+      - [Example](#example-44)
+    - [citizen_getBlockByHash](#citizen_getblockbyhash)
+      - [Parameters](#parameters-45)
+      - [Returns](#returns-45)
+      - [Example](#example-45)
+    - [citizen_getBlockByNumber](#citizen_getblockbynumber)
+      - [Parameters](#parameters-46)
+      - [Returns](#returns-46)
+      - [Example](#example-46)
+    - [citizen_getBlockCitizenCountByHash](#citizen_getblockcitizencountbyhash)
+      - [Parameters](#parameters-47)
+      - [Returns](#returns-47)
+      - [Example](#example-47)
+    - [citizen_getBlockCitizenCountByNumber](#citizen_getblockcitizencountbynumber)
+      - [Parameters](#parameters-48)
+      - [Returns](#returns-48)
+      - [Example](#example-48)
+    - [oracle_sendOracle](#oracle_sendoracle)
+      - [Parameters](#parameters-49)
+      - [Returns](#returns-49)
+      - [Example](#example-49)
+    - [oracle_sendRawOracle](#oracle_sendraworacle)
+      - [Parameters](#parameters-50)
+      - [Returns](#returns-50)
+      - [Example](#example-50)
+    - [oracle_sendOracleJSON](#oracle_sendoraclejson)
+      - [Parameters](#parameters-51)
+      - [Returns](#returns-51)
+      - [Example](#example-51)
+    - [oracle_getOracleByHash](#oracle_getoraclebyhash)
+      - [Parameters](#parameters-52)
+      - [Returns](#returns-52)
+      - [Example](#example-52)
+    - [oracle_getRawOracleByHash](#oracle_getraworaclebyhash)
+      - [Parameters](#parameters-53)
+      - [Returns](#returns-53)
+      - [Example](#example-53)
+    - [oracle_getOracleCount](#oracle_getoraclecount)
+      - [Parameters](#parameters-54)
+      - [Returns](#returns-54)
+      - [Example](#example-54)
+    - [oracle_pendingOracles](#oracle_pendingoracles)
+      - [Parameters](#parameters-55)
+      - [Returns](#returns-55)
+      - [Example](#example-55)
+    - [oracle_blockNumber](#oracle_blocknumber)
+      - [Parameters](#parameters-56)
+      - [Returns](#returns-56)
+      - [Example](#example-56)
+    - [oracle_getBlockByHash](#oracle_getblockbyhash)
+      - [Parameters](#parameters-57)
+      - [Returns](#returns-57)
+      - [Example](#example-57)
+    - [oracle_getBlockByNumber](#oracle_getblockbynumber)
+      - [Parameters](#parameters-58)
+      - [Returns](#returns-58)
+      - [Example](#example-58)
+    - [sct_getContract](#sct_getcontract)
+      - [Parameters](#parameters-65)
+      - [Returns](#returns-65)
+      - [Example](#example-65)
+    - [sct_getContractItem](#sct_getcontractitem)
+      - [Parameters](#parameters-66)
+      - [Returns](#returns-66)
+      - [Example](#example-66)
+    - [sct_getContractAccount](#sct_getcontractaccount)
+      - [Parameters](#parameters-67)
+      - [Returns](#returns-67)
+      - [Example](#example-67)
+    - [sct_getAllowance](#sct_getAllowance)
+      - [Parameters](#parameters-68)
+      - [Returns](#returns-68)
+      - [Example](#example-68)
+    - [sct_getContractItemsByCategory](#sct_getcontractitemsbycategory)
+      - [Parameters](#parameters-69)
+      - [Returns](#returns-69)
+      - [Example](#example-69)
+    - [sct_getPollContract](#sct_getpollcontract)
+      - [Parameters](#parameters-70)
+      - [Returns](#returns-70)
+      - [Example](#example-70)
+    - [sct_getVoteResult](#sct_getvoteresult)
+      - [Parameters](#parameters-71)
+      - [Returns](#returns-71)
+      - [Example](#example-71)
+    - [sct_getVotingPaper](#sct_getVotingPaper)
+      - [Parameters](#parameters-72)
+      - [Returns](#returns-72)
+      - [Example](#example-72)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -257,15 +290,11 @@
 
 **go-symverse** supports `JSON-RPC 2.0`
 
-
-
 ## JavaScript API
 
 To talk to an symverse node from inside a JavaScript application offering API library with the [web3.js](https://github.com/ethereum/web3.js) library (from Ethereum)
 
-the library gives an convenient interface for the RPC methods. See the [JavaScript API](https://github.com/symverse-lab/Document/blob/master/Doc-APIs/JSON_RPC_API_github.md) for more. 
-
-
+the library gives an convenient interface for the RPC methods. See the [JavaScript API](https://github.com/symverse-lab/Document/blob/master/Doc-APIs/JSON_RPC_API_github.md) for more.
 
 ## JSON-RPC Endpoint
 
@@ -295,8 +324,6 @@ If accessing the RPC from a browser, CORS will need to be enabled with the appro
 
 The JSON RPC can also be started from the gsym console using the `admin.startRPC(addr, port)` command.
 
-
-
 ## Output HEX values
 
 At present there are two key datatypes that are passed over JSON: unformatted byte arrays and quantities. Both are passed with a hex encoding, however with different requirements to formatting:
@@ -319,11 +346,9 @@ When encoding **UNFORMATTED DATA** (byte arrays, account addresses, hashes, byte
 
 Currently **go-symverse** provides JSON-RPC communication only over http.
 
-
-
 ## The default block parameter
 
-Some  methods have a extra default block parameter.
+Some methods have a extra default block parameter.
 
 The following options are possible for the defaultBlock parameter:
 
@@ -335,15 +360,11 @@ The following options are possible for the defaultBlock parameter:
 
 - `String "pending"` - for the pending state/transactions
 
-  
-
 ## Curl Examples Explained
 
 The curl options below might return a response where the node complains about the content type, this is because the --data option sets the content type to application/x-www-form-urlencoded . If your node does complain, manually set the header by placing -H "Content-Type: application/json" at the start of the call.
 
 The examples also do not include the URL/IP & port combination which must be the last argument given to curl e.x. 127.0.0.1:8545
-
-
 
 ## Oracle parameters
 
@@ -393,8 +414,6 @@ Following parameters are defined.
 
 - `normPrice`: `float` - Normalized SYM price for initial value
 
-  
-
 ## JSON RPC API Reference
 
 #### web3_clientVersion
@@ -423,20 +442,18 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"web3_clientVersion","params":[],
 }
 ```
 
-------
+---
 
 #### web3_sha3
 
-Returns  the standardized SHA3-256 of the given data.
+Returns the standardized SHA3-256 of the given data.
 
 ##### Parameters
 
 1. `DATA` - the data to convert into a SHA3 hash.
 
 ```js
-params: [
-  "0x68656c6c6f20776f726c64"
-]
+params: ["0x68656c6c6f20776f726c64"];
 ```
 
 ##### Returns
@@ -457,7 +474,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"web3_sha3","params":["0x68656c6c
 }
 ```
 
-------
+---
 
 #### net_version
 
@@ -472,7 +489,7 @@ none
 `String` - The current network id.
 
 - `"1"`: Symverse Mainnet
-- `"2"`: Testnet  
+- `"2"`: Testnet
 
 ##### Example
 
@@ -488,7 +505,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"net_version","params":[],"id":67
 }
 ```
 
-------
+---
 
 #### net_listening
 
@@ -516,7 +533,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"net_listening","params":[],"id":
 }
 ```
 
-------
+---
 
 #### net_peerCount
 
@@ -544,7 +561,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":
 }
 ```
 
-------
+---
 
 #### sym_protocolVersion
 
@@ -572,7 +589,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_protocolVersion","params":[]
 }
 ```
 
-------
+---
 
 #### sym_syncing
 
@@ -619,7 +636,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_syncing","params":[],"id":1}
 
 ```
 
-------
+---
 
 #### sym_symbase
 
@@ -647,7 +664,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_symbase","params":[],"id":64
 }
 ```
 
-------
+---
 
 #### sym_gasPrice
 
@@ -675,7 +692,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_gasPrice","params":[],"id":7
 }
 ```
 
-------
+---
 
 #### sym_accounts
 
@@ -703,7 +720,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_accounts","params":[],"id":1
 }
 ```
 
-------
+---
 
 #### sym_blockNumber
 
@@ -731,7 +748,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_blockNumber","params":[],"id
 }
 ```
 
-------
+---
 
 #### sym_getBalance
 
@@ -743,10 +760,7 @@ Returns the balance of the account of given address.
 2. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
 
 ```js
-params: [
-   '0x00000000000000001001',
-   'latest'
-]
+params: ["0x00000000000000001001", "latest"];
 ```
 
 ##### Returns
@@ -767,7 +781,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getBalance","params":["0x000
 }
 ```
 
-------
+---
 
 #### sym_getTransactionCount
 
@@ -780,9 +794,9 @@ Returns the number of transactions sent from an address.
 
 ```js
 params: [
-   '0x00000000000000001001',
-   'latest' // state at the latest block
-]
+  "0x00000000000000001001",
+  "latest", // state at the latest block
+];
 ```
 
 ##### Returns
@@ -803,7 +817,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getTransactionCount","params
 }
 ```
 
-------
+---
 
 #### sym_getBlockTransactionCountByHash
 
@@ -814,9 +828,7 @@ Returns the number of transactions in a block from a block matching the given bl
 1. `DATA`, 32 Bytes - hash of a block.
 
 ```js
-params: [
-   '0x442839b4c7d6ae3bfe52e02e5f1ecca75946b02fe6b721277ab3b5ef64d459db'
-]
+params: ["0x442839b4c7d6ae3bfe52e02e5f1ecca75946b02fe6b721277ab3b5ef64d459db"];
 ```
 
 ##### Returns
@@ -837,7 +849,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getBlockTransactionCountByHa
 }
 ```
 
-------
+---
 
 #### sym_getBlockTransactionCountByNumber
 
@@ -849,8 +861,8 @@ Returns the number of transactions in a block matching the given block number.
 
 ```js
 params: [
-   '0xe8', // 232
-]
+  "0xe8", // 232
+];
 ```
 
 ##### Returns
@@ -871,7 +883,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getBlockTransactionCountByNu
 }
 ```
 
-------
+---
 
 #### sym_getCode
 
@@ -884,10 +896,9 @@ Returns code at a given address.
 
 ```js
 params: [
-   '0x00000000000000000901',
-   '0x2'  // 2
-]
-
+  "0x00000000000000000901",
+  "0x2", // 2
+];
 ```
 
 ##### Returns
@@ -909,7 +920,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getCode","params":["0x000000
 
 ```
 
-------
+---
 
 #### sym_sign
 
@@ -917,7 +928,7 @@ The sign method calculates an Symverse specific signature with: `sign(sha256("\x
 
 By adding a prefix to the message makes the calculated signature recognisable as an Symverse specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
 
-**Note** the address to sign with must be unlocked. 
+**Note** the address to sign with must be unlocked.
 
 ##### Parameters
 
@@ -927,8 +938,6 @@ By adding a prefix to the message makes the calculated signature recognisable as
 ##### Returns
 
 `DATA`: Signature
-
-
 
 ##### Example
 
@@ -945,7 +954,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_sign","params":["0x000000000
 
 ```
 
-------
+---
 
 #### sym_sendTransaction
 
@@ -957,21 +966,22 @@ Creates new message call transaction or a contract creation, if the data field c
 
 - `from`: `DATA`, 10 Bytes - the address the transaction is send from.
 - `to`: `DATA`, 10 Bytes - (optional when creating new contract) the address the transaction is directed to.
-- `gas`: `QUANTITY`  - (optional, default: 90000) integer of the gas provided for the transaction execution. It will return unused gas.
-- `gasPrice`: `QUANTITY`  - (optional, default: To-Be-Determined) integer of the gasPrice used for each paid gas.
-- `value`: `QUANTITY`  - (optional) integer of the value sent with this transaction.
-- `type`:`QUANTITY`  - (optional, default: 0) type of the transaction(0: original, 1: sct, 2: deposit)
-- `input`: `DATA`  - the compiled code of a contract OR the hash of the invoked method signature and encoded Parameters.
-- `nonce`: `QUANTITY`  - (optional) integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
+- `gas`: `QUANTITY` - (optional, default: 90000) integer of the gas provided for the transaction execution. It will return unused gas.
+- `gasPrice`: `QUANTITY` - (optional, default: To-Be-Determined) integer of the gasPrice used for each paid gas.
+- `value`: `QUANTITY` - (optional) integer of the value sent with this transaction.
+- `type`:`QUANTITY` - (optional, default: 0) type of the transaction(0: original, 1: sct, 2: deposit)
+- `input`: `DATA` - the compiled code of a contract OR the hash of the invoked method signature and encoded Parameters.
+- `nonce`: `QUANTITY` - (optional) integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
 - `workNodes`: `Array` - selected work node's SymID to send this transaction. (min: 1, max: 3)
 
 ```js
-params: [{
-    "from": "0x00000000000000000101",
-    "to": "0x00000000000000000901",
-    "value": "0x9184e72a"
-}]
-
+params: [
+  {
+    from: "0x00000000000000000101",
+    to: "0x00000000000000000901",
+    value: "0x9184e72a",
+  },
+];
 ```
 
 ##### Returns
@@ -995,7 +1005,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_sendTransaction","params":[{
 
 ```
 
-------
+---
 
 #### sym_sendRawTransaction
 
@@ -1006,8 +1016,9 @@ Creates new message call transaction or a contract creation for signed transacti
 1. `DATA`, The signed transaction data.
 
 ```js
-params: ["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"]
-
+params: [
+  "0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675",
+];
 ```
 
 ##### Returns
@@ -1031,7 +1042,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_sendRawTransaction","params"
 
 ```
 
-------
+---
 
 #### sym_call
 
@@ -1042,12 +1053,12 @@ Executes a new message call immediately without creating a transaction on the bl
 1. `Object` - The transaction call object
 
 - `from`: `DATA`, 10 Bytes - The address the transaction is sent from.
-- `to`: `DATA`, 10 Bytes  - The address the transaction is directed to.
-- `gas`: `QUANTITY`  - (optional) Integer of the gas provided for the transaction execution. sym_call consumes zero gas, but this parameter may be needed by some executions.
-- `gasPrice`: `QUANTITY`  - (optional) Integer of the gasPrice used for each paid gas
-- `value`: `QUANTITY`  - (optional) Integer of the value sent with this transaction
-- `data`: `DATA`  - (optional) Hash of the method signature and encoded parameters. 
-- `type`:`QUANTITY`  - (optional, default: 0) type of the transaction(0: original, 1: sct, 2: deposit)
+- `to`: `DATA`, 10 Bytes - The address the transaction is directed to.
+- `gas`: `QUANTITY` - (optional) Integer of the gas provided for the transaction execution. sym_call consumes zero gas, but this parameter may be needed by some executions.
+- `gasPrice`: `QUANTITY` - (optional) Integer of the gasPrice used for each paid gas
+- `value`: `QUANTITY` - (optional) Integer of the value sent with this transaction
+- `data`: `DATA` - (optional) Hash of the method signature and encoded parameters.
+- `type`:`QUANTITY` - (optional, default: 0) type of the transaction(0: original, 1: sct, 2: deposit)
 
 2. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
 
@@ -1070,7 +1081,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_call","params":[{see above}]
 
 ```
 
-------
+---
 
 #### sym_estimateGas
 
@@ -1099,7 +1110,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_estimateGas","params":[{see 
 
 ```
 
-------
+---
 
 #### sym_getBlockByHash
 
@@ -1112,19 +1123,18 @@ Returns information about a main block, specified by the hash.
 
 ```js
 params: [
-   '0xbc26bf7324c622b934da753d016768373032b8bbf5488f8be9ad5bbfafd2bd12',
-   true
-]
-
+  "0xbc26bf7324c622b934da753d016768373032b8bbf5488f8be9ad5bbfafd2bd12",
+  true,
+];
 ```
 
 ##### Returns
 
 `Object` - A block object, or `null` when no block was found:
 
-- `activeWbNum` : `QUANTITY` – warrant block number which is used for creating the block. 
-- `cbHash` : `DATA` , 32 Bytes - hash of a citizen block which is created with the main block. null when it’s not created. 
-- `cbNum` : `QUANTITY` - latest citizen block number which is created with the main block. 
+- `activeWbNum` : `QUANTITY` – warrant block number which is used for creating the block.
+- `cbHash` : `DATA` , 32 Bytes - hash of a citizen block which is created with the main block. null when it’s not created.
+- `cbNum` : `QUANTITY` - latest citizen block number which is created with the main block.
 - `extraData`: `DATA` - the "extra data" field of this block.
 - `gasLimit`: `QUANTITY` - the maximum gas allowed in this block.
 - `gasUsed`: `QUANTITY` - the total used gas by all transactions in this block.
@@ -1132,13 +1142,13 @@ params: [
 - `logsBloom`: `DATA`, 256 Bytes - the bloom filter for the logs of the block. `null` when its pending block.
 - `number`: `QUANTITY` - the block number. `null` when its pending block.
 - `parentHash`: `DATA`, 32 Bytes - hash of the parent block.
-- `primary` : `DATA` ,10 Bytes – address of the primary node. 
+- `primary` : `DATA` ,10 Bytes – address of the primary node.
 - `receiptsRoot`: `DATA`, 32 Bytes - the root of the receipts trie of the block.
 - `rewards`: `Array` - array of reward information which created this time.
 - `sctRoot`: `DATA`, 32 Bytes - the root of the final SCT's state trie of the block.
-- `signInfo` : Object – 
+- `signInfo` : Object –
   - `mbNum` : a main block's number targeted to sign.
-  - `sign` : a aggregate signature of a block by primary and warrants which in the `validatorInfos`. 
+  - `sign` : a aggregate signature of a block by primary and warrants which in the `validatorInfos`.
   - `extraData`: `DATA` - the "extra data" related with signature.
 - `size`: `QUANTITY` - integer the size of this block in bytes.
 - `stateRoot`: `DATA`, 32 Bytes - the root of the final state trie of the block.
@@ -1147,7 +1157,7 @@ params: [
 - `transactions`: `Array` - array of transaction objects, or 32 Bytes transaction hashes depending on the last given parameter.
 - `transactionsRoot`: `DATA`, 32 Bytes - the root of the transaction trie of the block.
 - `validatorInfos` : `Array` - array of SymIDs which agree with make current block.
-- `wbhash` : `DATA` , 32 Bytes - hash of the warrant block which is created with the main block. null when it’s not created. 
+- `wbhash` : `DATA` , 32 Bytes - hash of the warrant block which is created with the main block. null when it’s not created.
 - `wbnum` : `QUANTITY` - the warrant block number which is created with the main block. null when it’s not created.
 
 ##### Example
@@ -1205,7 +1215,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getBlockByHash","params":["0
 }
 ```
 
-------
+---
 
 #### sym_getBlockByNumber
 
@@ -1218,10 +1228,9 @@ Returns information about a block by block number.
 
 ```js
 params: [
-   '0x1', // 1
-   true
-]
-
+  "0x1", // 1
+  true,
+];
 ```
 
 ##### Returns
@@ -1238,7 +1247,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getBlockByNumber","params":[
 
 Result see [sym_getBlockByHash](#sym_getblockbyhash)
 
-------
+---
 
 #### sym_getTransactionByHash
 
@@ -1249,10 +1258,7 @@ Returns information regarding transaction requested by transaction hash.
 1. `DATA`, 32 Bytes - Hash of a transaction
 
 ```js
-params: [
-   "0x623ecfee09d2614630966768df9403806ac566f5d2c1bfb809123cd688e0f580"
-]
-
+params: ["0x623ecfee09d2614630966768df9403806ac566f5d2c1bfb809123cd688e0f580"];
 ```
 
 ##### Returns
@@ -1312,7 +1318,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getTransactionByHash","param
 
 ```
 
-------
+---
 
 #### sym_getTransactionByBlockHashAndIndex
 
@@ -1325,10 +1331,9 @@ Returns information about a transaction by block hash and transaction index posi
 
 ```js
 params: [
-   '0x2d01dcb69ea3b02d441b6214da5d68a9a0c6c548ac3c17ec388ea7d2b0ff8279',
-   '0x2' // 0
-]
-
+  "0x2d01dcb69ea3b02d441b6214da5d68a9a0c6c548ac3c17ec388ea7d2b0ff8279",
+  "0x2", // 0
+];
 ```
 
 ##### Returns
@@ -1345,7 +1350,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getTransactionByBlockHashAnd
 
 Result see [sym_getTransactionByHash](#sym_gettransactionbyhash)
 
-------
+---
 
 #### sym_getTransactionByBlockNumberAndIndex
 
@@ -1358,10 +1363,9 @@ Returns information about a transaction by block number and transaction index po
 
 ```js
 params: [
-   '0xd65a', // 54874
-   '0x2' // 2
-]
-
+  "0xd65a", // 54874
+  "0x2", // 2
+];
 ```
 
 ##### Returns
@@ -1378,7 +1382,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getTransactionByBlockNumberA
 
 Result see [sym_getTransactionByHash](#sym_gettransactionbyhash)
 
-------
+---
 
 #### sym_getTransactionReceipt
 
@@ -1391,10 +1395,7 @@ Returns the receipt of a transaction by transaction hash.
 1. `DATA`, 32 Bytes - hash of a transaction
 
 ```js
-params: [
-   '0x77c684a89b85adc04fdf1908347e11705b45d2ad1b4e6237f65e6332b9a08ac4'
-]
-
+params: ["0x77c684a89b85adc04fdf1908347e11705b45d2ad1b4e6237f65e6332b9a08ac4"];
 ```
 
 ##### Returns
@@ -1403,16 +1404,16 @@ params: [
 
 - `blockHash`: `DATA`, 32 Bytes - hash of the block where this transaction was in.
 - `blockNumber`: `QUANTITY` - block number where this transaction was in.
-- `contractAddress `: `DATA`, 10 Bytes - The contract address created, if the transaction was a contract creation, otherwise `null`.
-- `cumulativeGasUsed `: `QUANTITY ` - The total amount of gas used when this transaction was executed in the block.
+- `contractAddress`: `DATA`, 10 Bytes - The contract address created, if the transaction was a contract creation, otherwise `null`.
+- `cumulativeGasUsed`: `QUANTITY` - The total amount of gas used when this transaction was executed in the block.
 - `from`: `DATA`, 10 Bytes - address of the sender.
-- `gasUsed `: `QUANTITY ` - The amount of gas used by this specific transaction alone.
+- `gasUsed`: `QUANTITY` - The amount of gas used by this specific transaction alone.
 - `logs`: `Array` - Array of log objects, which this transaction generated.
 - `logsBloom`: `DATA`, 256 Bytes - Bloom filter for light clients to quickly retrieve related logs.
-- `status`: `QUANTITY` either `1` (success) or `0` (failure) 
+- `status`: `QUANTITY` either `1` (success) or `0` (failure)
 - `to`: `DATA`, 10 Bytes - address of the receiver. null when it's a contract creation transaction.
 
-- `transactionHash `: `DATA`, 32 Bytes - hash of the transaction.
+- `transactionHash`: `DATA`, 32 Bytes - hash of the transaction.
 - `transactionIndex`: `QUANTITY` - integer of the transaction's index position in the block.
 
 ##### Example
@@ -1443,7 +1444,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getTransactionReceipt","para
 
 ```
 
-------
+---
 
 #### sym_getDeposit
 
@@ -1455,11 +1456,11 @@ Returns the deposit related information of the account of given address.
 
 ##### Returns
 
-`Object` - A  deposit related information object:
+`Object` - A deposit related information object:
 
 - `account`: `DATA`, 10 Bytes - address to check for balance.
-- `balance`: `QUANTITY` -  integer of the current balance in hug.
-- `deposit`: `QUANTITY`  -  integer of the allocated deposit in hug.
+- `balance`: `QUANTITY` - integer of the current balance in hug.
+- `deposit`: `QUANTITY` - integer of the allocated deposit in hug.
 
 ##### Example
 
@@ -1479,7 +1480,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getDeposit","params":["0x000
 }
 ```
 
-------
+---
 
 #### sym_setDeposit
 
@@ -1488,13 +1489,13 @@ Returns the transaction hash of set deposit result.
 ##### Parameters
 
 1. `DATA`, 10 Bytes - address to check for deposit related information
-2. `QUANTITY` -  integer of the value want to assign as deposit.
+2. `QUANTITY` - integer of the value want to assign as deposit.
 
-##### Returns 
+##### Returns
 
 `DATA`, 32 Bytes - the transaction hash, or the zero hash if the transaction is not yet available.
 
-**Note** the address to set deposit must be unlocked. 
+**Note** the address to set deposit must be unlocked.
 
 ##### Example
 
@@ -1510,7 +1511,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_setDeposit","params":["0x000
 }
 ```
 
-------
+---
 
 #### sym_restoreDeposit
 
@@ -1520,11 +1521,11 @@ Returns the transaction hash of restored deposit result.
 
 1. `DATA`, 10 Bytes - address which restore the deposit.
 
-##### Returns 
+##### Returns
 
 `DATA`, 32 Bytes - the transaction hash, or the zero hash if the transaction is not yet available.
 
-**Note** the address to set restore must be unlocked. 
+**Note** the address to set restore must be unlocked.
 
 ##### Example
 
@@ -1540,7 +1541,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_restoreDeposit","params":["0
 }
 ```
 
-------
+---
 
 #### warrant_blockNumber
 
@@ -1568,7 +1569,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{ "jsonr
 }
 ```
 
-------
+---
 
 #### warrant_getWarrantsByBlockHash
 
@@ -1576,22 +1577,22 @@ Returns information about warrant nodes by the block hash.
 
 ##### Parameters
 
-1. `DATA`, 32 Bytes - Hash of a warrant block. 
+1. `DATA`, 32 Bytes - Hash of a warrant block.
 
 ##### Returns
 
-`Array of Object` , N Bytes -  Array of the existing warrant nodes in the designated block or null when failed.
+`Array of Object` , N Bytes - Array of the existing warrant nodes in the designated block or null when failed.
 
-- `symId`:`DATA`, 10 Bytes - the warrant node's identity. 
-- `bKeyPub`: `DATA`, 128 Bytes - public key of the warrant node. 
-- `bKeyPubSigned`: `DATA`, 65 Bytes - sign of block public key made with account key. 
+- `symId`:`DATA`, 10 Bytes - the warrant node's identity.
+- `bKeyPub`: `DATA`, 128 Bytes - public key of the warrant node.
+- `bKeyPubSigned`: `DATA`, 65 Bytes - sign of block public key made with account key.
 - `group`: `QUANTITY` - integer denoting for the group type of warrant node. (0: group A, 1: group B)
 - `elected`: `QUANTITY` - main block number when the warrant elected as a warrant.
 - `finished`: `QUANTITY` - main block number when the warrant finished its term.
 - `extraData`: `DATA`, 100 Bytes - extra information for the warrant.
 - `hash`: `DATA`, 32 Bytes - hash of the warrant node.
 
-##### Example 
+##### Example
 
 ```json
 //Request
@@ -1646,9 +1647,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{ "jsonr
 }
 ```
 
-------
-
-
+---
 
 #### warrant_getWarrantsByBlockNumber
 
@@ -1656,13 +1655,13 @@ Returns information about warrant nodes specified by the block number.
 
 ##### Parameters
 
-1. `QUANTITY ` - Integer of a block number.
+1. `QUANTITY` - Integer of a block number.
 
 ##### Returns
 
 See [warrant_getWarrantsByBlockHash](#warrant_getWarrantsByBlockHash)
 
-##### Example 
+##### Example
 
 ```json
 //Request
@@ -1685,17 +1684,17 @@ Returns information about warrant nodes specified by the block hash.
 
 `Object` - A warrant block object, or `null` when no warrant block was found:
 
-- `beginMbNum` : `QUANTITY` - beginning number of the period. 
-- `endMbNum` : `QUANTITY` - ending number of the period. 
+- `beginMbNum` : `QUANTITY` - beginning number of the period.
+- `endMbNum` : `QUANTITY` - ending number of the period.
 - `hash`: `DATA`, 32 Bytes - hash of the block. `null` when its pending block.
 - `number`: `QUANTITY` - the block number. `null` when its pending block.
--  `parentHash`: `DATA`, 32 Bytes - hash of the parent block.
+- `parentHash`: `DATA`, 32 Bytes - hash of the parent block.
 - `relatedMbNum`: `QUANTITY` - main block number when this warrant block was created. `null` when its pending block.
 - `size`: `QUANTITY` - integer the size of this block in bytes.
 - `warrants` : `Array` – Information of warrant nodes in the designated block, or 32 Bytes warrant information’s hashes depending on the last given parameter.
 - `warrantsRoot`: `DATA`, 32 Bytes - the root of the warrant node's Informations trie of the block.
 
-##### Example 
+##### Example
 
 ```json
 //Request
@@ -1720,7 +1719,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{ "jsonr
 }
 ```
 
-------
+---
 
 #### warrant_getBlockByNumber
 
@@ -1728,14 +1727,14 @@ Returns information about a warrant block specified by the block number.
 
 ##### Parameters
 
-1. `QUANTITY|TAG ` - Integer of a block number, or the string `"earliest"`,`"pending"` or `"latest"`
+1. `QUANTITY|TAG` - Integer of a block number, or the string `"earliest"`,`"pending"` or `"latest"`
 2. `Boolean` - If `true` it returns the full warrant Information objects, if `false` only the hashes of the warrants.
 
 ##### Returns
 
 See [warrant_getBlockByHash](#warrant_getBlockByHash)
 
-##### Example 
+##### Example
 
 ```json
 //Request
@@ -1745,7 +1744,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 see warrant_getblockByHash
 ```
 
-------
+---
 
 #### citizen_sendCitizen
 
@@ -1755,29 +1754,29 @@ The message call in order to create new citizen or change citizen information.
 
 1. `Object` - the Symverse identifier & account properties.
 
-- `from` : `DATA` , 10 Bytes - the address of the CA server that creates SymID. 
+- `from` : `DATA` , 10 Bytes - the address of the CA server that creates SymID.
 
-- `to` : `DATA` , 10 Bytes - (optional) the address creation transaction is directed to. 
+- `to` : `DATA` , 10 Bytes - (optional) the address creation transaction is directed to.
 
 - `symId` : `DATA` , 10 Bytes - hexadecimal SymID identifying an account.
 
-- `aKeyPubH` : `DATA` , 20 Bytes - lower bytes of hashed public key. 
+- `aKeyPubH` : `DATA` , 20 Bytes - lower bytes of hashed public key.
 
-- `vFlag` : `DATA` , 1 Byte - (optional ,default:0) veriﬁcation strength of an account represented by bits. 
+- `vFlag` : `DATA` , 1 Byte - (optional ,default:0) veriﬁcation strength of an account represented by bits.
 
 - `country` : `DATA` , 1 Byte - (optional, default:0) country code.
 
 - `status` : `DATA` , 1 Byte - (optional, default:1, active) account status of an account. (0x1: Active, 0x2: Locked, 0x3: Marked, 0x4: Revoked)
 
-- `credit` : `DATA` , 1 Byte - (optional, default:0) credit rating of an account (0~15) 
+- `credit` : `DATA` , 1 Byte - (optional, default:0) credit rating of an account (0~15)
 
-- `role` : `DATA` , 2 Bytes - (optional, default: 0x1) account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA, 0xf0f2: Oracle) 
+- `role` : `DATA` , 2 Bytes - (optional, default: 0x1) account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA, 0xf0f2: Oracle)
 
 - `refCode` : `DATA` , 4 Bytes - (optional) issuer's reference code.
 
-- `nonce` : `QUANTITY` - (optional) integer of a nonce. 
+- `nonce` : `QUANTITY` - (optional) integer of a nonce.
 
-  **Note : See  Symverse identifier & account properties in detail.** 
+  **Note : See Symverse identifier & account properties in detail.**
 
 ```json
 params:[{
@@ -1807,7 +1806,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 {"jsonrpc":"2.0","id":100,"result":"0x4841852ea5d07be83b6ffc087619664b4609405c286c7fe325492c16ca53f2c5"}
 ```
 
-------
+---
 
 #### citizen_sendRawCitizen
 
@@ -1815,7 +1814,7 @@ The message call in order to create new citizen or change citizen information fo
 
 ##### Parameters
 
-1. `Object` - signed citizen,  RLP encoded value of signed citizen.
+1. `Object` - signed citizen, RLP encoded value of signed citizen.
 
 ##### Returns
 
@@ -1832,7 +1831,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 
 ```
 
-------
+---
 
 #### citizen_getCitizenByHash
 
@@ -1847,17 +1846,17 @@ Returns information about a citizen publication requested by the citizen hash.
 `Object` - A block object, or `null` when it was failed:
 
 - `blockHash`: `DATA`, 32 Bytes - hash of block.
-- `blockNumber`: `QUANTITY`  - number of block.
+- `blockNumber`: `QUANTITY` - number of block.
 - `citizenIndex`: `QUANTITY` - integer of the citizen's index position in the block. `null` when its pending.
-- `from` : `DATA` , 10 Bytes - the address of the CA server that creates SymID. 
-- `to` : `DATA` , 10 Bytes - the address creation transaction is directed to. 
-- `nonce` : `QUANTITY` - integer of a nonce. 
+- `from` : `DATA` , 10 Bytes - the address of the CA server that creates SymID.
+- `to` : `DATA` , 10 Bytes - the address creation transaction is directed to.
+- `nonce` : `QUANTITY` - integer of a nonce.
 - `symId` : `DATA` , 10 Bytes - hexadecimal SymID identifying an account.
-- `aKeyPubH` : `DATA` , 20 Bytes - lower bytes of hashed public key. 
-- `vFlag` : `DATA` , 1 Byte - veriﬁcation strength of an account represented by bits. 
+- `aKeyPubH` : `DATA` , 20 Bytes - lower bytes of hashed public key.
+- `vFlag` : `DATA` , 1 Byte - veriﬁcation strength of an account represented by bits.
 - `country` : `DATA` , 1 Byte - country code.
 - `status` : `DATA` , 1 Byte - account status of an account. (0x1: Active, 0x2: Locked, 0x3: Marked, 0x4: Revoked)
-- `credit` : `DATA` , 1 Byte - credit rating of an account (0~15) 
+- `credit` : `DATA` , 1 Byte - credit rating of an account (0~15)
 - `role` : `DATA` , 2 Bytes - account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA)
 - `refCode` : `DATA` , 4 Bytes - issuer's reference code.
 - `writeTime` : `QUANTITY` - the unix timestamp for the citizen requested time.
@@ -1900,7 +1899,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 }
 ```
 
-------
+---
 
 #### citizen_getRawCitizenByHash
 
@@ -1929,7 +1928,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 
 ```
 
-------
+---
 
 #### citizen_getCitizenBySymID
 
@@ -1938,21 +1937,21 @@ Returns the information of a citizen by the SymID.
 ##### Parameters
 
 1. `DATA`, 10Bytes - SymID.
-2. `QUANTITY|TAG ` - Integer of a block number, or the string `"earliest"` or `"latest"`
+2. `QUANTITY|TAG` - Integer of a block number, or the string `"earliest"` or `"latest"`
 
 ##### Returns
 
 `Object` , N Bytes - For existing citizen information or `null` when it was failed
 
-- `ca`: `DATA`, 10 Bytes - the  issuer's SymID of the citizen.
-- `nonce`: `QUANTITY`  - integer of a nonce. 
-- `aKeyPubH ` : `DATA`, 20 Bytes  - lower bytes of hashed public key.
-- `vFlag` : `DATA` , 1 Byte - veriﬁcation strength of an account represented by bits. 
+- `ca`: `DATA`, 10 Bytes - the issuer's SymID of the citizen.
+- `nonce`: `QUANTITY` - integer of a nonce.
+- `aKeyPubH` : `DATA`, 20 Bytes - lower bytes of hashed public key.
+- `vFlag` : `DATA` , 1 Byte - veriﬁcation strength of an account represented by bits.
 - `country`: `DATA`, 1 Byte - country code.
 - `status` : `DATA` , 1 Byte - account status of an account. (0x1: Active, 0x2: Locked, 0x3: Marked, 0x4: Revoked)
-- `credit` :  `DATA`, 1 Byte - account credit rating(0~15)
-- `role` : `DATA` , 2 Bytes - account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA, 0xf0f2: Oracle) 
-- `refCode`:  `DATA`, 4 Bytes - issuer's reference code.
+- `credit` : `DATA`, 1 Byte - account credit rating(0~15)
+- `role` : `DATA` , 2 Bytes - account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA, 0xf0f2: Oracle)
+- `refCode`: `DATA`, 4 Bytes - issuer's reference code.
 - `writeTime` : `QUANTITY` - the unix timestamp for the citizen requested time.
 
 ##### Example
@@ -1980,7 +1979,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 }
 ```
 
-------
+---
 
 #### citizen_getRawCitizenBySymID
 
@@ -1989,11 +1988,11 @@ Returns the RLP encoded value of a signed citizen specified by SymID.
 ##### Parameters
 
 1. `DATA`, 10Bytes - SymID.
-2. `QUANTITY|TAG ` - Integer of a block number, or the string `"earliest"` or `"latest"`
+2. `QUANTITY|TAG` - Integer of a block number, or the string `"earliest"` or `"latest"`
 
 ##### Returns
 
-`DATA`  - RLP encoded value of signed citizen.
+`DATA` - RLP encoded value of signed citizen.
 
 ##### Example
 
@@ -2010,7 +2009,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 
 ```
 
-------
+---
 
 #### citizen_getCitizensByBlockNumber
 
@@ -2018,26 +2017,26 @@ Returns all citizens at the designated citizen block number.
 
 ##### Parameters
 
-1.`QUANTITY|TAG ` - Integer of a block number, or the string `"earliest"` or `"latest"`
+1.`QUANTITY|TAG` - Integer of a block number, or the string `"earliest"` or `"latest"`
 
 ##### Returns
 
-`Array of Object` , N Bytes - For existing citizen information or `null` when it was failed  or none.
+`Array of Object` , N Bytes - For existing citizen information or `null` when it was failed or none.
 
 - `blockHash`: `DATA`, 32 Bytes - hash of block.
-- `blockNumber`: `QUANTITY`  - number of block.
+- `blockNumber`: `QUANTITY` - number of block.
 - `citizenIndex`: `QUANTITY` - integer of the citizen's index position in the block. `null` when its pending.
 - `from`: `DATA`, 10 Bytes - the address the CA who creates this SymID.
-- `to`: `DATA`, 10 Bytes - the address is directed to. 
-- `nonce`: `QUANTITY` - integer of a nonce. 
+- `to`: `DATA`, 10 Bytes - the address is directed to.
+- `nonce`: `QUANTITY` - integer of a nonce.
 - `symId` : `DATA`, 10 Bytes - created SymID.
-- `aKeyPubH` : `DATA`, 20 Bytes  - lower bytes of hashed public key.
+- `aKeyPubH` : `DATA`, 20 Bytes - lower bytes of hashed public key.
 - `vFlag`: `DATA`, 1 Byte - each bit means verification strength of this SymID.
 - `country`: `DATA`, 1 Byte - country code.
-- `status` :  `DATA`, 1 Byte - account status (0x1: Active, 0x2: Locked, 0x3: Marked, 0x4: Revoked).
-- `credit` :  `DATA`, 1 Byte - account credit rating(0~15)
-- `role`:  `DATA`, 2 Bytes - account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA)
-- `refCode`:  `DATA`, 4 Bytes - issuer's reference code.
+- `status` : `DATA`, 1 Byte - account status (0x1: Active, 0x2: Locked, 0x3: Marked, 0x4: Revoked).
+- `credit` : `DATA`, 1 Byte - account credit rating(0~15)
+- `role`: `DATA`, 2 Bytes - account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA)
+- `refCode`: `DATA`, 4 Bytes - issuer's reference code.
 - `writeTime` : `QUANTITY` - the unix timestamp for the citizen requested time.
 - `hash` : `DATA` , 32 Bytes - citizen hash.
 - `v`: `QUANTITY` - ECDSA recovery id
@@ -2101,7 +2100,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 }
 ```
 
-------
+---
 
 #### citizen_getCitizenCount
 
@@ -2129,7 +2128,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"citizen_getCitizenCount","params
 }
 ```
 
-------
+---
 
 #### citizen_pendingCitizens
 
@@ -2141,22 +2140,22 @@ none
 
 ##### Returns
 
-`Array of Object` , N Bytes - For existing citizen information or `null` when it was failed  or none.
+`Array of Object` , N Bytes - For existing citizen information or `null` when it was failed or none.
 
 - `blockHash`: `DATA`, 32 Bytes - hash of block.
-- `blockNumber`: `QUANTITY`  - number of block.
+- `blockNumber`: `QUANTITY` - number of block.
 - `citizenIndex`: `QUANTITY` - integer of the citizen's index position in the block. `null` when its pending.
 - `from`: `DATA`, 10 Bytes - the address the CA who creates this SymID.
-- `to`: `DATA`, 10 Bytes - the address is directed to. 
-- `nonce`: `QUANTITY` - integer of a nonce. 
+- `to`: `DATA`, 10 Bytes - the address is directed to.
+- `nonce`: `QUANTITY` - integer of a nonce.
 - `symId` : `DATA`, 10 Bytes - created SymID.
-- `aKeyPubH` : `DATA`, 20 Bytes  - lower bytes of hashed public key.
+- `aKeyPubH` : `DATA`, 20 Bytes - lower bytes of hashed public key.
 - `vFlag`: `DATA`, 1 Byte - each bit means verification strength of this SymID.
 - `country`: `DATA`, 1 Byte - country code.
-- `status` :  `DATA`, 1 Byte - account status (0x1: Active, 0x2: Locked, 0x3: Marked, 0x4: Revoked).
-- `credit` :  `DATA`, 1 Byte - account credit rating(0~15)
-- `role`:  `DATA`, 2 Bytes - account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA)
-- `refCode`:  `DATA`, 4 Bytes - issuer's reference code.
+- `status` : `DATA`, 1 Byte - account status (0x1: Active, 0x2: Locked, 0x3: Marked, 0x4: Revoked).
+- `credit` : `DATA`, 1 Byte - account credit rating(0~15)
+- `role`: `DATA`, 2 Bytes - account role (0x1: general, 0xf0f0: Master CA, 0xf0f1: CA)
+- `refCode`: `DATA`, 4 Bytes - issuer's reference code.
 - `writeTime` : `QUANTITY` - the unix timestamp for the citizen requested time.
 - `hash` : `DATA` , 32 Bytes - citizen hash.
 - `v`: `QUANTITY` - ECDSA recovery id
@@ -2241,7 +2240,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 }
 ```
 
-------
+---
 
 #### citizen_blockNumber
 
@@ -2266,7 +2265,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 {"jsonrpc":"2.0","id":100,"result":"0x97" //151}
 ```
 
-------
+---
 
 #### citizen_getBlockByHash
 
@@ -2283,12 +2282,11 @@ Returns information about a citizen block, specified by the hash.
 
 - `citizens`: `Array` - citizens in this block, or 32 Bytes citizen hashes depending on the last given parameter.
 - `citizensRoot`: `DATA`, 32 Bytes - the root of the citizen trie of the block.
-- `hash`: `DATA`, 32 Bytes - hash of the block. `null` when its pending block. 
+- `hash`: `DATA`, 32 Bytes - hash of the block. `null` when its pending block.
 - `number`: `QUANTITY` - the block number. `null` when its pending block.
 - `parentHash`: `DATA`, 32 Bytes - hash of the parent block.
 - `relatedMbNum`: `QUANTITY` - main block number when this citizen block was created. `null` when its pending block.
 - `stateRoot`: `DATA`, 32 Bytes - the root of the final state trie of the block.
-
 
 ##### Example
 
@@ -2335,7 +2333,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 }
 ```
 
-------
+---
 
 #### citizen_getBlockByNumber
 
@@ -2343,7 +2341,7 @@ Returns information about a citizen block, specified by the citizen block number
 
 ##### Parameters
 
-1. `QUANTITY|TAG ` - Integer of a block number, or the string `"earliest"`,`"pending"` or `"latest"`
+1. `QUANTITY|TAG` - Integer of a block number, or the string `"earliest"`,`"pending"` or `"latest"`
 2. `Boolean` - If `true` it returns the full citizen objects, if `false` only the hashes of the citizens.
 
 ##### Returns
@@ -2360,7 +2358,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 see citizen_getCitizenBlockByHash
 ```
 
-------
+---
 
 #### citizen_getBlockCitizenCountByHash
 
@@ -2371,9 +2369,7 @@ Returns the number of citizens in a block from a block matched with the given bl
 1. `DATA`, 32 Bytes - hash of a block.
 
 ```js
-params: [
-   '0x2a80f9f09749fd6e8af257586da0469091839c4365cd20a0e5bbd086d48e3adc'
-]
+params: ["0x2a80f9f09749fd6e8af257586da0469091839c4365cd20a0e5bbd086d48e3adc"];
 ```
 
 ##### Returns
@@ -2396,7 +2392,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"citizen_getBlockCitizenCountByHa
 }
 ```
 
-------
+---
 
 #### citizen_getBlockCitizenCountByNumber
 
@@ -2408,8 +2404,8 @@ Returns the number of citizens in a block from a block matched with the given bl
 
 ```js
 params: [
-   '0xa', // 10
-]
+  "0xa", // 10
+];
 ```
 
 ##### Returns
@@ -2430,7 +2426,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"citizen_getBlockCitizenCountByNu
 }
 ```
 
-------
+---
 
 #### oracle_sendOracle
 
@@ -2440,8 +2436,8 @@ The message call in order to create new oracle.
 
 1. `Object` - the oracle.
 
-- `from` : `DATA` , 10 Bytes - the address of the CA server that creates SymID. 
-- `nonce` : `QUANTITY` - (optional) integer of a nonce. 
+- `from` : `DATA` , 10 Bytes - the address of the CA server that creates SymID.
+- `nonce` : `QUANTITY` - (optional) integer of a nonce.
 - `data` : `DATA` , N Bytes - JSON encoded Oracle parameters, see the [Oracle Parameters](#oracle-parameters)
 
 ```json
@@ -2470,7 +2466,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 }
 ```
 
-------
+---
 
 #### oracle_sendRawOracle
 
@@ -2478,7 +2474,7 @@ The message call in order to create new oracle.
 
 ##### Parameters
 
-1. `Object` - signed oracle,  RLP encoded value of signed oracle.
+1. `Object` - signed oracle, RLP encoded value of signed oracle.
 
 ##### Returns
 
@@ -2499,11 +2495,11 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 
 ```
 
-------
+---
 
 #### oracle_sendOracleJSON
 
-The message call in order to create new oracle with JSON formatted oracle parameters.  This method calls oracle_sendOracle after making "data" of sendOracle with second parameter.
+The message call in order to create new oracle with JSON formatted oracle parameters. This method calls oracle_sendOracle after making "data" of sendOracle with second parameter.
 
 Returns the hash of oracle message sent from the address.
 
@@ -2530,7 +2526,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"oracle_sendOracleJSON","params":
 }
 ```
 
-------
+---
 
 #### oracle_getOracleByHash
 
@@ -2571,7 +2567,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 }
 ```
 
-------
+---
 
 #### oracle_getRawOracleByHash
 
@@ -2600,7 +2596,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 
 ```
 
-------
+---
 
 #### oracle_getOracleCount
 
@@ -2630,7 +2626,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"oracle_getOracleCount","params":
 
 ```
 
-------
+---
 
 #### oracle_pendingOracles
 
@@ -2642,14 +2638,14 @@ none
 
 ##### Returns
 
-`Array of Object` , N Bytes - For existing oracle information or `null` when it was failed  or none.
+`Array of Object` , N Bytes - For existing oracle information or `null` when it was failed or none.
 
 - `blockHash`: `DATA`, 32 Bytes - hash of block.
-- `blockNumber`: `QUANTITY`  - number of block.
+- `blockNumber`: `QUANTITY` - number of block.
 - `oracleIndex`: `QUANTITY` - integer of the oracles index position in the block. `null` when its pending.
 - `from`: `DATA`, 10 Bytes - the address the CA who creates this SymID.
-- `to`: `DATA`, 10 Bytes - the address is directed to. 
-- `nonce`: `QUANTITY` - integer of a nonce. 
+- `to`: `DATA`, 10 Bytes - the address is directed to.
+- `nonce`: `QUANTITY` - integer of a nonce.
 - `data` : `DATA`, ? Bytes - //////
 - `extra`: `DATA`, ? Bytes - //
 - `hash` : `DATA` , 32 Bytes - citizen hash.
@@ -2700,7 +2696,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 }
 ```
 
-------
+---
 
 #### oracle_blockNumber
 
@@ -2726,7 +2722,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 
 ```
 
-------
+---
 
 #### oracle_getBlockByHash
 
@@ -2741,9 +2737,9 @@ Returns information about a oracle block, specified by the hash.
 
 `Object` - A citizen block object, or `null` when no oracle block was found:
 
-- `hash`: `DATA`, 32 Bytes - hash of the block. `null` when its pending block. 
+- `hash`: `DATA`, 32 Bytes - hash of the block. `null` when its pending block.
 - `number`: `QUANTITY` - the block number. `null` when its pending block.
-- `oracles`: `Array` - oracless  in this block, or 32 Bytes oracle hashes depending on the last given parameter.
+- `oracles`: `Array` - oracless in this block, or 32 Bytes oracle hashes depending on the last given parameter.
 - `oraclesRoot`: `DATA`, 32 Bytes - the root of the oracle trie of the block.
 - `parentHash`: `DATA`, 32 Bytes - hash of the parent block.
 - `relatedMbNum`: `QUANTITY` - main block number when this oracle block was created. `null` when its pending block.
@@ -2788,7 +2784,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 }
 ```
 
-------
+---
 
 #### oracle_getBlockByNumber
 
@@ -2796,7 +2792,7 @@ Returns information about a oracle block, specified by the oracle block number.
 
 ##### Parameters
 
-1. `QUANTITY|TAG ` - Integer of a block number, or the string `"earliest"`,`"pending"` or `"latest"`
+1. `QUANTITY|TAG` - Integer of a block number, or the string `"earliest"`,`"pending"` or `"latest"`
 2. `Boolean` - If `true` it returns the full oracle objects, if `false` only the hashes of the oracles.
 
 ##### Returns
@@ -2814,3 +2810,397 @@ see oracle_getBlockByHash
 
 ```
 
+
+
+---
+
+#### sct_getContract
+
+Return information about created contract by a transaction of SCT type.
+
+##### Parameters
+
+1. `DATA`, 10 Bytes - SCT contract address.
+
+##### Returns
+
+`Object` - information about the contract.
+
+- `name`: `DATA` - SCT name.
+- `symbol`: `DATA`, 3 Bytes - SCT symbol.
+- `total`: `DATA` - total Supply.
+- `type`: `DATA` - SCT type.
+- `creator`: `DATA`, 10 Bytes - contract creator's address.
+- `owner`: `DATA`, 10 Bytes - contract owner's address.
+
+It also returns if it is SCT40:
+
+- `cpoint`: `QUANTITY` - amount of coupon point.
+
+##### Example
+
+```js
+//Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"stm_getContract ","params": "0x0ced1024eed02b234df2"],"id":1}' http://127.0.0.1:8545
+
+//Result
+{
+    "jsonrpc":"2.0",
+    "id":1,
+    "result":{
+        "cpoint": 10000000000000,
+        "creator": "0x00000000000000000001",
+        "name": "Coupon",
+        "owner": "0x00000000000000000001",
+        "state": "active",
+        "symbol": "CCC",
+        "type": "SCT40"
+    }
+}
+```
+
+---
+
+#### sct_getContractItem
+
+Return information about coupon item in created contract by a transaction of SCT type.
+
+##### Parameters
+
+1. `DATA`, 10 Bytes - SCT contract address.
+2. `QUANTITY` - integer of the index position.
+
+##### Returns
+
+`Object` -information about the contract item in that position.
+
+- `state`: `QUANTITY` - Item state(0:active 1: lock)
+- `type`: `DATA` - Item type.
+- `name`: `DATA` - Item name.
+- `value|usepoint`: `QUANTITY` - value of item if SCT40, use amount of point.
+- `property`: `DATA` - item property(unique)
+- `category`: `DATA`, 10 Bytes - Item category
+- `description`: `DATA`, 10 Bytes - Item description
+
+##### Example
+
+```js
+//Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"sym_getContractItem","params":[" 0x0ced1024eed02b234df2”,”1”],"id":1}' http://127.0.0.1:8545
+
+//Result
+{
+    "jsonrpc":"2.0",
+    "id":1,
+    "result": {
+    	"couponNo": "2",
+    	"etc": "",
+      	"groupNo": "1",
+      	"name": "coupon2",
+      	"state": 0,
+      	"type": "123",
+      	"usepoint": 500
+	}
+}
+```
+
+---
+
+#### sct_getContractAccount
+
+Retrun balance or index of item depends on the contract type.
+
+##### Parameters
+
+1. `DATA`, 10 Bytes - SCT contract address.
+2. `DATA`, 10 Bytes - SymID.
+
+##### Returns
+
+`QUANTITY` - either balance or index of item(It depends on the SCT type)
+
+##### Example
+
+```js
+//Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"src_getContractAccount","params":[”0x0ced1024eed02b234df2
+”, ”0x00000000000000000001"],"id":1}' http://127.0.0.1:8545
+
+//Result
+{
+    "jsonrpc":"2.0",
+    "id":1,
+    "result":{
+        "balance": 10000000000000
+    }
+}
+```
+
+---
+
+#### sct_getAllowance
+
+Retrun balance or index of item depends on the contract type.
+
+##### Parameters
+
+1. `DATA`, 10 Bytes - SCT contract address.
+2. `DATA`, 10 Bytes - owner SymID.
+3. `DATA`, 10 Bytes - spender SymID.
+
+##### Returns
+
+`QUANTITY` - either balance or index of item(It depends on the SCT type)
+
+##### Example
+
+```js
+//Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"src_getAllowance","params":[”0x0ced1024eed02b234df2
+”, ”0x00000000000000000001”, “0x00000000000000000002”],"id":1}' http://127.0.0.1:8545
+
+//Result
+{
+    "jsonrpc":"2.0",
+    "id":1,
+    "result":{
+        "balance": 10000000000000
+    }
+}
+```
+
+---
+
+#### sct_getContractItemsByCategory
+
+Returns Item list which is created by SCT30 or 40.
+
+##### Parameters
+
+1. `DATA`, 10 Bytes - SCT contract address.
+2. `QUANTITY` - category or group number.
+
+##### Returns
+
+`Array of Object` , N Bytes - Array of Item list
+
+- `state`: `QUANTITY` - state of item(0:active 1: lock)
+- `type`: `DATA` - item type.
+- `name`: `DATA` - item name(alias)
+- `value|usepoint`: `QUANTITY` - value of item if SCT40, use amount of point.
+- `Index`: `DATA` - unique key of internal item.
+- `couponNo`: `DATA` - unique key of external item.
+- `groupNo`: `DATA` - category of item.
+- `etc`: `DATA` - extra description of item.
+
+##### Example
+
+```js
+//Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"src_getContractItemsByCategory","params":[“0x0ced1024eed02b234df2”,”1"],"id":1}' http://127.0.0.1:8545
+
+//Result
+{
+    "jsonrpc":"2.0",
+    "id":1,
+    "result":[
+        {
+            "couponNo": "1",
+            "etc": "",
+            "groupNo": "1",
+            "index": 0,
+            "name": "coupon1",
+            "state": 0,
+            "type": "123",
+            "usepoint": 500
+        }, {
+            "couponNo": "2",
+            "etc": "",
+            "groupNo": "1",
+            "index": 1,
+            "name": "coupon2",
+            "state": 0,
+            "type": "123",
+            "usepoint": 500
+        }
+    ]
+}
+```
+
+### sct_getVoteContract
+
+`sct_getVoteContract` returns given SCT50 Vote Contract's Information.
+
+##### Parameters
+
+1. `VoteContractAddress`: `DATA` - SCT50 Vote Contract Address
+2. `BlockNumber`: `QUANTITY` - Last block number
+
+##### Returns
+
+- `party`: `STRING` - Party Name
+- `owner`: `DATA` - Owner SymId
+- `creator` - `DATA` - Creator SymId
+- `token`: `DATA` - SCT20 Token Address
+- `pollCreators`: `ARRAY` - registered poll creators list
+- `polls`: `ARRAY` - created polls list
+
+##### Example
+
+```json
+// Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"sct_getVoteContract","params":["0xa0c7316397c51441448a", "0x2234"],"id":100}’ http://127.0.0.1:8545
+
+// Result: check whether vote contract information is valid
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "creator": "0x00020000000000020002",
+        "owner": "0x00020000000000020002",
+        "party": "PartyA",
+        "pollCreators": [],
+        "polls": [],
+        "token": "0x7ceb501abaeaef5ff714"
+    }
+}
+
+
+```
+
+### sct_getPollContract
+
+`sct_getPollContract` returns givens SCT51 Poll Contract's Information.
+
+##### Parameters
+
+1. `PollContractAddress`: `DATA` - SCT51 Poll Contract Address
+2. `BlockNumber`:`QUANTITY` - Last block number
+
+##### Returns
+
+- `pollNumber` - `QUANTITY` - Poll number
+- `category` - `QUANTITY` - Category for Agenda
+- `agenda` - `STRING` - Adenda name
+- `description` - `STRING` - Agenda description
+- `start` - `QUANTITY` - Start UNIX time
+- `end` - `QUANTITY` - End UNIX time
+- `state` - `STRING` - Poll State
+- `votingPaper` - `ARRAY` - Voting paper lists. `VotingPaper` - {`voter`, `stake`, `votes`, `decision`}
+- `voteResult` - `VoteResult` - Vote result. `VoteResult`: {`result`, `resultCode`, `agrees`, `disagrees`, `totalVoters`, `votingRate`}
+- `voteContract` - `ADDRESS` - SCT50 Vote Contract address.
+- `secretOption` - `STRING` - secret option
+- `stakeOption` - `STRING` - stake option
+- `totalVoters` - `QUANTITY` - the number of total voters
+- `quorum` - `QUANTITY` - minimum rate of participants for the poll
+- `passRate` - `QUANTITY` - minimum rate of agree for the poll
+- `owner` - `ADDRESS` - Owner SymId
+- `creator` - `ADDRESS` - Creator SymId
+
+##### Example
+
+```json
+// Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"sct_getPollContract","params":["0x59b3fa15e5298fecdced", "0x24eb"],"id":100}’ http://127.0.0.1:8545
+
+// Result: check whether poll contract information is valid
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "agenda": "Agenda1",
+        "category": "0",
+        "creator": "0x00020000000000020002",
+        "description": "Agenda1 is about ...",
+        "end": 1582347529,
+        "owner": "0x00020000000000020002",
+        "start": 1581987529,
+        "state": "active",
+        "voteContract": "0x83c4b863539810ef20f4",
+        "voteResult": {
+            "agrees": 0,
+            "disagrees": 0,
+            "result": 0
+        },
+        "votingPaper": []
+    }
+}
+
+```
+
+### sct_getVoteResult
+
+`sct_getVoteResult` returns given SCT51 Poll Contract's vote result.
+
+##### Parameters
+
+1. `PollContractAddress`: `DATA` - SCT51 Poll Contract Address
+2. `BlockNumber`: `QUANTITY` - Last block number
+
+##### Returns
+
+- `result` - `QUANTITY` - final result code for the given poll
+- `code` - `QUANTITY` - extra result code for the given poll
+- `agrees` - `QUANTITY` - total agrees for the given poll
+- `disagrees` - `QUANTITY` - total disagrees for the given poll
+- `nullities` - `QUANTITY` - total nullities for the given poll
+- `totalVoters` - `QUANTITY` - total voters for the given poll
+- `votingRate` - `QUANTITY` - voting rate for the given poll
+
+##### Example
+
+```json
+//Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"sct_getVoteResult","params":["0x6bddbfcb14f6fa2d6d8a", "0x24eb"],"id":100}’ http://127.0.0.1:8545
+
+
+//Result
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "agrees": "0x62",
+    "code": "0x0",
+    "disagrees": "0x2",
+    "nullities": "0x2",
+    "result": "0x1",
+    "totalvoters": "0x64",
+    "votingRate": "0x62"
+  }
+}
+```
+
+### 4. sct_getVotingPaper
+
+`sct_getVotingPaper` returns given user's vote information in poll.
+
+##### Parameters
+
+1. `PollContractAddress`: `DATA` - SCT51 Poll Contract Address
+2. `SymId`: `DATA` - SymId to request.
+3. `BlockNumber`: `QUANTITY` - Last block number
+
+##### Returns
+
+- `stake`: `QUANTITY` - Staked balance in poll
+- `votes`: `QUANTITY` - Used stake for voting
+- `decision`: `STRING` - decision about poll
+
+##### Example
+
+```json
+//Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrpc":"2.0","method":"sct_getVotingPaper","params":["0x6bddbfcb14f6fa2d6d8a","0x00020000000000010002" ,"0x24eb"],"id":100}’ http://127.0.0.1:8545
+
+
+//Result
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "decision": "agree",
+    "stake": "0x1",
+    "voter": "0x00020000000000010002"
+  }
+}
+```
