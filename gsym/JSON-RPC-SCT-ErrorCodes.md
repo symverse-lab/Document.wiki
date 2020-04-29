@@ -49,4 +49,13 @@ check the failure status of Receipt with the error code (`errCode`) below.
 2. `4000` ( hex: `0xfa0` ): symid is null or does not exist in the parameter.
 2. `4001` ( hex: `0xfa1` ): when requesting transmission to the same symid in parameter
 
-  
+#### Sct 50/51 Contract Error Codes
+1. `5000` ( hex: `0x1388` ): already registered poll creator
+2. `5001` ( hex: `0x1389` ): not any poll creators
+3. `5002` ( hex: `0x138a` ): no proper stake balance
+4. `5003` ( hex: `0x138b` ): invalid poll state
+5. `5004` ( hex: `0x138c` ): expired poll state
+6. `5005` ( hex: `0x138d` ): incorrect sct51 format
+7. `5006` ( hex: `0x138e` ): insufficient stake to vote
+8. `5007` ( hex: `0x138f` ): can not change voting decision
+9. `5008` ( hex: `0x1390` ): sct add poll creators format is incorrect
