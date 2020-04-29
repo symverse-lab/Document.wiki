@@ -3170,7 +3170,7 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 }
 ```
 
-### 4. sct_getVotingPaper
+### sct_getVotingPaper
 
 `sct_getVotingPaper` returns given user's vote information in poll.
 
