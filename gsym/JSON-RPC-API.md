@@ -275,7 +275,7 @@
       - [Parameters](#parameters-71)
       - [Returns](#returns-71)
       - [Example](#example-71)
-    - [sct_getVotingPaper](#sct_getVotingPaper)
+    - [sct_getVotingPaper](#sct_getvotingpaper)
       - [Parameters](#parameters-72)
       - [Returns](#returns-72)
       - [Example](#example-72)
