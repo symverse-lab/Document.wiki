@@ -883,6 +883,187 @@ sym.sendTransaction({ "from": "0x00020000000000060002", "to": "0x32731dbab5dc413
 ```
 
 
+## SCT22
+##### SCT22 is a template that implements authorized transfer based on ERC20.
+
+### SCT22_CREATE
+Create an SCT22 contract.
+
+-  Type : 22
+-  Method : 0
+-  Parameters :
+    1. `Name`: `STRING` - Contract(Token) Name
+    2. `Symbol`: `STRING` - Contract(Token) Symbol
+    3. `TotalSupply`: `QUANTITY` - TotalSupply
+    4. `OwnerSymId`: `DATA`, 10 Bytes - address of the contract owner.
+
+#### Example
+
+```javascript
+> rlp.encode([22, 0, [
+    "SymToken", "STK", 10000000000, 0x00000000000000000001
+]])
+0xe18080de8853796d546f6b656e8353544b8502540be4008a00000000000000000001
+sym.sendTransaction({
+    to: null, from: sym.accounts[0], type:"0x1", input: "0xe18080de8853796d546f6b656e8353544b8502540be4008a00000000000000000001"
+})
+```
+
+### SCT22_TRANSFER
+Ownership token transfer capability `(Authorization: all)`
+
+-  Type : 22
+-  Method : 1
+-  Parameters :
+    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
+    2. `Amount`: `QUANTITY` - value transferred in sct20 token.
+
+#### Example
+
+```javascript
+> rlp.encode([22, 1, [
+    0x00000000000000000002, 500
+]])
+0xd18001ce8a000000000000000000028201f4
+sym.sendTransaction({
+   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18001ce8a000000000000000000028201f4"
+})
+```
+
+### SCT22_TRANSFER_FROM
+Send a delegated token via APPROVE `(Authorization: all)`
+
+-  Type : 22
+-  Method : 2
+-  Parameters :
+    1. `From`: `DATA`, 10 Bytes - address of the from.
+    2. `To`: `DATA`, 10 Bytes - address of the receiver.
+    3. `Amount`: `QUANTITY` - value transferred in sct20 token.
+
+#### Example
+
+```javascript
+> rlp.encode([22, 2, [
+    0x00000000000000000001, 0x00000000000000000003, 500
+]])
+0xdc8002d98a000000000000000000018a000000000000000000038201f4
+sym.sendTransaction({
+   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xdc8002d98a000000000000000000018a000000000000000000038201f4"
+})
+```
+
+### SCT22_MINT
+Token amount mint `(Authorization: owner, creator)`
+
+-  Type : 22
+-  Method : 3
+-  Parameters :
+    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
+    2. `Amount`: `QUANTITY` - amount to issue in sct20 token.
+
+#### Example
+
+```javascript
+> rlp.encode([22, 3, [
+    0x00000000000000000002, 500
+]])
+0xd18005ce8a000000000000000000028201f4
+sym.sendTransaction({
+   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18005ce8a000000000000000000028201f4"
+})
+```
+
+### SCT22_BURN
+Token amount burn `(Authorization: owner, creator)`
+
+- Type : 22
+- Method : 4
+- Parameters :
+    1. `Recipient`: `DATA`, 10 Bytes - address of the receiver.
+    2. `Amount`: `QUANTITY` - amount to issue in sct20 token.
+
+#### Example
+
+```javascript
+> rlp.encode([22, 4, [
+    0x00000000000000000002, 500
+]])
+0xd18006ce8a000000000000000000028201f4
+sym.sendTransaction({
+   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xd18006ce8a000000000000000000028201f4"
+})
+```
+
+### SCT22_PAUSE
+Pause the sct22 transaction `(Authorization: owner, creator)`
+
+- Type : 22
+- Method : 5
+- Parameters : Null
+
+#### Example
+
+```javascript
+> rlp.encode([22, 5, []])
+0xc38007c0
+sym.sendTransaction({
+   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38007c0"
+})
+```
+
+### SCT22_UNPAUSE
+Unpause the sct22 transaction `(Authorization: owner, creator)`
+
+- Type : 22
+- Method : 6
+- Parameters : Null
+
+#### Example
+
+```javascript
+> rlp.encode([22, 6, []])
+0xc38008c0
+sym.sendTransaction({
+   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38008c0"
+})
+```
+
+### SCT22_TRANSFER_OWNER
+change owner permissions `(Authorization: owner, creator)`
+
+- Type : 22
+- Method : 7
+- Parameters : 
+    1. `OwnerSymId`: `DATA`, 10 Bytes - address of the contract owner
+    
+#### Example
+
+```javascript
+> rlp.encode([22, 7, []])
+0xc38009c0
+sym.sendTransaction({
+   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38009c0"
+})
+```
+
+### SCT22_SET_AUTHORITY
+Set Authority for sct22 token `(Authorization: owner, creator)`
+
+- Type : 22
+- Method : 8
+- Parameters : 
+    1. `OwnerSymId`: `DATA`, 10 Bytes - address of the contract owner
+    
+#### Example
+
+```javascript
+> rlp.encode([22, 8, []])
+0xc38009c0
+sym.sendTransaction({
+   to: "0x0CED1024EEd02B234df2", from: sym.accounts[0], type:"0x1", input: "0xc38009c0"
+})
+```
+
 ## SCT30
 SCT30 is a template that implements the ERC721 Interface. (NFT) A non-fungible token that is used when using transactions for unique items.
 
@@ -1357,3 +1538,264 @@ sym.sendTransaction({ "from": "0x00020000000000050002", "to": "0x701b171444a16e8
 // Result
 "0x9c82fbb3f9072241e20782122b6b9113020e4d3c8cea37127371085f4126fca4"
 ```
+
+
+## SCT50 - VoteContract
+
+**SCT50 is a template that handles Vote contract. It has following functions:**
+
+
+
+### SCT50_CREATE
+
+`sct50Create` creates SCT50 Vote Contract. It is needed to use SCT20 token to make. Referring SCT20 token will be standard currency when users stake tokens to poll contract to vote.
+
+- Type : 50
+- Method : 0
+- Parameters:
+      1. `Party Name`: `STRING` - Digital Party name
+      2. `SCT20 Token Address`: `DATA` - SCT20 Token Address to use.
+      3. `Owner`: `DATA` - Owner SymId 
+
+- output:
+  - Transaction Hash
+
+- validation:
+  - `Receipt`.`contractAddress` - sct50 Vote Contract Address:`Address` 
+  - `sct_getVoteContract` - checkout sct50 Vote Contract Information
+
+#### Example
+
+```javascript
+[rlp encode input data]
+inputdata = rlp.encode(["0x32", "0x0", ["SymParty",   // PartyName
+                    "0x7ceb501abaeaef5ff714",       // SCT20TokenAddress
+                    "0x00020000000000020002"]])     // OwnerSymId
+```
+
+
+
+### SCT50_ADD_POLL_CREATORS
+
+`sct50AddPollCreators` registers given users as a poll creator. Poll creators will be given authority to create SCT51 Poll Contract.
+
+- Type : 50
+- Method : 1
+- Parameters:
+      1. `Poll Creators`: `ARRAY` -  SymId lists to add as poll creators
+        - `SymID`: `DATA` - SymID to add as poll creator
+- output:
+  - Transaction Hash
+- validation:
+  - `sct_getVoteContract` - checkout `pollCreators` index
+
+#### Example
+
+```javascript
+[rlp encode input data]
+inputdata = rlp.encode(["0x32", "0x1", ["0x00020000000000030002", 	// PollCreator
+                    "0x00020000000000040002"]])                 	// PollCreator
+```
+
+
+
+#### SCT50_REMOVE_POLL_CREATORS
+
+`sct50RemovePollCreators` unregisters given users from poll creator. They lost authority to create SCT51 Poll Contract.
+
+- Type : 50
+- Method : 2
+- Parameters:
+      1. `Poll Creators`: `ARRAY` -  SymId lists to remove from poll creators
+        - `SymID`: `DATA` - SymID to remove from poll creator
+- output:
+  - Transaction Hash
+- validation:
+  - `sct_getVoteContract` - checkout `pollCreators` index
+
+#### Example
+
+```javascript
+[rlp encode input data]
+inputdata = rlp.encode(["0x32", "0x2", ["0x00020000000000030002", 	// PollCreator
+                    "0x00020000000000040002"]])                 	// PollCreator
+```
+
+
+
+## SCT51 - PollContract
+
+### SCT51_CREATE_POLL
+
+`sct51CreatePoll` creates SCT51 Poll Contract. Only Poll Creators registered from SCT50 Vote Contract Creator(or Owner) can create. It is needed to use SCT50 Vote Contract to make. Created Poll Contract will handle about voting activity.
+
+- Type : 51
+- Method : 0
+- Parameters:
+      1. `PollNumber`: `QUANTITY` -  Poll number
+      2. `Category`: `QUANTITY` -  Agenda category (it defines `voting rate`, `participation rate`)
+      3. `Agenda`: `STRING` -  Agenda name
+      4. `Description`: `STRING` -  Description about Agenda
+      5. `Owner`: `DATA` -  Owner of Poll to create
+      6. `Start`: `QUANTITY` -  Poll start time (`UNIX time stamp`)
+      7. `End`: `QUANTITY` -  Poll start time (`UNIX time stamp`)
+      8. `VoteContract`: `DATA` -  SCT50 Vote Contract Address
+      9. `SecretOption`: `QUANTITY` -  Secret option for the poll [`0`: `public` `1`: `secret`]
+      10. `StakeOption`: `QUANTITY` -  Stake strict option for each voter to vote poll [`0`: `free stake` `*`: `stake limit for each voter with given amount`]
+      11. `TotalVoters`: `QUANTITY` -  Allowed total voters for the poll.
+      12. `Quorum`: `QUANTITY` -  Minimum rate of participants for the poll to pass.
+      13. `PassRate`: `QUANTITY` -  Minimum rate of agree for the poll to pass.
+
+- output:
+  - Transaction Hash
+- validation:
+  - `Receipt`.`contractAddress` - sct51 Poll Contract Address:`Address`
+  - `sct_getVoteContract` - checkout `polls` index
+  - `sct_getPollContract` - checkout sct51 Poll Contract Information
+
+#### Example
+
+```javascript
+[rlp encode input data]
+inputdata = rlp.encode(["0x33", "0x0", ["0x0",	// Poll number
+    				"0x0",						// Category
+                    "Agenda1",					// Agenda
+                    "Agenda1 is about ...",		// Description
+                    "0x00020000000000020002",	// OwnerSymId
+                    "0x5e4b36c9",				// Start Unix time
+                    "0x5e50b509",				// End Unix time
+                    "0x83c4b863539810ef20f4",	// SCT50 Vote Contract Address
+                    "0x0",						// Secret option
+                    "0x1",						// Stake option
+                    "0x64",						// TotalVoters
+                    "0x64",						// Quorum
+                    "0x64"]])					// PassRate
+```
+
+
+
+### SCT51_VOTE_IN_POLL
+
+`sct51VoteInPoll` make user vote in poll. It should be preceded staking tokens in poll.
+
+- Type : 51
+- Method : 1
+- Parameters:
+      1. `Stake`: `QUANTITY` -  SCT20 balance to stake for voting in poll contract (weighted vote)
+      2. `Decision`: `QUANTITY` -  decision about Poll ( `0` - Disagree `1` - Agree)
+- output:
+  - Transaction Hash
+- validation:
+  - `sct_getVotingPaper` - checkout voting paper information
+
+#### Example
+
+```javascript
+[rlp encode input data]
+inputdata = rlp.encode(["0x33", "0x1", ["0x1",		// Stake
+					"0x1"]])						// Decision
+```
+
+
+
+### SCT51_UNSTAKE_TOKENS
+
+`sct51UnstakeTokens` unstakes given amount from the balance that sender staked in Poll Contract. Unstaked balance will return to sender's SCT20 balance.
+
+- Type : 51
+- Method : 2
+- Parameters:
+      1. `Amount`: `QUANTITY` -  SCT20 balance to unstake in poll contract
+- output:
+  - Transaction Hash
+- validation:
+  - `sct_getVotingPaper` - checkout voting paper information
+  - `sct_getContractAccount` - checkout balance
+
+#### Example
+
+```javascript
+[rlp encode input data]
+inputdata = rlp.encode(["0x33", "0x2", ["0x1"]])	// Unstake Amount
+```
+
+
+
+### SCT51_EMERGENCY_STOP_POLL
+
+`sct51EmergencyStopPoll` make poll inactive. Only SCT50 Vote Creator(or owner) can make it. Hence poll state turns to inactive, user can not stake and vote in poll.
+
+- Type : 51
+- Method : 3
+- Parameters: Null
+- output:
+  - Transaction Hash
+- validation:
+  - `sct_getPollContract` - checkout `pollState` index
+
+#### Example
+
+```javascript
+[rlp encode input data]
+inputdata = rlp.encode(["0x33", "0x3", [])
+```
+
+
+
+### SCT51_FINISH_POLL
+
+`sct51RevokePoll` make poll expired. Only SCT50 Vote Creator can make it. Hence poll state turns to expired, the staked balance from users will be returned to them.
+
+- Type : 51
+- Method : 4
+- Parameters: Null
+- output:
+  - Transaction Hash
+- validation:
+  - `sct_getPollContract` - checkout `pollState` index
+  - `sct_getContractAccount` - checkout balance
+
+#### Example
+
+```javascript
+[rlp encode input data]
+inputdata = rlp.encode(["0x33", "0x4", [])
+```
+
+
+
+### SCT51_WRITE_POLL_RESULTS
+
+`sct51WritePollResults` write result to the poll contract. Only SCT50 Vote Creator can write it. 
+
+- Type : 51
+- Method : 5
+- Parameters:
+      1. `Result`: `QUANTITY` -  poll result code
+      2. `Code`: `QUANTITY` -  extra poll result code
+      3. `Agrees`: `QUANTITY` -  the number of stake voted as agree for the poll
+      4. `Disagrees`: `QUANTITY` -  the number of stake voted as disagree for the poll
+      5. `Nullities`: `QUANTITY` -  the number of stake holders not voted for the poll
+      6. `TotalVoters`: `QUANTITY` -  the number of stake holders for the poll
+      7. `VotingRate`: `QUANTITY` -  the rate of holders voted for the poll (unsigned integer value)
+- output:
+  - Transaction Hash
+- validation:
+  - `sct_getPollContract` - checkout `pollState` index
+  - `sct_getContractAccount` - checkout balance
+
+#### Example
+
+```javascript
+[rlp encode input data]
+inputdata = rlp.encode(["0x33", "0x5", ["0x1",	// result
+                                       	"0x0",	// result code
+                                       	"0x62",	// agrees
+                                       	"0x2",	// disagrees
+                                       	"0x2",	// nullities
+                                       	"0x64",	// total voters
+                                       	"0x62"])// voting rate(unsigned integer)
+
+```
+
+
