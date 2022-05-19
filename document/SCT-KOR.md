@@ -63,8 +63,8 @@
     Creator는 한개의 계정에 Owner를 지정 및 해제할 수 있다.<br>
     -   지정 : SCT\*_APPROVE<br>
     -   해제 : SCT\*_DECREASE_APPROVE<br>
-    최초 계약 생성시 Creator는 자신을 Owner로 지정하거나 다른 계정을 Owner로
-    지정해야 한다.
+        최초 계약 생성시 Creator는 자신을 Owner로 지정하거나 다른 계정을 Owner로
+        지정해야 한다.
 
 -   Owner
 
@@ -102,7 +102,7 @@
 **SCT 정밀도**
 =======================
 
-SCT 계약을 생성시 정밀도를 위하여 10^18 hug 단위로생성하기를 권장한다. 이는 SymScan등의 
+SCT 계약을 생성시 정밀도를 위하여 10^18 hug 단위로생성하기를 권장한다. 이는 SymScan등의
 서비스에서 10^18 hug 를 정밀도로 하여 표시 하기 때문이다.
 
 See also [Prepare SCT-Data](https://github.com/symverse-lab/Document/wiki/SCT-Guide#b-prepare-sct-data)
@@ -124,45 +124,35 @@ SCT 함수 호출시 필요한 SYM Coin의 수이다.**
 |-------|---------------------------|-----------------------|-------:|----------:|
 | SCT20 | SCT20_CREATE              | SCT20 계약 생성       | 49,000 | 70,000    |
 |       | SCT20_TRANSFER            | 토큰 송금             | 7,000  | 28,000    |
-|       | SCT20_TRANSFER_FROM       | 토큰 위임 송금        | 9,000  | 30,000    |
-|       | SCT20_APPROVE             | 토큰 위임             | 7,000  | 28,000    |
-|       | SCT20_DECREASE_ALLOWANCE  | 토큰 위임 취소        | 7,000  | 28,000    |
 |       | SCT20_MINT                | 토큰 추가 발행        | 7,000  | 28,000    |
 |       | SCT20_BURN                | 토큰 소각             | 7,000  | 28,000    |
 |       | SCT20_PAUSE               | 계약 일시정지         | 4,000  | 23,000    |
 |       | SCT20_UNPAUSE             | 계약 일시정지 해제    | 4,000  | 23,000    |
-|       | SCT20_TRANSFER_OWNER      | owner 변경            | 4,000  | 25,000    |
+|       | SCT20_GRANT_OWNERSHIP      | owner 변경            | 4,000  | 25,000    |
 | SCT21 | SCT21_CREATE              | SCT21 계약 생성       | 50,000 | 71,000    |
 |       | SCT21_TRANSFER            | 토큰 송금             | 8,000  | 29,000    |
-|       | SCT21_TRANSFER_FROM       | 토큰 위임 송금        | 10,000 | 31,000    |
-|       | SCT21_APPROVE             | 토큰 위임             | 8,000  | 29,000    |
-|       | SCT21_DECREASE_ALLOWANCE  | 토큰 위임 취소        | 8,000  | 29,000    |
 |       | SCT21_MINT                | 토큰 추가 발행        | 9,000  | 30,000    |
 |       | SCT21_BURN                | 토큰 소각             | 9,000  | 30,000    |
 |       | SCT21_PAUSE               | 계약 일시정지         | 4,000  | 25,000    |
 |       | SCT21_UNPAUSE             | 계약 일시정지 해제    | 4,000  | 25,000    |
-|       | SCT21_TRANSFER_OWNER      | owner 변경            | 4,000  | 25,000    |
-|       | SCT21_LOCK_TRANSFER       | 잠금 상태 토큰 송금   | 9,000  | 30,000    |
-|       | SCT21_UNLOCK_AMOUNT       | 토큰 잠금 상태 해제   | 9,000  | 30,000    |
-|       | SCT21_RESTORE_LOCK_AMOUNT | 전송한 잠금 토큰 회수 | 9,000  | 30,000    |
-|       | SCT21_ADD_LOCK_AMOUNT     | 잠금 보유량 추가      | 6,000  | 27,000    |
-|       | SCT21_SUB_LOCK_AMOUNT     | 잠금 보유량 회수      | 6,000  | 27,000    |
-|       | SCT21_ACCOUNT_LOCK        | 계정 잠금             | 7,000  | 28,000    |
-|       | SCT21_ACCOUNT_UNLOCK      | 계정 잠금 해제        | 7,000  | 28,000    |
+|       | SCT21_GRANT_OWNERSHIP      | owner 변경            | 4,000  | 25,000    |
+|       | SCT21_TRANSFER_LOCKED       | 잠금 상태 토큰 송금   | 9,000  | 30,000    |
+|       | SCT21_GRANT_UNLOCK       | 토큰 잠금 상태 해제   | 9,000  | 30,000    |
+|       | SCT21_RECALL_LOCKED | 전송한 잠금 토큰 회수 | 9,000  | 30,000    |
+|       | SCT21_INCREASE_LOCKED     | 잠금 보유량 추가      | 6,000  | 27,000    |
+|       | SCT21_DECREASE_LOCKED     | 잠금 보유량 회수      | 6,000  | 27,000    |
+|       | SCT21_ACCOUNT_INACTIVE        | 계정 잠금             | 7,000  | 28,000    |
+|       | SCT21_ACCOUNT_ACTIVE      | 계정 잠금 해제        | 7,000  | 28,000    |
 | SCT30 | SCT30_CREATE              | SCT30 계약 생성       | 79,000 | 100,000   |
 |       | SCT30_CREATE_ITEM         | SCT30 아이템 생성     | 30,000 | 51,000    |
 |       | SCT30_TRANSFER            | 아이템 전송           | 14,000 | 35,000    |
-|       | SCT30_TRANSFER_FROM       | 아이템 위임 전송      | 16,000 | 37,000    |
-|       | SCT30_APPROVE             | 아이템 위임           | 14,000 | 35,000    |
 |       | SCT30_ITEM_PAUSE          | 아이템 일시정지       | 9,000  | 30,000    |
 |       | SCT30_ITEM_UNPAUSE        | 아이템 일시정지 해제  | 9,000  | 30,000    |
-|       | SCT30_TRANSFER_OWNER      | owner 변경            | 4,000  | 25,000    |
+|       | SCT30_GRANT_OWNERSHIP      | owner 변경            | 4,000  | 25,000    |
 | SCT40 | SCT40_CREATE              | SCT40 계약 생성       | 79,000 | 100,000   |
 |       | SCT40_CREATE_COUPON       | SCT40 아이템 생성     | 30,000 | 51,000    |
 |       | SCT40_TRANSFER            | 아이템 전송           | 14,000 | 35,000    |
-|       | SCT40_TRANSFER_FROM       | 아이템 위임 전송      | 16,000 | 37,000    |
-|       | SCT40_APPROVE             | 아이템 위임           | 14,000 | 35,000    |
 |       | SCT40_COUPON_USE          | 아이템 사용처리       | 9,000  | 30,000    |
 |       | SCT40_COUPON_PAUSE        | 아이템 일시정지       | 9,000  | 30,000    |
 |       | SCT40_COUPON_UNPAUSE      | 아이템 일시정지 해제  | 9,000  | 30,000    |
-|       | SCT40_TRANSFER_OWNER      | owner 변경            | 4,000  | 25,000    |
+|       | SCT40_GRANT_OWNERSHIP      | owner 변경            | 4,000  | 25,000    |
