@@ -109,8 +109,13 @@ Gas Fee is the number of SYM Coins needed to call the SCT function.**
 
 *Total Gas = Create Gas + Data Gas + SCT Gas + Transaction Gas*
 
-`Create Gas if To != nil`
-- Create Gas = 800000
+- Create Gas <br>
+> if To != nil { _Create Gas : 800,000_ }<br>
+
+- Data Gas <br>
+> if gasrevision { _Data Gas : NonZeroGas(680) * NonZeroSize + ZeroGas(40) * ZeroSize_ }<br>
+> else { _Data Gas : NonZeroGas(68) * NonZeroSize + ZeroGas(4) * ZeroSize_ }<br>
+
 
 | Type  | Function                  | Explanation                | SCT  Gas | Total  Gas |
 | ----- | ------------------------- | -------------------------- | -------- | ---------- |
