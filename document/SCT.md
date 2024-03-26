@@ -154,6 +154,7 @@ Gas Fee is the number of SYM Coins needed to call the SCT function.**
 | SCT22 | SCT22_CREATE              | Create SCT22 contract      | 49,000   |
 |       | SCT22_TRANSFER            | Token transfer             | 7,000    |
 |       | SCT22_MINT                | Issue additional token     | 7,000    |
+|       | SCT22_BURN                | Token burn                 | 7,000    |
 |       | SCT22_PAUSE               | Contract suspension        | 4,000    |
 |       | SCT22_UNPAUSE             | Resume suspended contract  | 4,000    |
 |       | SCT22_TRANSFER_OWNER      | Change owner               | 4,000    |
