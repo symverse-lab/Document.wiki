@@ -107,59 +107,80 @@
 **SYM Coin is needed to create and use SCT contracts. 
 Gas Fee is the number of SYM Coins needed to call the SCT function.**
 
-*Total Gas = Create Gas + Data Gas + SCT Gas + Transaction Gas*
+*Total Gas = Transaction Gas + Create Gas + Data Gas + SCT Gas*
+
+- Transaction Gas <br>
+> if block >= 4,745,000 { _Transaction Gas : 49,000_ }<br>
+> else { _Transaction Gas : 21,000_ }<br>
 
 - Create Gas <br>
 > if To != nil { _Create Gas : 800,000_ }<br>
 
 - Data Gas <br>
-> if gasrevision { _Data Gas : NonZeroGas(680) * NonZeroSize + ZeroGas(40) * ZeroSize_ }<br>
+> block >= 4,745,000 { _Data Gas : NonZeroGas(680) * NonZeroSize + ZeroGas(40) * ZeroSize_ }<br>
 > else { _Data Gas : NonZeroGas(68) * NonZeroSize + ZeroGas(4) * ZeroSize_ }<br>
 
+- Sct Gas <br>
 
-| Type  | Function                  | Explanation                | SCT  Gas | Total  Gas |
-| ----- | ------------------------- | -------------------------- | -------- | ---------- |
-| SCT20 | SCT20_CREATE              | Create SCT20 contract      | 49,000   | 8,049,000  |
-|       | SCT20_TRANSFER            | Transfer token             | 7,000    | 56,000     |
-|       | SCT20_TRANSFER_FROM       | Token delegation transfer  | 9,000    | 58,000     |
-|       | SCT20_APPROVE             | Token delegation           | 7,000    | 56,000     |
-|       | SCT20_DECREASE_APPROVE    | Revoke token delegation    | 7,000    | 56,000     |
-|       | SCT20_MINT                | Issue additional token     | 7,000    | 56,000     |
-|       | SCT20_BURN                | Token burn                 | 7,000    | 56,000     |
-|       | SCT20_PAUSE               | Contract suspension        | 4,000    | 53,000     |
-|       | SCT20_UNPAUSE             | Resume suspended contract  | 4,000    | 53,000     |
-|       | SCT20_TRANSFER_OWNER      | change owner               | 4,000    | 53,000     |
-| SCT21 | SCT21_CREATE              | Create SCT21 contract      | 50,000   | 8,050,000  |
-|       | SCT21_TRANSFER            | Token transfer             | 8,000    | 57,000     |
-|       | SCT21_TRANSFER_FROM       | Token delegation transfer  | 10,000   | 59,000     |
-|       | SCT21_APPROVE             | Token delegation           | 8,000    | 57,000     |
-|       | SCT21_DECREASE_APPROVE    | Revoke token delegation    | 8,000    | 57,000     |
-|       | SCT21_MINT                | Issue additional token     | 8,000    | 57,000     |
-|       | SCT21_BURN                | Token burn                 | 8,000    | 57,000     |
-|       | SCT21_PAUSE               | Contract suspension        | 4,000    | 53,000     |
-|       | SCT21_UNPAUSE             | Resume suspended contract  | 4,000    | 53,000     |
-|       | SCT21_TRANSFER_OWNER      | Change owner               | 4,000    | 53,000     |
-|       | SCT21_LOCK_TRANSFER       | Locked token transfer      | 9,000    | 58,000     |
-|       | SCT21_UNLOCK_AMOUNT       | Token unlocked             | 9,000    | 58,000     |
-|       | SCT21_RESTORE_LOCK_AMOUNT | Recall sent token (locked) | 9,000    | 58,000     |
-|       | SCT21_ADD_LOCK_AMOUNT     | Add lock amount            | 6,000    | 55,000     |
-|       | SCT21_SUB_LOCK_AMOUNT     | Recall locked amount       | 6,000    | 55,000     |
-|       | SCT21_ACCOUNT_LOCK        | Account lockout            | 7,000    | 56,000     |
-|       | SCT21_ACCOUNT_UNLOCK      | Account unlock             | 7,000    | 56,000     |
-| SCT30 | SCT30_CREATE              | Create SCT30 contract      | 79,000   | 8,079,000  |
-|       | SCT30_CREATE_ITEM         | Create SCT30 item          | 30,000   | 79,000     |
-|       | SCT30_TRANSFER            | Item transfer              | 14,000   | 63,000     |
-|       | SCT30_TRANSFER_FROM       | Transfer delegated item    | 16,000   | 65,000     |
-|       | SCT30_APPROVE             | Item delegation            | 14,000   | 63,000     |
-|       | SCT30_ITEM_PAUSE          | Pause item                 | 9,000    | 58,000     |
-|       | SCT30_ITEM_UNPAUSE        | Resume paused item         | 9,000    | 58,000     |
-|       | SCT30_TRANSFER_OWNER      | change owner               | 4,000    | 53,000     |
-| SCT40 | SCT40_CREATE              | Create SCT40 Contract      | 79,000   | 8,079,000  |
-|       | SCT40_CREATE_COUPON       | Create SCT40 Item          | 30,000   | 79,000     |
-|       | SCT40_TRANSFER            | Item transfer              | 14,000   | 63,000     |
-|       | SCT40_TRANSFER_FROM       | Transfer delegated item    | 16,000   | 65,000     |
-|       | SCT40_APPROVE             | Item delegation            | 14,000   | 63,000     |
-|       | SCT40_COUPON_USE          | Item use processing        | 9,000    | 58,000     |
-|       | SCT40_COUPON_PAUSE        | Pause Item                 | 9,000    | 58,000     |
-|       | SCT40_COUPON_UNPAUSE      | Resume paused item         | 9,000    | 58,000     |
-|       | SCT40_TRANSFER_OWNER      | change owner               | 40,000   | 89,000     |
+| Type  | Function                  | Explanation                | SCT  Gas |
+| ----- | ------------------------- | -------------------------- | -------- |
+| SCT20 | SCT20_CREATE              | Create SCT20 contract      | 49,000   |
+|       | SCT20_TRANSFER            | Transfer token             | 7,000    |
+|       | SCT20_TRANSFER_FROM       | Token delegation transfer  | 9,000    |
+|       | SCT20_APPROVE             | Token delegation           | 7,000    |
+|       | SCT20_DECREASE_APPROVE    | Revoke token delegation    | 7,000    |
+|       | SCT20_MINT                | Issue additional token     | 7,000    |
+|       | SCT20_BURN                | Token burn                 | 7,000    |
+|       | SCT20_PAUSE               | Contract suspension        | 4,000    |
+|       | SCT20_UNPAUSE             | Resume suspended contract  | 4,000    |
+|       | SCT20_TRANSFER_OWNER      | change owner               | 4,000    |
+| SCT21 | SCT21_CREATE              | Create SCT21 contract      | 50,000   |
+|       | SCT21_TRANSFER            | Token transfer             | 8,000    |
+|       | SCT21_TRANSFER_FROM       | Token delegation transfer  | 10,000   |
+|       | SCT21_APPROVE             | Token delegation           | 8,000    |
+|       | SCT21_DECREASE_APPROVE    | Revoke token delegation    | 8,000    |
+|       | SCT21_MINT                | Issue additional token     | 8,000    |
+|       | SCT21_BURN                | Token burn                 | 8,000    |
+|       | SCT21_PAUSE               | Contract suspension        | 4,000    |
+|       | SCT21_UNPAUSE             | Resume suspended contract  | 4,000    |
+|       | SCT21_TRANSFER_OWNER      | Change owner               | 4,000    |
+|       | SCT21_LOCK_TRANSFER       | Locked token transfer      | 9,000    |
+|       | SCT21_UNLOCK_AMOUNT       | Token unlocked             | 9,000    |
+|       | SCT21_RESTORE_LOCK_AMOUNT | Recall sent token (locked) | 9,000    |
+|       | SCT21_ADD_LOCK_AMOUNT     | Add lock amount            | 6,000    |
+|       | SCT21_SUB_LOCK_AMOUNT     | Recall locked amount       | 6,000    |
+|       | SCT21_ACCOUNT_LOCK        | Account lockout            | 7,000    |
+|       | SCT21_ACCOUNT_UNLOCK      | Account unlock             | 7,000    |
+| SCT22 | SCT22_CREATE              | Create SCT22 contract      | 49,000   |
+|       | SCT22_TRANSFER            | Token transfer             | 7,000    |
+|       | SCT22_MINT                | Issue additional token     | 7,000    |
+|       | SCT22_PAUSE               | Contract suspension        | 4,000    |
+|       | SCT22_UNPAUSE             | Resume suspended contract  | 4,000    |
+|       | SCT22_TRANSFER_OWNER      | Change owner               | 4,000    |
+|       | SCT22_SET_AUTHORITY       | Set Authority              | 4,000    |
+| SCT30 | SCT30_CREATE              | Create SCT30 contract      | 79,000   |
+|       | SCT30_CREATE_ITEM         | Create SCT30 item          | 30,000   |
+|       | SCT30_TRANSFER            | Item transfer              | 14,000   |
+|       | SCT30_TRANSFER_FROM       | Transfer delegated item    | 16,000   |
+|       | SCT30_APPROVE             | Item delegation            | 14,000   |
+|       | SCT30_ITEM_PAUSE          | Pause item                 | 9,000    |
+|       | SCT30_ITEM_UNPAUSE        | Resume paused item         | 9,000    |
+|       | SCT30_TRANSFER_OWNER      | change owner               | 4,000    |
+| SCT40 | SCT40_CREATE              | Create SCT40 Contract      | 79,000   |
+|       | SCT40_CREATE_COUPON       | Create SCT40 Item          | 30,000   |
+|       | SCT40_TRANSFER            | Item transfer              | 14,000   |
+|       | SCT40_TRANSFER_FROM       | Transfer delegated item    | 16,000   |
+|       | SCT40_APPROVE             | Item delegation            | 14,000   |
+|       | SCT40_COUPON_USE          | Item use processing        | 9,000    |
+|       | SCT40_COUPON_PAUSE        | Pause Item                 | 9,000    |
+|       | SCT40_COUPON_UNPAUSE      | Resume paused item         | 9,000    |
+|       | SCT40_TRANSFER_OWNER      | change owner               | 40,000   |
+| SCT50 | SCT50_CREATE              | Create SCT50 vote contract | 49,000   |
+|       | SCT50_ADD_POLL_CREATORS   | Authority to poll create   | 4,000    |
+|       | SCT50_REMOVE_POLL_CREATORS| Authority to poll remove   | 4,000    |
+| SCT51 | SCT51_CREATE_POLL         | Create SCT51 poll contract | 49,000   |
+|       | SCT51_VOTE_IN_POLL        | Make user vote in poll     | 4,000    |
+|       | SCT51_UNSTAKE_TOKENS      | Unstakes given amount      | 4,000    |
+|       | SCT51_EMERGENCY_STOP_POLL | Make poll inactive         | 4,000    |
+|       | SCT51_FINISH_POLL         | Make poll expired          | 4,000    |
+|       | SCT51_WRITE_POLL_RESULTS  | Write result to the poll   | 4,000    |
