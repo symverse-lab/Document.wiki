@@ -123,7 +123,7 @@ Gas Fee is the number of SYM Coins needed to call the SCT function.**
 |       | SCT20_TRANSFER            | Transfer token             | 7,000    | 56,000     |
 |       | SCT20_TRANSFER_FROM       | Token delegation transfer  | 9,000    | 58,000     |
 |       | SCT20_APPROVE             | Token delegation           | 7,000    | 56,000     |
-|       | SCT20_DECREASE_ALLOWANCE  | Revoke token delegation    | 7,000    | 56,000     |
+|       | SCT20_DECREASE_APPROVE    | Revoke token delegation    | 7,000    | 56,000     |
 |       | SCT20_MINT                | Issue additional token     | 7,000    | 56,000     |
 |       | SCT20_BURN                | Token burn                 | 7,000    | 56,000     |
 |       | SCT20_PAUSE               | Contract suspension        | 4,000    | 53,000     |
@@ -133,7 +133,7 @@ Gas Fee is the number of SYM Coins needed to call the SCT function.**
 |       | SCT21_TRANSFER            | Token transfer             | 8,000    | 57,000     |
 |       | SCT21_TRANSFER_FROM       | Token delegation transfer  | 10,000   | 59,000     |
 |       | SCT21_APPROVE             | Token delegation           | 8,000    | 57,000     |
-|       | SCT21_DECREASE_ALLOWANCE  | Revoke token delegation    | 8,000    | 57,000     |
+|       | SCT21_DECREASE_APPROVE    | Revoke token delegation    | 8,000    | 57,000     |
 |       | SCT21_MINT                | Issue additional token     | 8,000    | 57,000     |
 |       | SCT21_BURN                | Token burn                 | 8,000    | 57,000     |
 |       | SCT21_PAUSE               | Contract suspension        | 4,000    | 53,000     |
