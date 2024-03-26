@@ -175,7 +175,7 @@ Gas Fee is the number of SYM Coins needed to call the SCT function.**
 |       | SCT40_COUPON_USE          | Item use processing        | 9,000    |
 |       | SCT40_COUPON_PAUSE        | Pause Item                 | 9,000    |
 |       | SCT40_COUPON_UNPAUSE      | Resume paused item         | 9,000    |
-|       | SCT40_TRANSFER_OWNER      | change owner               | 40,000   |
+|       | SCT40_TRANSFER_OWNER      | change owner               | 4,000   |
 | SCT50 | SCT50_CREATE              | Create SCT50 vote contract | 49,000   |
 |       | SCT50_ADD_POLL_CREATORS   | Authority to poll create   | 4,000    |
 |       | SCT50_REMOVE_POLL_CREATORS| Authority to poll remove   | 4,000    |
