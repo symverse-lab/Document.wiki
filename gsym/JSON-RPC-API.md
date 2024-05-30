@@ -119,166 +119,178 @@
       - [Parameters](#parameters-26)
       - [Returns](#returns-26)
       - [Example](#example-26)
-    - [sym_getDeposit](#sym_getdeposit)
+    - [sym_getReward](#sym_getReward)
       - [Parameters](#parameters-27)
       - [Returns](#returns-27)
       - [Example](#example-27)
-    - [sym_setDeposit](#sym_setdeposit)
+    - [sym_getDeposit](#sym_getdeposit)
       - [Parameters](#parameters-28)
       - [Returns](#returns-28)
       - [Example](#example-28)
-    - [sym_restoreDeposit](#sym_restoredeposit)
+    - [sym_setDeposit](#sym_setdeposit)
       - [Parameters](#parameters-29)
       - [Returns](#returns-29)
       - [Example](#example-29)
-    - [warrant_blockNumber](#warrant_blocknumber)
+    - [sym_restoreDeposit](#sym_restoredeposit)
       - [Parameters](#parameters-30)
       - [Returns](#returns-30)
       - [Example](#example-30)
-    - [warrant_getWarrantsByBlockHash](#warrant_getwarrantsbyblockhash)
+    - [warrant_blockNumber](#warrant_blocknumber)
       - [Parameters](#parameters-31)
       - [Returns](#returns-31)
       - [Example](#example-31)
-    - [warrant_getWarrantsByBlockNumber](#warrant_getwarrantsbyblocknumber)
+    - [warrant_getWarrantsByBlockHash](#warrant_getwarrantsbyblockhash)
       - [Parameters](#parameters-32)
       - [Returns](#returns-32)
       - [Example](#example-32)
-    - [warrant_getBlockByHash](#warrant_getblockbyhash)
+    - [warrant_getWarrantsByBlockNumber](#warrant_getwarrantsbyblocknumber)
       - [Parameters](#parameters-33)
       - [Returns](#returns-33)
       - [Example](#example-33)
-    - [warrant_getBlockByNumber](#warrant_getblockbynumber)
+    - [warrant_getBlockByHash](#warrant_getblockbyhash)
       - [Parameters](#parameters-34)
       - [Returns](#returns-34)
       - [Example](#example-34)
-    - [citizen_sendCitizen](#citizen_sendcitizen)
+    - [warrant_getBlockByNumber](#warrant_getblockbynumber)
       - [Parameters](#parameters-35)
       - [Returns](#returns-35)
       - [Example](#example-35)
-    - [citizen_sendRawCitizen](#citizen_sendrawcitizen)
+    - [warrant_GetRewardAddr](#warrant_GetRewardAddr)
       - [Parameters](#parameters-36)
       - [Returns](#returns-36)
       - [Example](#example-36)
-    - [citizen_getCitizenByHash](#citizen_getcitizenbyhash)
+    - [citizen_sendCitizen](#citizen_sendcitizen)
       - [Parameters](#parameters-37)
       - [Returns](#returns-37)
       - [Example](#example-37)
-    - [citizen_getRawCitizenByHash](#citizen_getrawcitizenbyhash)
+    - [citizen_sendRawCitizen](#citizen_sendrawcitizen)
       - [Parameters](#parameters-38)
       - [Returns](#returns-38)
       - [Example](#example-38)
-    - [citizen_getCitizenBySymID](#citizen_getcitizenbysymid)
+    - [citizen_getCitizenByHash](#citizen_getcitizenbyhash)
       - [Parameters](#parameters-39)
       - [Returns](#returns-39)
       - [Example](#example-39)
-    - [citizen_getRawCitizenBySymID](#citizen_getrawcitizenbysymid)
+    - [citizen_getRawCitizenByHash](#citizen_getrawcitizenbyhash)
       - [Parameters](#parameters-40)
       - [Returns](#returns-40)
       - [Example](#example-40)
-    - [citizen_getCitizensByBlockNumber](#citizen_getcitizensbyblocknumber)
+    - [citizen_getCitizenBySymID](#citizen_getcitizenbysymid)
       - [Parameters](#parameters-41)
       - [Returns](#returns-41)
       - [Example](#example-41)
-    - [citizen_getCitizenCount](#citizen_getcitizencount)
+    - [citizen_getRawCitizenBySymID](#citizen_getrawcitizenbysymid)
       - [Parameters](#parameters-42)
       - [Returns](#returns-42)
       - [Example](#example-42)
-    - [citizen_pendingCitizens](#citizen_pendingcitizens)
+    - [citizen_getCitizensByBlockNumber](#citizen_getcitizensbyblocknumber)
       - [Parameters](#parameters-43)
       - [Returns](#returns-43)
       - [Example](#example-43)
-    - [citizen_blockNumber](#citizen_blocknumber)
+    - [citizen_getCitizenCount](#citizen_getcitizencount)
       - [Parameters](#parameters-44)
       - [Returns](#returns-44)
       - [Example](#example-44)
-    - [citizen_getBlockByHash](#citizen_getblockbyhash)
+    - [citizen_pendingCitizens](#citizen_pendingcitizens)
       - [Parameters](#parameters-45)
       - [Returns](#returns-45)
       - [Example](#example-45)
-    - [citizen_getBlockByNumber](#citizen_getblockbynumber)
+    - [citizen_blockNumber](#citizen_blocknumber)
       - [Parameters](#parameters-46)
       - [Returns](#returns-46)
       - [Example](#example-46)
-    - [citizen_getBlockCitizenCountByHash](#citizen_getblockcitizencountbyhash)
+    - [citizen_getBlockByHash](#citizen_getblockbyhash)
       - [Parameters](#parameters-47)
       - [Returns](#returns-47)
       - [Example](#example-47)
-    - [citizen_getBlockCitizenCountByNumber](#citizen_getblockcitizencountbynumber)
+    - [citizen_getBlockByNumber](#citizen_getblockbynumber)
       - [Parameters](#parameters-48)
       - [Returns](#returns-48)
       - [Example](#example-48)
-    - [oracle_sendOracle](#oracle_sendoracle)
+    - [citizen_getBlockCitizenCountByHash](#citizen_getblockcitizencountbyhash)
       - [Parameters](#parameters-49)
       - [Returns](#returns-49)
       - [Example](#example-49)
-    - [oracle_sendRawOracle](#oracle_sendraworacle)
+    - [citizen_getBlockCitizenCountByNumber](#citizen_getblockcitizencountbynumber)
       - [Parameters](#parameters-50)
       - [Returns](#returns-50)
       - [Example](#example-50)
-    - [oracle_sendOracleJSON](#oracle_sendoraclejson)
+    - [oracle_sendOracle](#oracle_sendoracle)
       - [Parameters](#parameters-51)
       - [Returns](#returns-51)
       - [Example](#example-51)
-    - [oracle_getOracleByHash](#oracle_getoraclebyhash)
+    - [oracle_sendRawOracle](#oracle_sendraworacle)
       - [Parameters](#parameters-52)
       - [Returns](#returns-52)
       - [Example](#example-52)
-    - [oracle_getRawOracleByHash](#oracle_getraworaclebyhash)
+    - [oracle_sendOracleJSON](#oracle_sendoraclejson)
       - [Parameters](#parameters-53)
       - [Returns](#returns-53)
       - [Example](#example-53)
-    - [oracle_getOracleCount](#oracle_getoraclecount)
+    - [oracle_getOracleByHash](#oracle_getoraclebyhash)
       - [Parameters](#parameters-54)
       - [Returns](#returns-54)
       - [Example](#example-54)
-    - [oracle_pendingOracles](#oracle_pendingoracles)
+    - [oracle_getRawOracleByHash](#oracle_getraworaclebyhash)
       - [Parameters](#parameters-55)
       - [Returns](#returns-55)
       - [Example](#example-55)
-    - [oracle_blockNumber](#oracle_blocknumber)
+    - [oracle_getOracleCount](#oracle_getoraclecount)
       - [Parameters](#parameters-56)
       - [Returns](#returns-56)
       - [Example](#example-56)
-    - [oracle_getBlockByHash](#oracle_getblockbyhash)
+    - [oracle_pendingOracles](#oracle_pendingoracles)
       - [Parameters](#parameters-57)
       - [Returns](#returns-57)
       - [Example](#example-57)
-    - [oracle_getBlockByNumber](#oracle_getblockbynumber)
+    - [oracle_blockNumber](#oracle_blocknumber)
       - [Parameters](#parameters-58)
       - [Returns](#returns-58)
       - [Example](#example-58)
+    - [oracle_getBlockByHash](#oracle_getblockbyhash)
+      - [Parameters](#parameters-59)
+      - [Returns](#returns-59)
+      - [Example](#example-59)
+    - [oracle_getBlockByNumber](#oracle_getblockbynumber)
+      - [Parameters](#parameters-60)
+      - [Returns](#returns-60)
+      - [Example](#example-60)
     - [sct_getContract](#sct_getcontract)
+      - [Parameters](#parameters-61)
+      - [Returns](#returns-61)
+      - [Example](#example-61)
+    - [sct_getContractItem](#sct_getcontractitem)
+      - [Parameters](#parameters-62)
+      - [Returns](#returns-62)
+      - [Example](#example-62)
+    - [sct_getContractAccount](#sct_getcontractaccount)
+      - [Parameters](#parameters-63)
+      - [Returns](#returns-63)
+      - [Example](#example-63)
+    - [sct_getAllowance](#sct_getAllowance)
+      - [Parameters](#parameters-64)
+      - [Returns](#returns-64)
+      - [Example](#example-64)
+    - [sct_getContractItemsByCategory](#sct_getcontractitemsbycategory)
       - [Parameters](#parameters-65)
       - [Returns](#returns-65)
       - [Example](#example-65)
-    - [sct_getContractItem](#sct_getcontractitem)
+    - [sct_getVoteContract](#sct_getVoteContract)
       - [Parameters](#parameters-66)
       - [Returns](#returns-66)
       - [Example](#example-66)
-    - [sct_getContractAccount](#sct_getcontractaccount)
+    - [sct_getPollContract](#sct_getpollcontract)
       - [Parameters](#parameters-67)
       - [Returns](#returns-67)
       - [Example](#example-67)
-    - [sct_getAllowance](#sct_getAllowance)
+    - [sct_getVoteResult](#sct_getvoteresult)
       - [Parameters](#parameters-68)
       - [Returns](#returns-68)
       - [Example](#example-68)
-    - [sct_getContractItemsByCategory](#sct_getcontractitemsbycategory)
+    - [sct_getVotingPaper](#sct_getvotingpaper)
       - [Parameters](#parameters-69)
       - [Returns](#returns-69)
       - [Example](#example-69)
-    - [sct_getPollContract](#sct_getpollcontract)
-      - [Parameters](#parameters-70)
-      - [Returns](#returns-70)
-      - [Example](#example-70)
-    - [sct_getVoteResult](#sct_getvoteresult)
-      - [Parameters](#parameters-71)
-      - [Returns](#returns-71)
-      - [Example](#example-71)
-    - [sct_getVotingPaper](#sct_getvotingpaper)
-      - [Parameters](#parameters-72)
-      - [Returns](#returns-72)
-      - [Example](#example-72)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1445,6 +1457,55 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getTransactionReceipt","para
 ```
 
 ---
+#### sym_getReward
+
+Returns the reward by reward hash.
+
+##### Parameters
+
+1. `DATA`, 32 Bytes - hash of a reward
+
+```js
+params: ["0x77c684a89b85adc04fdf1908347e11705b45d2ad1b4e6237f65e6332b9a08ac4"];
+```
+
+##### Returns
+
+`Object` - A reward object, or `null` when no reward was found::
+
+- `blockHash`: `DATA`, 32 Bytes - hash of the block where this reward was in.
+- `blockNumber`: `QUANTITY` - block number where this transaction was in.
+- `extra`: `DATA` 10 Bytes - reward delegation account for that warrant node.
+- `rewardHash`: `DATA`, 32 Bytes - hash of the reward.
+- `rewardIndex`: `QUANTITY` - integer of the reward's index position in the block.
+- `symId`: `DATA`, 10 Bytes - address of the warrant node.
+- `type`: `QUANTITY`, - device type. (wallet : 0, work : 1, warrant :2, ca : 3, oraclizer : 4)
+- `value`: `QUANTITY` - reward amount in Hug.
+
+##### Example
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sym_getReward","params":["0x77c684a89b85adc04fdf1908347e11705b45d2ad1b4e6237f65e6332b9a08ac4"],"id":100}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 100,
+    "result": {
+        "blockHash": "0x020d2d8e4a59dcb53a3187d615960e6b59e246328fea5880ead7032b442171d6",
+        "blockNumber": 43895200,
+        "extra": "0x0002aea7a09991500002",
+        "hash": "0x6fbebf239ffba49e3caf4086485ad7ac61dbbcb80838c278fb8ba2551966ff7c",
+        "rewardIndex": 0,
+        "symId": "0x0002282119120b040002",
+        "type": 2,
+        "value": 514285714285714285714
+    }
+}
+
+```
+---
 
 #### sym_getDeposit
 
@@ -1742,6 +1803,38 @@ curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{"jsonrp
 
 //Result
 see warrant_getblockByHash
+```
+
+---
+
+#### warrant_GetRewardAddr
+
+Returns information about the reward delegation account for that warrant node based on the block hash or number and the warrant node account.
+
+##### Parameters
+
+1. `symId`:`DATA`, 10 Bytes - the warrant node's identity. 
+2. `DATA`, 32 Bytes - Hash of a warrant block  or `QUANTITY|TAG`  - Integer of a block number, or the string `"earliest"`,`"pending"` or `"latest"`
+
+##### Returns
+
+`symId:DATA, 10 Bytes` -  Reward delegation account for that warrant node.
+
+##### Example
+
+```json
+//Request
+curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{ "jsonrpc":"2.0", "method":"warrant_getRewardAddr", "params":["0x0002fdf5eee7e0d80002","latest"], "id":100 }' <http://127.0.0.1:8545>
+// or
+// curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{ "jsonrpc":"2.0", "method":"warrant_getRewardAddr", "params":["0x0002fdf5eee7e0d80002",762], "id":100 }' <http://127.0.0.1:8545>
+// or
+// curl -X POST -H "Content-Type: application/json; charset=utf-8" --data '{ "jsonrpc":"2.0", "method":"warrant_getRewardAddr", "params":["0x0002fdf5eee7e0d80002","0xeafdd6c6d79a2e3cb41064bcbee9ee8416c4bf97987d859eaab9ef34e9223073"], "id":100 }' <http://127.0.0.1:8545>
+//Result
+{
+    "jsonrpc": "2.0",
+    "id": 100,
+    "result": "0x0002aea7a09991500002"
+}
 ```
 
 ---
