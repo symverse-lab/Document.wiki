@@ -1,7 +1,7 @@
 EFDN (Evolutionary Functional Distributive Network)
 ===================================================
 
-EFDN is a forward-looking evolutionary functional distributive network (EFDN).
+EFDN is an evolutionary functional distributive network (EFDN).
 
 EFDN achieves blockchain consumers and suppliers work together to build a
 distributed P2P network, with the following:
