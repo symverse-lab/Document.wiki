@@ -6,6 +6,10 @@ Welcome to the Symverse Official Wiki page!
    (
       [kor](https://github.com/symverse-lab/Document/wiki/EFDN-KOR)
    )
+- [Proof of Stake: Symverse 2.0 Mining Scheme)](https://github.com/symverse-lab/Document/wiki/PoS)
+   (
+      [kor](https://github.com/symverse-lab/Document/wiki/PoS-KOR)
+   )
 - [SymID (DID)](https://github.com/symverse-lab/Document/wiki/SymID)
    (
       [kor](https://github.com/symverse-lab/Document/wiki/SymID-KOR) 
