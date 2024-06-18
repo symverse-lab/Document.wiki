@@ -7,6 +7,7 @@
 
 # Infrastructure
 - [EFDN & PoN](https://github.com/symverse-lab/Document/wiki/EFDN)
+- [Symverse2.0 POS](https://github.com/symverse-lab/Document/wiki/PoS)
 - [SymID](https://github.com/symverse-lab/Document/wiki/SymID)
 - [SymSensus](https://github.com/symverse-lab/Document/wiki/SymSensus)
 - [Multichain](https://github.com/symverse-lab/Document/wiki/Multichain)
