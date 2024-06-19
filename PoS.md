@@ -20,4 +20,5 @@ All working nodes can participate in mining with the same quantity of NodePower 
 
 The SYM supply function is calculated based on a step function that is convex over time, decreasing continuously with each year's block generation. With the minimum block generation time of 1.39 seconds, the maximum number of blocks generated annually is less than 22,687,770. The maximum SYM mined over 10 years is 147,470,504 SYM. The maximum estimated annual supply of SYM, starting each year on May 1st, is as follows:
 (Note: The list of annual maximum SYM supply is expected to follow this paragraph in the original document.)
-![image](https://github.com/symverse-lab/Document/assets/50352570/ab9541f6-c42d-4c30-8913-5b58a871b260)
+
+![image](https://github.com/symverse-lab/Document/assets/50352570/7f956485-7c59-465c-afbb-99378afd5391)
