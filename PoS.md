@@ -1,6 +1,6 @@
 In Symverse, warrant nodes participating in block generation can mine SYM using NodePower (SNP) tokens. All warrant nodes in the Symverse blockchain hold an equal amount of SNP. Consequently, warrant nodes that participate in block generation mine the same amount of SYM in proportion to their equal NodePower share. NodePower is created at a 1:1 ratio with SYM as collateral and can be distributed by the guarantee nodes participating in PoS. One NodePower can mine SYM in proportion to (1 / total NodePower quantity).
 
-# **Conditions for Mining Participation**
+### **Conditions for Mining Participation**
 * Warrant Nodes:
 
 Warrant Node Group A must hold a SYM deposit, and warrant Node in Group B must possess a minimum quantity of NodePower, by staking SYM. This requirement can be gradually reduced through DAO voting by the foundation.
