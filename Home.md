@@ -14,6 +14,10 @@ Welcome to the Symverse Official Wiki page!
    (
       [kor](https://github.com/symverse-lab/Document/wiki/SymID-KOR) 
    )
+- [SymID 2.0 (Name ID)](https://github.com/symverse-lab/Document/wiki/SymID 2.0)
+   (
+      [kor](https://github.com/symverse-lab/Document/wiki/SymID 2.0 -KOR) 
+   )
 - [SymSensus & BMT (Consensus & Organization of nodes)](https://github.com/symverse-lab/Document/wiki/SymSensus) 
    (
       [kor](https://github.com/symverse-lab/Document/wiki/SymSensus-KOR) 
