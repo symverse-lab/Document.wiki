@@ -12,7 +12,7 @@
 - [SymSensus](https://github.com/symverse-lab/Document/wiki/SymSensus)
 - [Multichain](https://github.com/symverse-lab/Document/wiki/Multichain)
 - [Transaction](https://github.com/symverse-lab/Document/wiki/Transaction)
-- [SCT(Symverse Contract Template)](https://github.com/symverse-lab/Document/wiki/SCT)
+- [SCT (Symverse Contract Template)](https://github.com/symverse-lab/Document/wiki/SCT)
 - [SymReward](https://github.com/symverse-lab/Document/wiki/SymReward)
 
 
