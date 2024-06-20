@@ -7,7 +7,7 @@ Warrant Node Group A must hold a SYM deposit, and warrant Node in Group B must p
 
 * Candidate Nodes:
 
-All working nodes can participate in mining with the same quantity of NodePower as Group B. The selection of guarantee nodes is probabilistically determined.
+All working nodes can participate in mining with the same quantity of NodePower as Group B. The selection of warrant nodes is probabilistically determined.
 
 ### **NodePower Properties**
 * Perpetuity: The quantity of NodePower demonstrates a perpetual ability to mine SYM. When SYM is mined with each block, it is transferred to the registered guarantee node’s mining account.
